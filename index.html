@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanji JLPT</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kanji"><meta name="theme-color" content="#e4eeee">
+<meta name="claude:search" content="Flashcard e test per studiare 612 kanji giapponesi dei livelli JLPT N5, N4 e N3, con un mazzo misto. Si gira la carta per vedere hiragana, significato in italiano e parole d'esempio; nel test si segna a mano se si sapeva la risposta. I kanji sbagliati finiscono in una lista da ripassare. C'è anche il quiz a quattro risposte, il test di lettura e le tabelle e i test di hiragana e katakana, con tre livelli di difficoltà. Sfondo calmo con colline nella nebbia verde acqua e carte bianche, simile ad Anki.">
+<style>
+:root{color-scheme:light;--bg:#e4eeee;--ink:#17383b;--mut:#43595b;--red:#b8281b;--acc:#a82013;--card:#fff;--line:#bfd1d0;--soft:#edf4f3;--pink:#fdeceb;--ok:#0b7a4b;--oks:#e6f5ee}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+[lang=ja]{font-family:"Klee One","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+h1,h2,p{margin:0}h2{font-size:24px;line-height:1.15}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+button{cursor:pointer;font-weight:500}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.w{max-width:680px;margin:auto;padding:0 16px}.sec{padding-block:24px}.seg.six{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+.red{padding-block:16px 24px}
+.pri,.inv{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{padding:0 4px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* sfondo: colline nella nebbia, fermo mentre si scorre */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23dcebf0'/%3E%3Cstop offset='1' stop-color='%23f3f3ea'/%3E%3C/linearGradient%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23cfe1e3'/%3E%3Cstop offset='1' stop-color='%23e6efec'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%23bfd7d6'/%3E%3Cstop offset='1' stop-color='%23dbe9e5'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23aecbc8'/%3E%3Cstop offset='1' stop-color='%23cbdfda'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0 0h1200v900H0z'/%3E%3Ccircle cx='720' cy='300' r='74' fill='%23fbfaf1'/%3E%3Cpath fill='url(%23a)' d='M0 520C130 500 260 440 400 400C500 372 540 330 600 330C660 330 700 380 800 420C930 470 1060 500 1200 490V900H0z'/%3E%3Cpath fill='url(%23b)' d='M0 600C150 540 280 560 420 600S700 640 840 580S1080 550 1200 590V900H0z'/%3E%3Cpath fill='url(%23c)' d='M0 730C180 670 330 690 520 730S860 770 1200 690V900H0z'/%3E%3C/svg%3E") center bottom/cover}html{background:var(--bg)}body{background:none}
+</style></head><body>
+<style>
+header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}header h1{font-size:20px}header span{font-size:14px}
+.card{display:block;width:100%;min-height:408px;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:20px;margin-top:14px;text-align:left;font-weight:400}
+.card.f{display:grid;place-items:center;align-content:center;text-align:center;gap:18px}
+.big{font-size:clamp(150px,46vw,210px);line-height:1.05}.ask{font-size:34px;line-height:1.2;font-weight:700}.hint{color:var(--mut);font-size:15px}
+.top{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.top>b{font-size:84px;line-height:1;font-weight:400}
+.top strong{display:block;font-size:22px;line-height:1.2}.top small{font-size:14px;color:var(--mut)}
+.rd{display:grid;grid-template-columns:44px 1fr;gap:2px 10px;margin:14px 0;padding:10px 12px;border-radius:10px;background:var(--soft);align-items:baseline}
+.rd i{font-style:normal;font-size:14px;color:var(--mut)}.rd span{font-size:21px;line-height:1.4}
+.ws{display:grid;gap:8px}.ws div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.ws b{display:block;font-size:22px;line-height:1.2;font-weight:600}.ws em{font-style:normal;font-size:15px;color:var(--mut)}
+.row{display:flex;gap:8px;margin-top:16px}.row>*{flex:1}.row .n{flex:0 0 56px;font-size:20px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+.meta button{min-height:44px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--ink)}
+</style>
+<main>
+<section id="v-carte">
+ <div class="red"><div class="w">
+  <header><h1>Flashcard</h1><span id="c-pos"></span></header>
+  <div class="seg" id="c-deck"></div>
+  <button class="card f" id="c-card" aria-live="polite"><span class="hint" id="c-load">Carico i kanji…</span></button>
+  <div class="row"><button class="gho n" id="c-prev" aria-label="Precedente">←</button><button class="inv" id="c-flip">Gira</button><button class="gho n" id="c-next" aria-label="Successiva">→</button></div>
+  <div class="meta"><button class="gho" id="c-weak">Da ripassare</button><button class="gho" id="c-ord">Ordine: frequenza</button></div>
+  <p class="keys">Tasti: ← e → cambiano carta, spazio gira.</p>
+ </div></div>
+ <style>
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:14px}
+ .grid button{padding:0;height:48px;font-size:25px}.grid .weak{background:var(--pink);border-color:var(--acc);color:var(--acc)}.grid .ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ .key{font-size:14px;color:var(--mut);margin-top:8px}#q{width:100%;margin-top:12px;font-size:16px}
+ </style>
+ <div class="w sec"><h2>Tutti i kanji del mazzo</h2><input id="q" type="search" placeholder="Cerca kanji, hiragana o significato" aria-label="Cerca">
+ <p class="key">Pieno: imparato. Rosso: da ripassare.</p><div class="grid" id="c-grid" lang="ja"></div></div>
+</section>
+<section id="v-test" hidden>
+ <style>.opt{display:grid;gap:18px;margin-top:18px}.opt p{font-size:15px;margin-bottom:6px;font-weight:700}.opt .pri{width:100%;min-height:52px}.opt small{display:block;margin-top:6px;font-size:14px;color:var(--mut)}
+ .score{font-size:72px;line-height:1;font-weight:700}</style>
+ <div id="t-set" class="w sec"><h2>Nuovo test</h2><div id="t-res"></div><div class="opt">
+  <div><p>Che cosa</p><div class="seg six" id="t-deck"></div></div>
+  <div id="t-gw"><p>Quali segni</p><div class="seg" id="t-grp"></div></div>
+  <div><p>Quante domande</p><div class="seg" id="t-n"></div></div>
+  <div><p>Domanda</p><div class="seg" id="t-dir"></div><small id="t-dx"></small></div>
+  <div><p>Come rispondi</p><div class="seg" id="t-mode"></div></div>
+  <div id="t-lw"><p>Difficoltà</p><div class="seg" id="t-lvl"></div><small id="t-lx"></small></div>
+  <div><p>Scelta delle domande</p><div class="seg" id="t-pick"></div><small id="t-exp"></small></div>
+  <button class="pri" id="t-go">Inizia il test</button></div></div>
+ <div id="t-run" hidden><div class="red"><div class="w">
+  <header><h1 id="t-title">Test</h1><span id="t-pos"></span></header><div class="bar"><i id="t-bar"></i></div>
+  <button class="card f" id="t-card" aria-live="polite"></button>
+  <style>.qz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.qz button{min-height:72px;padding:8px 10px;font-size:17px;line-height:1.25}.qz.ja button{font-size:26px}.qz .si{background:var(--oks);border:2px solid var(--ok);color:var(--ok);font-weight:700}.qz .no{background:var(--pink);border:2px solid var(--red);color:var(--red);font-weight:700}
+  .card.q{height:216px;min-height:0;padding:14px 18px;gap:8px;overflow:hidden auto}.card.q .top strong{font-size:20px}.card.q .rd span{font-size:19px}.card.q .big{font-size:128px}.card.q .top>b{font-size:72px}.card.q .rd{margin:10px 0 0}.card.q:not(.f){display:grid;align-content:center}
+  .word{font-size:clamp(52px,17vw,84px);line-height:1.15}.qz{margin-top:10px}.qz button{height:66px;min-height:0;overflow:hidden}.qz button:disabled{opacity:1;color:var(--ink);cursor:default}.qz .si:disabled{color:var(--ok)}.qz .no:disabled{color:var(--red)}
+  #t-nx{position:sticky;bottom:76px;margin-top:10px;align-items:center;min-height:54px;padding:2px;border-radius:12px}#t-nx.on{background:var(--bg)}#t-nx button{min-height:50px}#t-es{font-size:18px;font-weight:700;padding-left:8px}
+  #t-more{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 18px 14px;margin-top:12px}#t-more .ws div:first-child{border:0}
+  @media(min-width:900px){#t-nx{bottom:8px}}</style>
+  <div class="qz" id="t-qz" hidden></div>
+  <div class="row" id="t-nx" hidden><p id="t-es" role="status"></p><button class="inv" id="t-next">Avanti</button></div>
+  <div class="row" id="t-ask"><button class="inv" id="t-flip">Mostra la risposta</button></div>
+  <div class="row" id="t-ans" hidden><button class="gho" id="t-no">Non lo sapevo</button><button class="inv" id="t-yes">Lo sapevo</button></div>
+  <div class="meta"><button class="gho" id="t-undo">Annulla ultima</button><button class="gho" id="t-stop">Termina</button></div>
+  <div id="t-more" hidden></div>
+  <p class="keys">Tasti: spazio gira, ← non lo sapevo, → lo sapevo. Nel quiz: 1, 2, 3, 4, poi Invio.</p>
+ </div></div></div>
+ <div id="t-end" hidden><div class="red"><div class="w"><header><h1>Risultato</h1><span id="e-sub"></span></header><div class="score" id="e-score"></div><p id="e-msg"></p>
+  <div class="row"><button class="inv" id="e-again">Nuovo test</button><button class="gho" id="e-err">Ripeti gli errori</button></div></div></div>
+  <div class="w sec"><h2 id="e-h">Errori</h2><div class="list" id="e-list"></div></div></div>
+</section>
+<section id="v-ripasso" hidden>
+ <style>.list>div{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.list b{font-size:44px;line-height:1.1;font-weight:400}
+ .list strong{display:block;line-height:1.25}.list span{font-size:16px}.list small{display:block;font-size:14px;color:var(--acc)}.empty{padding:32px 0;color:var(--mut)}</style>
+ <div class="w sec"><h2>Da ripassare</h2><p id="r-sub" style="margin-top:6px;color:var(--mut)"></p><div class="seg six" id="r-deck" style="margin-top:14px"></div>
+ <div class="row"><button class="pri" id="r-go">Test su questi</button></div><div class="list" id="r-list"></div></div>
+</section>
+<section id="v-hiragana" hidden>
+ <style>.kt{display:grid;gap:26px;margin-top:18px}.kt h3{margin:0 0 8px;font-size:18px}.kg{display:grid;gap:6px}.kg div:not(:empty){background:var(--card)}.kg div{border:1px solid var(--line);border-radius:10px;text-align:center;padding:4px 2px 6px}.kg div:empty{border:0}.kg b{display:block;font-size:32px;line-height:1.2;font-weight:600}.kg.y b{font-size:27px}.kg span{font-size:15px;color:var(--mut)}
+ .kn{display:grid;gap:8px;font-size:16px}.kn b{font-size:20px;font-weight:600}</style>
+ <div class="w sec"><h2>Hiragana</h2><p style="margin-top:6px;color:var(--mut)">Parole giapponesi, particelle, desinenze.</p><div class="row" style="max-width:340px"><button class="pri" data-kt="h">Fai il test hiragana</button></div><div class="kt" id="k-h"></div></div>
+</section>
+<section id="v-katakana" hidden><div class="w sec"><h2>Katakana</h2><p style="margin-top:6px;color:var(--mut)">Parole straniere, nomi esteri, onomatopee.</p><div class="row" style="max-width:340px"><button class="pri" data-kt="k">Fai il test katakana</button></div><div class="kt" id="k-k"></div></div></section>
+<section id="v-progressi" hidden>
+ <style>.lv{padding:18px 0;border-bottom:1px solid var(--line)}.lv header{margin:0 0 8px}.lv h3{margin:0;font-size:22px}.st{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line)}.st i{height:100%}
+ .lv p{font-size:15px;margin-top:8px}.foot{font-size:14px;color:var(--mut);margin-top:22px;display:grid;gap:8px}.foot a{color:inherit}</style>
+ <div class="w sec"><h2>Progressi</h2><div id="p-list"></div><p id="p-save" style="margin-top:18px;font-size:15px"></p>
+ <div class="row"><button id="p-reset">Azzera i progressi</button></div>
+ <div id="p-conf" hidden><p style="margin-top:14px">Cancello tutte le risposte e la lista di ripasso? Non si recuperano.</p><div class="row"><button id="p-no">No, tieni</button><button class="pri" id="p-yes">Sì, azzera</button></div></div>
+ <div class="foot"><p>Imparato: 3 risposte giuste di fila. Da ripassare: ogni errore, finché non ne indovini 3 di fila.</p>
+ <p>I livelli sono una stima: dal 2010 non esistono liste JLPT ufficiali. Livelli da <a href="http://www.tanos.co.uk/jlpt/">Jonathan Waller</a>.</p>
+ <p>Letture e parole da KANJIDIC e JMdict, proprietà di <a href="https://www.edrdg.org/edrdg/licence.html">EDRDG</a>, usati secondo la loro licenza. Significati in italiano tradotti da Claude; accanto resta l'originale inglese.</p></div></div>
+</section>
+</main>
+<style>nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}nav div{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+nav a{position:relative;display:grid;place-items:center;align-content:center;height:56px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.25}nav a b{font-size:21px;font-weight:600;line-height:1.15}nav a[aria-current]{background:var(--ink);color:var(--bg)}
+#n-r i{position:absolute;top:2px;right:4px;background:var(--red);color:#fff;border-radius:9px;font-size:13px;font-style:normal;line-height:18px;min-width:18px;padding:0 5px;text-align:center}#n-r i:empty{display:none}
+.keys{display:none;font-size:14px;color:var(--mut);margin-top:12px}
+@media(min-width:900px){body{padding:76px 0 32px}nav{inset:0 0 auto;border:0;border-bottom:1px solid var(--line)}nav div{max-width:1080px}nav a{height:48px;display:flex;justify-content:center;gap:8px;font-size:16px}#n-r i{position:static}
+.w{max-width:760px}#v-carte{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:24px;max-width:1112px;margin:auto;align-items:start}#v-carte .w{max-width:none;width:100%}.keys{display:block}.card{min-height:440px}
+.kt{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}#v-hiragana .w,#v-katakana .w{max-width:1080px}}</style>
+<nav><div><a href="#carte"><b lang="ja">字</b>Carte</a><a href="#test"><b lang="ja">問</b>Test</a><a href="#ripasso" id="n-r"><b lang="ja">習</b>Ripasso<i id="n-c"></i></a><a href="#hiragana"><b lang="ja">あ</b>Hiragana</a><a href="#katakana"><b lang="ja">ア</b>Katakana</a><a href="#progressi"><b lang="ja">進</b>Progressi</a></div></nav>
+<script>window.KANJI=[
+{"k":"日","l":5,"it":"giorno; sole; Giappone","en":"day, sun, Japan","on":["にち","じつ"],"kun":["ひ","か"],"w":[["日","ひ","giorno; sole",["か","にち"]],["日本","にほん","Giappone",["にっぽん"]],["毎日","まいにち","ogni giorno"]],"s":"早明昔映春昨時景晴晩暗昼"},
+{"k":"一","l":5,"it":"uno","en":"one","on":["いち","いつ"],"kun":["ひと(つ)"],"w":[["一つ","ひとつ","uno (cosa)"],["一","いち","uno",["いっち","いつ","ひ","ひい","ひと","ひとつ","イー"]],["一緒","いっしょ","insieme"]],"s":"三上下与両互正七同万来不"},
+{"k":"国","l":5,"it":"paese, nazione","en":"country","on":["こく"],"kun":["くに"],"w":[["国","くに","paese, nazione"],["外国","がいこく","paese straniero",["そとぐに"]],["外国人","がいこくじん","straniero"]],"s":"回困因図四向園程知味和命"},
+{"k":"人","l":5,"it":"persona","en":"person","on":["じん","にん"],"kun":["ひと"],"w":[["人","ひと","persona",["じん","と","にん","ヒト"]],["日本人","にほんじん","giapponese (persona)",["にっぽんじん"]],["三人","さんにん","tre persone",["みたり"]]],"s":"以内似今代仕付他休会件任"},
+{"k":"年","l":5,"it":"anno","en":"year, counter for years","on":["ねん"],"kun":["とし"],"w":[["年","とし","anno; età",["とせ","ねん"]],["来年","らいねん","l'anno prossimo"],["今年","ことし","quest'anno",["こんねん"]]],"s":"牛毎件平幸物特海旅降族行"},
+{"k":"大","l":5,"it":"grande","en":"large, big","on":["だい","たい"],"kun":["おお(きい)","おお(いに)"],"w":[["大学","だいがく","università"],["大きな","おおきな","grande"],["大切","たいせつ","importante, prezioso",["おおぎり","たいせち"]]],"s":"太因戻天夫突失参美三上子"},
+{"k":"十","l":5,"it":"dieci","en":"ten","on":["じゅう"],"kun":["とお"],"w":[["十","じゅう","dieci",["と","とお","シー"]],["十日","とおか","il giorno 10; dieci giorni"],["二十日","はつか","il giorno 20; venti giorni"]],"s":"才由申早南千午半計事直単"},
+{"k":"二","l":5,"it":"due","en":"two","on":["に"],"kun":["ふた(つ)"],"w":[["二","に","due",["ふ","ふう","ふた","アル"]],["二人","ふたり","due persone",["ににん"]],["二つ","ふたつ","due (cose)"]],"s":"三冬五互人十九入八七力終"},
+{"k":"本","l":5,"it":"libro; origine","en":"book, present, main","on":["ほん"],"kun":["もと"],"w":[["本","ほん","libro",["もと"]],["日本","にほん","Giappone",["にっぽん"]],["本当","ほんとう","verità; vero",["ほんと","ホント","ホントウ","ホントー"]]],"s":"体末未木来束東果杯校格業"},
+{"k":"中","l":5,"it":"dentro; in mezzo","en":"in, inside, middle","on":["ちゅう"],"kun":["なか"],"w":[["中","なか","dentro; in mezzo",["うち","じゅう","ちゅう","ぢゅう","チュン"]],["中国","ちゅうごく","Cina",["ちゅうこく"]],["一日中","いちにちじゅう","tutto il giorno",["いちにちぢゅう"]]],"s":"日月五今円六午水木天火友"},
+{"k":"長","l":5,"it":"lungo; capo","en":"long, leader, superior","on":["ちょう"],"kun":["なが(い)"],"w":[["長い","ながい","lungo"],["校長","こうちょう","preside"],["社長","しゃちょう","presidente d'azienda"]],"s":"髪国東金学雨事者明京画知"},
+{"k":"出","l":5,"it":"uscire","en":"exit, leave, go out","on":["しゅつ"],"kun":["で","で(る)","だ(す)"],"w":[["出す","だす","tirare fuori; spedire"],["出る","でる","uscire"],["外出","がいしゅつ","uscita (da casa)",["そとで"]]],"s":"山両本生四外北半白母右左"},
+{"k":"三","l":5,"it":"tre","en":"three","on":["さん"],"kun":["みっ(つ)","み"],"w":[["三","さん","tre",["み","サン"]],["三つ","みっつ","tre (cose)",["みつ"]],["三日","みっか","il giorno 3; tre giorni"]],"s":"一上下与両二万七不互世正"},
+{"k":"時","l":5,"it":"tempo; ora","en":"time, hour","on":["じ"],"kun":["とき"],"w":[["時","とき","tempo, momento",["じ","どき"]],["時間","じかん","tempo; ora"],["時々","ときどき","ogni tanto"]],"s":"映春昨得日明景晴昔晩暗昼"},
+{"k":"行","l":5,"it":"andare; eseguire","en":"going, journey, carry out","on":["こう","ぎょう"],"kun":["い(く)","ゆ(く)","おこな(う)"],"w":[["行う","おこなう","eseguire, svolgere"],["銀行","ぎんこう","banca"],["行く","いく","andare",["ゆく"]]],"s":"術年気百先名西毎休会同自"},
+{"k":"見","l":5,"it":"vedere","en":"see, hopes, chances","on":["けん"],"kun":["み(せる)","み(る)","み(える)"],"w":[["見る","みる","guardare, vedere"],["見つかる","みつかる","essere trovato"],["意見","いけん","opinione"]],"s":"規覚現親観来男車何社言体"},
+{"k":"月","l":5,"it":"mese; luna","en":"month, moon","on":["げつ","がつ"],"kun":["つき"],"w":[["月","つき","luna; mese",["げつ"]],["今月","こんげつ","questo mese"],["月曜日","げつようび","lunedì"]],"s":"有期服望朝明育背腹能消前"},
+{"k":"後","l":5,"it":"dietro; dopo","en":"behind, back, later","on":["ご","こう"],"kun":["あと","うし(ろ)","のち"],"w":[["後","あと","dopo",["うしろ","ご","しり","のち"]],["午後","ごご","pomeriggio, p.m."],["後ろ","うしろ","dietro"]],"s":"待彼徒役得御政変放客教敗"},
+{"k":"前","l":5,"it":"davanti; prima","en":"in front, before","on":["ぜん"],"kun":["まえ"],"w":[["午前","ごぜん","mattina, a.m."],["名前","なまえ","nome"],["前","まえ","davanti; prima",["さき","ぜん"]]],"s":"刻到制判利別列割初背送昼"},
+{"k":"生","l":5,"it":"vita; nascere","en":"life, genuine, birth","on":["せい","しょう"],"kun":["なま","い(きる)","う(まれる)","は(える)"],"w":[["学生","がくせい","studente",["がくしょう","がくそう"]],["生きる","いきる","vivere"],["生まれる","うまれる","nascere"]],"s":"産表性責制害本出四外北半"},
+{"k":"五","l":5,"it":"cinque","en":"five","on":["ご"],"kun":["いつ(つ)"],"w":[["五","ご","cinque",["い","いつ","ウー"]],["五つ","いつつ","cinque (cose)"],["五日","いつか","il giorno 5; cinque giorni"]],"s":"互二日中月今円六午水木天"},
+{"k":"間","l":5,"it":"intervallo, spazio","en":"interval, space","on":["かん","けん"],"kun":["ま","あいだ"],"w":[["時間","じかん","tempo; ora"],["間","あいだ","intervallo; tra",["あわい","かん","けん","はさま","はざま","ま"]],["人間","にんげん","essere umano",["じんかん"]]],"s":"開閉関景晴晩問暗時書聞暮"},
+{"k":"上","l":5,"it":"sopra; salire","en":"above, up","on":["じょう","しょう"],"kun":["うえ","うわ","かみ","あ(げる)","あ(がる)","のぼ(る)"],"w":[["上","うえ","sopra",["うわ","かみ","じょう"]],["上がる","あがる","salire"],["上手","じょうず","bravo, abile",["うわて","かみて","じょうしゅ","じょうて"]]],"s":"下一三与両万七不互世外正"},
+{"k":"東","l":5,"it":"est","en":"east","on":["とう"],"kun":["ひがし"],"w":[["東","ひがし","est",["あずま","あづま","ひむかし","ひんがし","トン"]],["東洋","とうよう","Oriente"],["中東","ちゅうとう","Medio Oriente"]],"s":"木杯格校構横楽様果日者明"},
+{"k":"四","l":5,"it":"quattro","en":"four","on":["し"],"kun":["よん","よっ(つ)","よ"],"w":[["四","よん","quattro",["し","よ","スー"]],["四つ","よっつ","quattro (cose)",["よつ"]],["四月","しがつ","aprile",["よつき"]]],"s":"兄回因困図国口園右台民加"},
+{"k":"今","l":5,"it":"adesso","en":"now","on":["こん"],"kun":["いま"],"w":[["今","いま","adesso",["こん"]],["今月","こんげつ","questo mese"],["今年","ことし","quest'anno",["こんねん"]]],"s":"念代以仕付他人休会件任伝"},
+{"k":"金","l":5,"it":"oro; denaro","en":"gold","on":["きん"],"kun":["かね","かな"],"w":[["お金","おかね","denaro"],["金","きん","oro",["かな","かね","きがね","くがね","こがね"]],["金曜日","きんようび","venerdì"]],"s":"銀国長東学雨事者明京画知"},
+{"k":"九","l":5,"it":"nove","en":"nine","on":["きゅう","く"],"kun":["ここの(つ)"],"w":[["九","きゅう","nove",["く","ここ","ここの","この","チュー"]],["九つ","ここのつ","nove (cose)"],["九月","くがつ","settembre"]],"s":"究人十二入八七力一大三上"},
+{"k":"入","l":5,"it":"entrare; inserire","en":"enter, insert","on":["にゅう"],"kun":["い(れる)","はい(る)","い(る)"],"w":[["入る","はいる","entrare",["いる"]],["入れる","いれる","mettere dentro"],["輸入","ゆにゅう","importazione",["しゅにゅう"]]],"s":"込全人十二九八七力一大三"},
+{"k":"学","l":5,"it":"studio","en":"study, learning, science","on":["がく"],"kun":["まな(ぶ)"],"w":[["学生","がくせい","studente",["がくしょう","がくそう"]],["学校","がっこう","scuola"],["学ぶ","まなぶ","studiare, imparare"]],"s":"子字存労好覚浮堂常遊国長"},
+{"k":"高","l":5,"it":"alto; caro","en":"tall, high, expensive","on":["こう"],"kun":["たか(まる)","たか(い)","たか(める)"],"w":[["高い","たかい","alto; caro"],["高校","こうこう","scuola superiore"],["高校生","こうこうせい","studente delle superiori"]],"s":"京員問乗校害回知味和過命"},
+{"k":"円","l":5,"it":"cerchio; yen","en":"circle, yen, round","on":["えん"],"kun":["まる(い)","まる"],"w":[["円","えん","yen; cerchio",["まる","マル"]],["円い","まるい","rotondo",["まろい"]],["一円","いちえん","uno yen"]],"s":"内六市交幸向両京夜高校日"},
+{"k":"子","l":5,"it":"bambino","en":"child","on":["し","す"],"kun":["こ"],"w":[["子","こ","bambino",["こう","し","す","ね","み"]],["女子","じょし","ragazza, donna",["おなご","おみなご","めこ","メコ"]],["椅子","いす","sedia",["いし","イス"]]],"s":"字学存好浮大三上下小山女"},
+{"k":"外","l":5,"it":"fuori","en":"outside","on":["がい"],"kun":["はず(れる)","はず(す)","そと","ほか"],"w":[["外","そと","fuori",["がい","と","ほか","よそ"]],["外国","がいこく","paese straniero",["そとぐに"]],["外す","はずす","togliere, staccare"]],"s":"多夕名上下夢夜掛本出生四"},
+{"k":"八","l":5,"it":"otto","en":"eight","on":["はち"],"kun":["やっ(つ)","や","よう"],"w":[["八","はち","otto",["や","パー"]],["八つ","やっつ","otto (cose)",["やつ"]],["八日","ようか","il giorno 8; otto giorni"]],"s":"六公共具真人十二九入七力"},
+{"k":"六","l":5,"it":"sei","en":"six","on":["ろく"],"kun":["むっ(つ)","むい"],"w":[["六","ろく","sei",["む","むう","リュー"]],["六日","むいか","il giorno 6; sei giorni",["むゆか","むよか"]],["六つ","むっつ","sei (cose)",["むつ"]]],"s":"八公共具円市交幸京夜高校"},
+{"k":"下","l":5,"it":"sotto; scendere","en":"below, down, descend","on":["か","げ"],"kun":["した","さ(げる)","くだ(る)","お(りる)","しも"],"w":[["下さい","ください","per favore, mi dia"],["下","した","sotto",["か","げ","しも","もと"]],["下げる","さげる","abbassare; appendere"]],"s":"上一三与両万七不互世外正"},
+{"k":"来","l":5,"it":"venire; prossimo","en":"come, due, next","on":["らい"],"kun":["く(る)"],"w":[["来年","らいねん","l'anno prossimo"],["来る","くる","venire",["きたる"]],["出来事","できごと","avvenimento",["できこと"]]],"s":"米束東果杯同本末未一正迷"},
+{"k":"気","l":5,"it":"spirito; aria","en":"spirit, mind, air","on":["き","け"],"kun":[],"w":[["気","き","spirito, animo",["ぎ","け","げ"]],["天気","てんき","tempo (meteo)"],["電気","でんき","elettricità; luce"]],"s":"図更殺便年行百先名西毎休"},
+{"k":"小","l":5,"it":"piccolo","en":"little, small","on":["しょう"],"kun":["こ","ちい(さい)"],"w":[["小さい","ちいさい","piccolo"],["小学校","しょうがっこう","scuola elementare"],["小さな","ちいさな","piccolo"]],"s":"少京歩大三上子下山女川千"},
+{"k":"七","l":5,"it":"sette","en":"seven","on":["しち"],"kun":["なな(つ)","なの"],"w":[["七","しち","sette",["な","なな","ひち","チー"]],["七つ","ななつ","sette (cose)"],["七日","なのか","il giorno 7; sette giorni",["なぬか"]]],"s":"切一三上下万与不世両宅人"},
+{"k":"山","l":5,"it":"montagna","en":"mountain","on":["さん"],"kun":["やま"],"w":[["山","やま","montagna",["さん","ざん","むれ"]],["登山","とざん","alpinismo"],["火山","かざん","vulcano"]],"s":"出両大三上子下小女川千土"},
+{"k":"話","l":5,"it":"parlare; discorso","en":"tale, talk","on":["わ"],"kun":["はなし","はな(す)"],"w":[["話","はなし","discorso, storia",["わ"]],["電話","でんわ","telefono; telefonata"],["話す","はなす","parlare"]],"s":"読説誤言調談訪許試記語認"},
+{"k":"女","l":5,"it":"donna","en":"woman, female","on":["じょ"],"kun":["おんな","め"],"w":[["女","おんな","donna",["うみな","おうな","おな","おみな","じょ","め"]],["女の子","おんなのこ","bambina, ragazza",["おんなのコ","めのこ"]],["女子","じょし","ragazza, donna",["おなご","おみなご","めこ","メコ"]]],"s":"好始妹姉娘妻安婚婦要努怒"},
+{"k":"北","l":5,"it":"nord","en":"north","on":["ほく"],"kun":["きた"],"w":[["北","きた","nord",["ペー"]],["東北","とうほく","nord-est",["ひがしきた"]],["南北","なんぼく","nord e sud"]],"s":"化指打払死老投抜折押招抱"},
+{"k":"午","l":5,"it":"mezzogiorno","en":"noon","on":["ご"],"kun":[],"w":[["午前","ごぜん","mattina, a.m."],["午後","ごご","pomeriggio, p.m."],["正午","しょうご","mezzogiorno"]],"s":"半南少千平必失才十先宅単"},
+{"k":"百","l":5,"it":"cento","en":"hundred","on":["ひゃく","びゃく"],"kun":[],"w":[["百","ひゃく","cento",["はく","もも"]],["二百","にひゃく","duecento"],["三百","さんびゃく","trecento"]],"s":"日早白母東者明昔皆万映音"},
+{"k":"書","l":5,"it":"scrivere","en":"write","on":["しょ"],"kun":["か(く)","がき"],"w":[["書く","かく","scrivere"],["辞書","じしょ","dizionario"],["葉書","はがき","cartolina",["ハガキ"]]],"s":"最時建映音春昨日間東者明"},
+{"k":"先","l":5,"it":"prima; davanti","en":"before, ahead, previous","on":["せん"],"kun":["さき","ま(ず)"],"w":[["先月","せんげつ","mese scorso"],["先生","せんせい","insegnante",["せんしょう","せんじょう","ぜんじょう","シーサン"]],["先","さき","punta; prima; avanti",["さっき","せん"]]],"s":"兄告光元地土四社去必失在"},
+{"k":"名","l":5,"it":"nome","en":"name, noted, distinguished","on":["めい","みょう"],"kun":["な"],"w":[["名前","なまえ","nome"],["有名","ゆうめい","famoso"],["名刺","めいし","biglietto da visita"]],"s":"口吸右台否吹味和命呼向告"},
+{"k":"川","l":5,"it":"fiume","en":"stream, river","on":["せん"],"kun":["かわ"],"w":[["川","かわ","fiume",["がわ"]],["小川","おがわ","ruscello"],["川上","かわかみ","a monte (del fiume)"]],"s":"流大三上子下小山女千土万"},
+{"k":"千","l":5,"it":"mille","en":"thoUSAnd","on":["せん"],"kun":["ち"],"w":[["千","せん","mille",["ち"]],["三千","さんぜん","tremila"],["四千","よんせん","quattromila",["しせん"]]],"s":"十午半南単大三上子下小山"},
+{"k":"水","l":5,"it":"acqua","en":"water","on":["すい"],"kun":["みず"],"w":[["水","みず","acqua",["すい","み"]],["水道","すいどう","acquedotto, acqua corrente"],["水泳","すいえい","nuoto"]],"s":"求決注法治泳海洋活洗流消"},
+{"k":"半","l":5,"it":"metà","en":"half, middle, odd number","on":["はん"],"kun":["なか(ば)"],"w":[["半","はん","metà; e mezzo"],["半分","はんぶん","metà",["はんぷん"]],["半ば","なかば","metà, mezzo"]],"s":"午南平当光千十単消本出生"},
+{"k":"男","l":5,"it":"uomo","en":"male","on":["だん","なん"],"kun":["おとこ","お"],"w":[["男","おとこ","uomo",["お","おっこ","おのこ","だん","なん"]],["男子","だんし","ragazzo, giovane uomo"],["長男","ちょうなん","figlio maggiore"]],"s":"田町界画番留助労力由申思"},
+{"k":"西","l":5,"it":"ovest","en":"west","on":["せい","さい"],"kun":["にし"],"w":[["西","にし","ovest",["せい","シャー"]],["西洋","せいよう","Occidente"],["東西","とうざい","est e ovest",["ひがしにし"]]],"s":"要年行気百先名毎休会同自"},
+{"k":"電","l":5,"it":"elettricità","en":"electricity","on":["でん"],"kun":[],"w":[["電話","でんわ","telefono; telefonata"],["電気","でんき","elettricità; luce"],["電車","でんしゃ","treno"]],"s":"雪雨番猫演思界留田男町便"},
+{"k":"校","l":5,"it":"scuola","en":"exam, school, printing","on":["こう"],"kun":[],"w":[["学校","がっこう","scuola"],["高校","こうこう","scuola superiore"],["小学校","しょうがっこう","scuola elementare"]],"s":"格東杯交木構楽横様権機果"},
+{"k":"語","l":5,"it":"lingua; parola","en":"word, speech, language","on":["ご"],"kun":["かた(る)","かた(らう)"],"w":[["語","ご","parola; lingua",["かたり"]],["英語","えいご","inglese (lingua)"],["語る","かたる","narrare, raccontare"]],"s":"読説誤話調談認試訪許論記"},
+{"k":"土","l":5,"it":"terra, suolo","en":"soil, earth, ground","on":["ど","と"],"kun":["つち"],"w":[["土","つち","terra, suolo",["つし","と","ど","に"]],["土曜日","どようび","sabato"],["土地","とち","terreno",["どおじ","どじ","どち"]]],"s":"地在場去増堂社先告座掛室"},
+{"k":"木","l":5,"it":"albero; legno","en":"tree, wood","on":["もく","ぼく"],"kun":["き","こ"],"w":[["木","き","albero; legno",["もく"]],["木曜日","もくようび","giovedì"],["木綿","もめん","cotone",["きわた","ゆう"]]],"s":"東杯格構校休横困楽本末未"},
+{"k":"聞","l":5,"it":"ascoltare; chiedere","en":"hear, ask, listen","on":["ぶん","もん"],"kun":["き(く)","き(こえる)"],"w":[["新聞","しんぶん","giornale"],["聞く","きく","ascoltare; chiedere"],["聞こえる","きこえる","sentirsi, essere udibile"]],"s":"耳職間開関問閉恥最取語読"},
+{"k":"食","l":5,"it":"mangiare; cibo","en":"eat, food","on":["しょく"],"kun":["た(べる)","く(う)"],"w":[["食べる","たべる","mangiare"],["食堂","しょくどう","mensa, sala da pranzo",["じきどう"]],["食う","くう","mangiare (rude)"]],"s":"飲飯館後前南発度持思界重"},
+{"k":"車","l":5,"it":"automobile, veicolo","en":"car","on":["しゃ"],"kun":["くるま"],"w":[["車","くるま","automobile",["しゃ"]],["電車","でんしゃ","treno"],["自動車","じどうしゃ","automobile"]],"s":"転連運見来男何社言体作近"},
+{"k":"何","l":5,"it":"che cosa","en":"what","on":["か"],"kun":["なん","なに"],"w":[["何","なに","che cosa",["なん"]],["何か","なにか","qualcosa",["なんか"]],["何時","なんじ","che ora",["いつ","なんどき"]]],"s":"体作住位休件任供伝代仕信"},
+{"k":"南","l":5,"it":"sud","en":"south","on":["なん"],"kun":["みなみ"],"w":[["南","みなみ","sud",["ナン"]],["南北","なんぼく","nord e sud"],["東南","とうなん","sud-est",["ひがしみなみ"]]],"s":"半午単平十計送美草前事直"},
+{"k":"万","l":5,"it":"diecimila","en":"ten thoUSAnd, 10,000","on":["まん","ばん"],"kun":[],"w":[["万","まん","diecimila",["ばん","よろず"]],["万年筆","まんねんひつ","penna stilografica",["まんねんぴつ","まんねんふで"]],["万一","まんいち","nel caso che, per ogni evenienza",["ばんいち","ばんいつ","まんいつ"]]],"s":"三上下与七不切一世両百成"},
+{"k":"毎","l":5,"it":"ogni","en":"every","on":["まい"],"kun":["ごと(に)"],"w":[["毎日","まいにち","ogni giorno"],["毎月","まいつき","ogni mese",["まいげつ"]],["毎週","まいしゅう","ogni settimana"]],"s":"海年母旅族行気百先名西休"},
+{"k":"白","l":5,"it":"bianco","en":"white","on":["はく"],"kun":["しろ","しろ(い)","しら"],"w":[["白","しろ","bianco (nome)",["しら","はく"]],["白い","しろい","bianco"],["面白い","おもしろい","interessante, divertente"]],"s":"皆百習楽本出生四外北半母"},
+{"k":"天","l":5,"it":"cielo","en":"heavens, sky, imperial","on":["てん"],"kun":["あま"],"w":[["天気","てんき","tempo (meteo)"],["天然","てんねん","naturale"],["天候","てんこう","tempo atmosferico"]],"s":"夫太大失笑送日中月五今円"},
+{"k":"母","l":5,"it":"madre","en":"mother","on":["ぼ"],"kun":["はは"],"w":[["母","はは","(mia) madre",["あも","いろは","おも","かか","はわ"]],["お母さん","おかあさん","mamma, madre"],["祖母","そぼ","nonna",["うば","おおば","おば","ばば"]]],"s":"日毎百早太良以東者明昔向"},
+{"k":"火","l":5,"it":"fuoco","en":"fire","on":["か"],"kun":["ひ"],"w":[["火","ひ","fuoco",["か"]],["火曜日","かようび","martedì"],["火事","かじ","incendio"]],"s":"煙秋点談然日中月五今円六"},
+{"k":"右","l":5,"it":"destra","en":"right","on":["う","ゆう"],"kun":["みぎ"],"w":[["右","みぎ","destra"],["左右","さゆう","destra e sinistra",["さう","そう","とかく"]],["右手","みぎて","mano destra"]],"s":"口台名吸否吹号味和命呼向"},
+{"k":"読","l":5,"it":"leggere","en":"read","on":["どく"],"kun":["よ(む)"],"w":[["読む","よむ","leggere"],["読書","どくしょ","lettura (di libri)",["とくしょ"]],["読み","よみ","lettura; pronuncia"]],"s":"説誤話調談語認言訪許試記"},
+{"k":"友","l":5,"it":"amico","en":"friend","on":["ゆう"],"kun":["とも"],"w":[["友","とも","amico",["ゆう"]],["友達","ともだち","amico"],["友人","ゆうじん","amico"]],"s":"反収取受右左有在存度努服"},
+{"k":"左","l":5,"it":"sinistra","en":"left","on":["さ"],"kun":["ひだり"],"w":[["左","ひだり","sinistra",["さ"]],["左右","さゆう","destra e sinistra",["さう","そう","とかく"]],["左手","ひだりて","mano sinistra",["ゆんで"]]],"s":"工差右友有式在存空怖本出"},
+{"k":"休","l":5,"it":"riposo","en":"rest, day off, retire","on":["きゅう"],"kun":["やす(む)","やす(まる)","やす(める)"],"w":[["休み","やすみ","riposo, vacanza"],["休む","やすむ","riposare; assentarsi"],["休暇","きゅうか","ferie, vacanza"]],"s":"件任伝何代体作住仕位付他"},
+{"k":"父","l":5,"it":"padre","en":"father","on":["ふ"],"kun":["ちち"],"w":[["父","ちち","(mio) padre",["あて","かそ","かぞ","しし","ちゃん","てて","とと"]],["お父さん","おとうさん","papà, padre",["おとっさん"]],["祖父","そふ","nonno",["おおじ","おじ","じい","じじ","そぶ"]]],"s":"交校日中月五今円六午水木"},
+{"k":"雨","l":5,"it":"pioggia","en":"rain","on":["う"],"kun":["あめ","あま"],"w":[["雨","あめ","pioggia"],["大雨","おおあめ","pioggia forte"],["梅雨","つゆ","stagione delle piogge",["ばいう"]]],"s":"雪電国長東金学事者明京画"},
+{"k":"会","l":4,"it":"incontro; incontrare","en":"meeting, meet, party","on":["かい"],"kun":["あ(う)"],"w":[["会社","かいしゃ","azienda"],["社会","しゃかい","società"],["会う","あう","incontrare"]],"s":"休件任伝何代体作以住仕位"},
+{"k":"同","l":4,"it":"uguale, stesso","en":"same, agree, equal","on":["どう"],"kun":["おな(じ)"],"w":[["同時","どうじ","stesso momento"],["同じ","おなじ","uguale, stesso",["おんなじ"]],["同一","どういつ","identico"]],"s":"号商名合向吸右台古告否君"},
+{"k":"事","l":4,"it":"cosa, fatto","en":"matter, thing, fact","on":["じ"],"kun":["こと"],"w":[["仕事","しごと","lavoro"],["事","こと","cosa, fatto",["こん","ごと","じ"]],["大事","だいじ","importante",["おおごと"]]],"s":"由申争回知味和命呼計建乗"},
+{"k":"自","l":4,"it":"sé stesso","en":"oneself","on":["じ","し"],"kun":["みずか(ら)","おの(ずから)"],"w":[["自動車","じどうしゃ","automobile"],["自然","しぜん","natura",["じねん"]],["自ら","みずから","da sé, personalmente",["おのずから"]]],"s":"息年行気百先名西毎休会同"},
+{"k":"社","l":4,"it":"azienda","en":"company, firm, office","on":["しゃ"],"kun":[],"w":[["会社","かいしゃ","azienda"],["社長","しゃちょう","presidente d'azienda"],["社会","しゃかい","società"]],"s":"神礼祖福土初地示去告先在"},
+{"k":"発","l":4,"it":"partenza; emettere","en":"departure, discharge, publish","on":["はつ","ほつ"],"kun":[],"w":[["出発","しゅっぱつ","partenza"],["発見","はっけん","scoperta"],["発音","はつおん","pronuncia"]],"s":"登研形開後前食南度持思界"},
+{"k":"者","l":4,"it":"persona","en":"someone, person","on":["しゃ"],"kun":["もの"],"w":[["医者","いしゃ","medico"],["学者","がくしゃ","studioso"],["者","もの","persona",["しゃ","もん"]]],"s":"考老日東明昔映音春昨時百"},
+{"k":"地","l":4,"it":"terra, suolo","en":"ground, earth","on":["ち","じ"],"kun":[],"w":[["地図","ちず","mappa"],["地","ち","terra, suolo",["じ","つし","つち"]],["地震","じしん","terremoto",["じぶるい","ない","なえ"]]],"s":"土在場堂増社去他先告報座"},
+{"k":"業","l":4,"it":"lavoro, attività","en":"business, vocation, arts","on":["ぎょう"],"kun":["わざ"],"w":[["工業","こうぎょう","industria"],["授業","じゅぎょう","lezione"],["作業","さぎょう","lavoro, operazione"]],"s":"様楽構権横校機格遅東果杯"},
+{"k":"方","l":4,"it":"direzione; modo","en":"direction, person, alternative","on":["ほう"],"kun":["かた"],"w":[["夕方","ゆうがた","sera, tardo pomeriggio"],["仕方","しかた","modo, metodo"],["方","ほう","direzione; lato",["え","かた","がた","さま","へ","べ"]]],"s":"旅族放訪日中月五今円六午"},
+{"k":"新","l":4,"it":"nuovo","en":"new","on":["しん"],"kun":["あたら(しい)","あら(た)","にい"],"w":[["新聞","しんぶん","giornale"],["新しい","あたらしい","nuovo"],["新た","あらた","nuovo, rinnovato"]],"s":"断親暗集構楽想質横葉様雑"},
+{"k":"場","l":4,"it":"luogo","en":"location, place","on":["じょう"],"kun":["ば"],"w":[["工場","こうじょう","fabbrica",["こうば"]],["会場","かいじょう","luogo dell'evento"],["売り場","うりば","reparto, punto vendita"]],"s":"増堂土地在報易陽掛煙座社"},
+{"k":"員","l":4,"it":"membro, addetto","en":"employee, member, number","on":["いん"],"kun":[],"w":[["店員","てんいん","commesso",["ていいん"]],["会員","かいいん","socio, membro"],["公務員","こうむいん","dipendente pubblico"]],"s":"問味和命呼喜口否吹名吸右"},
+{"k":"立","l":4,"it":"stare in piedi","en":"stand up, rise, set up","on":["りつ"],"kun":["た(つ)","た(てる)"],"w":[["立つ","たつ","stare in piedi, alzarsi"],["立場","たちば","posizione, punto di vista",["たてば"]],["独立","どくりつ","indipendenza"]],"s":"位音暗産商新本出生四外北"},
+{"k":"開","l":4,"it":"aprire","en":"open, unfold, unseal","on":["かい"],"kun":["ひら(く)","あ(く)","あ(ける)","ひら(ける)"],"w":[["開く","ひらく","aprire, aprirsi",["あく"]],["開ける","あける","aprire",["はだける","ひらける"]],["開始","かいし","inizio, avvio"]],"s":"間閉関問聞発研形場道集朝"},
+{"k":"手","l":4,"it":"mano","en":"hand","on":["しゅ","ず"],"kun":["て"],"w":[["手","て","mano"],["上手","じょうず","bravo, abile",["うわて","かみて","じょうしゅ","じょうて"]],["下手","へた","maldestro, negato",["したて","したで","しもて","ヘタ"]]],"s":"打払才投抜折押招抱持指捕"},
+{"k":"力","l":4,"it":"forza","en":"power, strength, strong","on":["りょく","りき"],"kun":["ちから"],"w":[["力","ちから","forza",["りき","りょく"]],["強力","きょうりょく","potente",["ごうりき"]],["力士","りきし","lottatore di sumo",["りきじ"]]],"s":"加助労勉動努勤務男勝人十"},
+{"k":"問","l":4,"it":"domanda; problema","en":"question, ask, problem","on":["もん"],"kun":["と(う)"],"w":[["質問","しつもん","domanda"],["問題","もんだい","problema; quesito"],["問う","とう","chiedere, domandare"]],"s":"員喜味和命呼口否吹名吸右"},
+{"k":"代","l":4,"it":"sostituire; epoca","en":"substitute, change, convert","on":["だい","たい"],"kun":["か(える)","かわ(る)","よ","か(わる)"],"w":[["時代","じだい","epoca"],["代わり","かわり","sostituto; al posto di",["がわり"]],["近代","きんだい","epoca moderna"]],"s":"仕付他休件任伝何体作住位"},
+{"k":"明","l":4,"it":"luminoso","en":"bright, light","on":["めい","みょう"],"kun":["あ(ける)","あ(かり)","あか(るい)","あき(らか)","あ(くる)","あ(かす)"],"w":[["明日","あした","domani",["あす","みょうにち"]],["明るい","あかるい","luminoso; allegro"],["明らか","あきらか","chiaro, evidente"]],"s":"日昔映春昨時早昼景晴晩朝"},
+{"k":"動","l":4,"it":"muovere","en":"move, motion, change","on":["どう"],"kun":["うご(く)","うご(かす)"],"w":[["自動車","じどうしゃ","automobile"],["動物","どうぶつ","animale"],["動く","うごく","muoversi"]],"s":"勉勤務働勝助労力加努重種"},
+{"k":"京","l":4,"it":"capitale","en":"capital","on":["きょう","けい"],"kun":[],"w":[["東京","とうきょう","Tokyo",["とうけい"]],["京都","きょうと","Kyoto"],["上京","じょうきょう","andare nella capitale (Tokyo)"]],"s":"交高回知味和命呼幸乗否困"},
+{"k":"目","l":4,"it":"occhio","en":"eye, class, look","on":["もく"],"kun":["め"],"w":[["目","め","occhio",["もく"]],["注目","ちゅうもく","attenzione, interesse"],["目的","もくてき","scopo"]],"s":"相眠直着具真夏想本出生四"},
+{"k":"通","l":4,"it":"passare; frequentare","en":"traffic, pass through, avenue","on":["つう","つ"],"kun":["とお(る)","とお(す)","かよ(う)"],"w":[["通る","とおる","passare"],["通う","かよう","frequentare, fare la spola"],["通行","つうこう","transito, passaggio"]],"s":"連速途週進追退逃迷道過達"},
+{"k":"言","l":4,"it":"dire; parola","en":"say, word","on":["げん","ごん"],"kun":["い(う)","こと"],"w":[["言う","いう","dire",["ゆう"]],["言葉","ことば","parola, lingua",["けとば"]],["言語","げんご","lingua, linguaggio",["げんきょ","ごんご"]]],"s":"計記訪許話読説誤調談試信"},
+{"k":"理","l":4,"it":"ragione, logica","en":"logic, arrangement, reason","on":["り"],"kun":[],"w":[["料理","りょうり","cucina, piatto"],["地理","ちり","geografia"],["代理","だいり","rappresentanza, delega"]],"s":"現球王野望程庭美着差全任"},
+{"k":"体","l":4,"it":"corpo","en":"body, substance, object","on":["たい"],"kun":["からだ"],"w":[["体","からだ","corpo",["たい","てい"]],["大体","だいたい","all'incirca; grosso modo"],["一体","いったい","(che) diamine, mai"]],"s":"何作住位休件任供伝代仕信"},
+{"k":"田","l":4,"it":"risaia","en":"rice field, rice paddy","on":["でん"],"kun":["た"],"w":[["田","た","risaia"],["水田","すいでん","risaia allagata"],["新田","しんでん","nuova risaia",["あらた"]]],"s":"男町界番画留由申思更猫便"},
+{"k":"主","l":4,"it":"padrone; principale","en":"lord, chief, master","on":["しゅ"],"kun":["ぬし","おも"],"w":[["主に","おもに","principalmente"],["ご主人","ごしゅじん","(suo) marito"],["株主","かぶぬし","azionista"]],"s":"住注本出生四外北半白母右"},
+{"k":"題","l":4,"it":"argomento, titolo","en":"topic, subject","on":["だい"],"kun":[],"w":[["問題","もんだい","problema; quesito"],["話題","わだい","argomento di conversazione"],["題","だい","titolo, tema"]],"s":"願類頭頼顔頂曜暮暗間景晴"},
+{"k":"意","l":4,"it":"idea; intenzione","en":"idea, mind, heart","on":["い"],"kun":[],"w":[["意味","いみ","significato"],["意見","いけん","opinione"],["注意","ちゅうい","attenzione"]],"s":"悲悪想恐息恥感愛思心念忘"},
+{"k":"不","l":4,"it":"non, in-","en":"negative, non-, bad","on":["ふ"],"kun":[],"w":[["不安","ふあん","ansia, inquietudine"],["不足","ふそく","mancanza, insufficienza"],["不正","ふせい","ingiustizia, irregolarità"]],"s":"否杯三上下万世与七両一日"},
+{"k":"作","l":4,"it":"fare, creare","en":"make, production, prepare","on":["さく","さ"],"kun":["つく(る)"],"w":[["作る","つくる","fare, creare"],["作文","さくぶん","tema, composizione",["さくもん"]],["作業","さぎょう","lavoro, operazione"]],"s":"何体住位休件任供伝代仕信"},
+{"k":"用","l":4,"it":"usare; faccenda","en":"utilize, business, service","on":["よう"],"kun":["もち(いる)"],"w":[["用意","ようい","preparazione"],["用","よう","faccenda, impegno"],["用いる","もちいる","utilizzare"]],"s":"通痛本出生四外北半白母右"},
+{"k":"度","l":4,"it":"grado; volta","en":"degrees, occurrence, time","on":["ど","と"],"kun":["たび"],"w":[["今度","こんど","questa volta; prossima volta"],["一度","いちど","una volta",["ひとたび"]],["度","たび","volta, occasione",["たんび","ど"]]],"s":"渡店座庭取席怒服受広努友"},
+{"k":"強","l":4,"it":"forte","en":"strong","on":["きょう","ごう"],"kun":["つよ(い)","つよ(まる)","つよ(める)","し(いる)"],"w":[["強い","つよい","forte",["こわい"]],["強力","きょうりょく","potente",["ごうりき"]],["強盗","ごうとう","rapinatore; rapina"]],"s":"弟引窓能留風私室屋参台広"},
+{"k":"公","l":4,"it":"pubblico, ufficiale","en":"public, prince, official","on":["こう"],"kun":["おおやけ"],"w":[["公園","こうえん","parco"],["公正","こうせい","equità"],["公務員","こうむいん","dipendente pubblico"]],"s":"八六共具台広去払私参真能"},
+{"k":"持","l":4,"it":"tenere, avere","en":"hold, have","on":["じ"],"kun":["も(つ)","も(てる)"],"w":[["持つ","もつ","tenere, avere"],["気持ち","きもち","sensazione, stato d'animo"],["維持","いじ","mantenimento"]],"s":"捕押招抱投抜折指打払探掛"},
+{"k":"野","l":4,"it":"campo, pianura","en":"plains, field, rustic","on":["や"],"kun":["の"],"w":[["野","の","pianura, campo",["ぬ","や"]],["野菜","やさい","verdura"],["分野","ぶんや","campo, settore"]],"s":"理重問動強教終転族悪週黒"},
+{"k":"以","l":4,"it":"per mezzo di; rispetto a","en":"by means of, because, in view of","on":["い"],"kun":["もっ(て)"],"w":[["以下","いか","al di sotto, non oltre",["いげ"]],["以上","いじょう","al di sopra, almeno"],["以来","いらい","da allora"]],"s":"似人代仕付他今休会件任伝"},
+{"k":"思","l":4,"it":"pensare","en":"think","on":["し"],"kun":["おも(う)"],"w":[["思う","おもう","pensare, credere"],["思い出す","おもいだす","ricordarsi"],["意思","いし","intenzione, volontà"]],"s":"心念恐息恥悪忘急怒悲意必"},
+{"k":"家","l":4,"it":"casa; famiglia","en":"house, home, family","on":["か"],"kun":["いえ","や","うち"],"w":[["家族","かぞく","famiglia"],["家","いえ","casa",["うち","か","け","や","んち"]],["大家","おおや","padrone di casa (affitto)",["たいか","たいけ"]]],"s":"容寄定実官富害完客宿安守"},
+{"k":"世","l":4,"it":"mondo; generazione","en":"generation, world, society","on":["せ","せい"],"kun":["よ"],"w":[["世界","せかい","mondo"],["世","よ","mondo, società; epoca",["せい"]],["世紀","せいき","secolo"]],"s":"不両三上下万与七一葉本出"},
+{"k":"多","l":4,"it":"molto, numeroso","en":"many, frequent, much","on":["た"],"kun":["おお(い)"],"w":[["多分","たぶん","forse, probabilmente"],["多少","たしょう","un po', più o meno"],["多い","おおい","molto, numeroso"]],"s":"夕外名夢夜年行気百先西毎"},
+{"k":"正","l":4,"it":"corretto, giusto","en":"correct, justice, righteous","on":["せい","しょう"],"kun":["ただ(しい)","ただ(す)","まさ(に)"],"w":[["正しい","ただしい","corretto, giusto"],["正月","しょうがつ","Capodanno"],["正直","しょうじき","onesto"]],"s":"止歩一歯同互三上下来与写"},
+{"k":"安","l":4,"it":"economico; tranquillo","en":"relax, cheap, low","on":["あん"],"kun":["やす(い)","やす(らか)"],"w":[["安心","あんしん","sollievo, tranquillità",["あんじん"]],["不安","ふあん","ansia, inquietudine"],["安い","やすい","economico"]],"s":"守完定実官宅家容寄客富害"},
+{"k":"院","l":4,"it":"istituto","en":"inst., institution, temple","on":["いん"],"kun":[],"w":[["病院","びょういん","ospedale"],["医院","いいん","ambulatorio, clinica"],["下院","かいん","camera bassa (parlamento)"]],"s":"除限険降完陽際家容部都寄"},
+{"k":"心","l":4,"it":"cuore, mente","en":"heart, mind, spirit","on":["しん"],"kun":["こころ"],"w":[["安心","あんしん","sollievo, tranquillità",["あんじん"]],["心","こころ","cuore, mente",["しん"]],["中心","ちゅうしん","centro",["なかご"]]],"s":"必忘念思恐息恥悪悲意急怒"},
+{"k":"界","l":4,"it":"mondo; confine","en":"world, boundary","on":["かい"],"kun":[],"w":[["世界","せかい","mondo"],["限界","げんかい","limite"],["業界","ぎょうかい","settore, ambiente professionale"]],"s":"田男町番画留思便由申更猫"},
+{"k":"教","l":4,"it":"insegnare","en":"teach, faith, doctrine","on":["きょう"],"kun":["おし(える)","おそ(わる)"],"w":[["教室","きょうしつ","aula"],["教える","おしえる","insegnare"],["教わる","おそわる","farsi insegnare, imparare"]],"s":"敗政放散数変終務夏降後客"},
+{"k":"文","l":4,"it":"frase; letteratura","en":"sentence, literature, style","on":["ぶん","もん"],"kun":["ふみ"],"w":[["作文","さくぶん","tema, composizione",["さくもん"]],["文字","もじ","lettera, carattere",["もんじ"]],["文章","ぶんしょう","testo, frase",["もんじょう","もんぞう"]]],"s":"対日中月五今円六午水木天"},
+{"k":"元","l":4,"it":"origine; ex","en":"beginning, former time, origin","on":["げん","がん"],"kun":["もと"],"w":[["元気","げんき","in forma, vivace"],["元","もと","origine; ex",["げん","ユアン"]],["元日","がんじつ","primo dell'anno",["がんにち"]]],"s":"完兄先光院日中月五今円六"},
+{"k":"重","l":4,"it":"pesante; importante","en":"heavy, important, esteem","on":["じゅう","ちょう"],"kun":["おも(い)","かさ(ねる)","かさ(なる)"],"w":[["重い","おもい","pesante"],["重大","じゅうだい","grave, serio"],["重ねる","かさねる","sovrapporre, impilare"]],"s":"動種野働後前食南発度持思"},
+{"k":"近","l":4,"it":"vicino","en":"near, early, akin","on":["きん"],"kun":["ちか(い)"],"w":[["近い","ちかい","vicino"],["近く","ちかく","nelle vicinanze"],["近代","きんだい","epoca moderna"]],"s":"迎返追退込逃迷連速途週進"},
+{"k":"考","l":4,"it":"pensare, riflettere","en":"consider, think over","on":["こう"],"kun":["かんが(える)"],"w":[["考える","かんがえる","pensare, riflettere"],["考え","かんがえ","pensiero, idea"],["参考","さんこう","riferimento, consultazione"]],"s":"老者与写年行気百先名西毎"},
+{"k":"画","l":4,"it":"immagine; tratto","en":"brush-stroke, picture","on":["が","かく"],"kun":[],"w":[["映画","えいが","film"],["映画館","えいがかん","cinema (sala)"],["計画","けいかく","piano, progetto"]],"s":"田男界町留番由申思百更便"},
+{"k":"海","l":4,"it":"mare","en":"sea, ocean","on":["かい"],"kun":["うみ"],"w":[["海","うみ","mare",["み","わた","わだ"]],["海外","かいがい","estero"],["海岸","かいがん","costa, spiaggia"]],"s":"洋活洗注法治泳毎済流消浮"},
+{"k":"売","l":4,"it":"vendere","en":"sell","on":["ばい"],"kun":["う(れる)","う(る)"],"w":[["売る","うる","vendere"],["売り場","うりば","reparto, punto vendita"],["販売","はんばい","vendita",["ハンバイ"]]],"s":"声四仕兄先空受写帰商婦見"},
+{"k":"知","l":4,"it":"sapere, conoscere","en":"know, wisdom","on":["ち"],"kun":["し(らせる)","し(る)"],"w":[["知る","しる","sapere, conoscere"],["知事","ちじ","governatore di prefettura"],["知らせる","しらせる","informare"]],"s":"回味和命呼口医乗否困吹名"},
+{"k":"道","l":4,"it":"strada","en":"road-way, street, district","on":["どう","とう"],"kun":["みち"],"w":[["道","みち","strada",["ち","ぢ","どう"]],["水道","すいどう","acquedotto, acqua corrente"],["柔道","じゅうどう","judo"]],"s":"過達週進違遠連速適途運遅"},
+{"k":"集","l":4,"it":"raccogliere, radunare","en":"gather, meet, congregate","on":["しゅう"],"kun":["あつ(まる)","あつ(める)"],"w":[["集める","あつめる","raccogliere, radunare"],["集まる","あつまる","radunarsi"],["集中","しゅうちゅう","concentrazione"]],"s":"雑権難進格構葉相横新楽想"},
+{"k":"別","l":4,"it":"separare; altro","en":"separate, branch off, diverge","on":["べつ"],"kun":["わか(れる)"],"w":[["特別","とくべつ","speciale"],["別","べつ","distinto, altro",["べち","わけ"]],["別れる","わかれる","separarsi, lasciarsi"]],"s":"初判利刻列到割制切前回否"},
+{"k":"物","l":4,"it":"cosa, oggetto","en":"thing, object, matter","on":["ぶつ","もつ"],"kun":["もの"],"w":[["動物","どうぶつ","animale"],["建物","たてもの","edificio"],["荷物","にもつ","bagaglio"]],"s":"牛特年件降解国長東金学雨"},
+{"k":"使","l":4,"it":"usare","en":"use, send on a mission, order","on":["し"],"kun":["つか(う)"],"w":[["使う","つかう","usare"],["大使館","たいしかん","ambasciata"],["使用","しよう","uso"]],"s":"係便供何体作住信位例休借"},
+{"k":"品","l":4,"it":"articolo, merce","en":"goods, refinement, dignity","on":["ひん"],"kun":["しな"],"w":[["食料品","しょくりょうひん","generi alimentari"],["品物","しなもの","articolo, merce"],["作品","さくひん","opera (artistica)"]],"s":"員味和命呼問告商否君吹名"},
+{"k":"計","l":4,"it":"misura; piano","en":"plot, plan, scheme","on":["けい"],"kun":["はか(る)"],"w":[["時計","とけい","orologio",["ときはかり"]],["会計","かいけい","contabilità; conto"],["計る","はかる","misurare"]],"s":"言記訪許話読説誤調談試語"},
+{"k":"死","l":4,"it":"morte","en":"death, die","on":["し"],"kun":["し(ぬ)"],"w":[["死","し","morte"],["死ぬ","しぬ","morire"],["死亡","しぼう","decesso"]],"s":"残老列北化花例指能年行気"},
+{"k":"特","l":4,"it":"speciale","en":"special","on":["とく"],"kun":[],"w":[["特に","とくに","in particolare"],["特別","とくべつ","speciale"],["特急","とっきゅう","treno espresso"]],"s":"牛物時持待等降得年件解高"},
+{"k":"私","l":4,"it":"io; privato","en":"private, i, me","on":["し"],"kun":["わたし","わたくし"],"w":[["私","わたし","io",["あたい","あたくし","あたし","あっし","あて","し","わい","わし","わたい","わたくし","わっし","わっち","わて","わらわ"]],["私用","しよう","uso personale"],["私立","しりつ","privato (istituto)",["わたくしりつ"]]],"s":"秋科種程利積和台広去乗払"},
+{"k":"始","l":4,"it":"iniziare","en":"commence, begin","on":["し"],"kun":["はじ(める)","はじ(まる)"],"w":[["始め","はじめ","inizio"],["始まる","はじまる","cominciare"],["開始","かいし","inizio, avvio"]],"s":"妹姉女好娘妻婚婦治要安努"},
+{"k":"朝","l":4,"it":"mattina","en":"morning, dynasty, regime","on":["ちょう"],"kun":["あさ"],"w":[["朝","あさ","mattina",["あした","ちょう"]],["毎朝","まいあさ","ogni mattina",["まいちょう"]],["早朝","そうちょう","mattina presto"]],"s":"期望明早服草月有間景晴晩"},
+{"k":"運","l":4,"it":"trasportare; fortuna","en":"carry, luck, destiny","on":["うん"],"kun":["はこ(ぶ)"],"w":[["運転手","うんてんしゅ","autista"],["運ぶ","はこぶ","trasportare"],["運","うん","fortuna, sorte"]],"s":"連道過達週進違遠遅速適途"},
+{"k":"終","l":4,"it":"fine, finire","en":"end, finish","on":["しゅう"],"kun":["お(える)","おわ(る)","お(わる)"],"w":[["終わる","おわる","finire"],["終わり","おわり","fine"],["最終","さいしゅう","ultimo, finale"]],"s":"経組紙給絶絵約続緒冬教敗"},
+{"k":"台","l":4,"it":"supporto, piedistallo","en":"pedestal, a stand, counter for machines and vehicles","on":["だい","たい"],"kun":[],"w":[["台","だい","piedistallo, supporto",["うてな","たい"]],["台風","たいふう","tifone"],["台所","だいどころ","cucina",["だいどこ"]]],"s":"口右名吸否吹号味和命呼向"},
+{"k":"広","l":4,"it":"ampio","en":"wide, broad, spacious","on":["こう"],"kun":["ひろ(まる)","ひろ(がる)","ひろ(い)","ひろ(める)","ひろ(げる)"],"w":[["広い","ひろい","ampio, spazioso"],["広げる","ひろげる","allargare, stendere"],["広告","こうこく","pubblicità"]],"s":"店座庭台去払公私度参能留"},
+{"k":"住","l":4,"it":"abitare","en":"dwell, reside, live","on":["じゅう"],"kun":["す(む)"],"w":[["住所","じゅうしょ","indirizzo"],["住む","すむ","abitare"],["住宅","じゅうたく","abitazione"]],"s":"何体作位休件任供伝代仕信"},
+{"k":"真","l":4,"it":"vero","en":"true, reality, buddhist sect","on":["しん"],"kun":["ま"],"w":[["写真","しゃしん","fotografia"],["真理","しんり","verità"],["真っ赤","まっか","rosso acceso"]],"s":"具眠相着直師昼係船目来前"},
+{"k":"有","l":4,"it":"esserci, avere","en":"possess, have, exist","on":["ゆう","う"],"kun":["あ(る)"],"w":[["有名","ゆうめい","famoso"],["有る","ある","esserci, avere"],["有無","うむ","presenza o assenza",["ゆうむ"]]],"s":"月服期望朝右左友明育在存"},
+{"k":"口","l":4,"it":"bocca","en":"mouth","on":["こう","く"],"kun":["くち"],"w":[["口","くち","bocca",["く","こう"]],["出口","でぐち","uscita"],["人口","じんこう","popolazione"]],"s":"回右台名吸否吹味和命呼号"},
+{"k":"少","l":4,"it":"poco","en":"few, little","on":["しょう"],"kun":["すこ(し)","すく(ない)"],"w":[["少し","すこし","un po'"],["少ない","すくない","poco, scarso"],["少年","しょうねん","ragazzo"]],"s":"小歩午必失才先宅告君京弟"},
+{"k":"町","l":4,"it":"città, quartiere","en":"town, village, block","on":["ちょう"],"kun":["まち"],"w":[["町","まち","città, quartiere",["ちょう"]],["町長","ちょうちょう","sindaco di cittadina"],["下町","したまち","quartiere popolare"]],"s":"田男界画番留由申思打更予"},
+{"k":"料","l":4,"it":"tariffa; materiale","en":"fee, materials","on":["りょう"],"kun":[],"w":[["料理","りょうり","cucina, piatto"],["食料品","しょくりょうひん","generi alimentari"],["料金","りょうきん","tariffa"]],"s":"米科迷来断精歯数時高書校"},
+{"k":"工","l":4,"it":"costruzione, artigianato","en":"craft, construction","on":["こう","く"],"kun":[],"w":[["工場","こうじょう","fabbrica",["こうば"]],["工業","こうぎょう","industria"],["大工","だいく","carpentiere"]],"s":"左式差空大三上子下小山女"},
+{"k":"建","l":4,"it":"costruire","en":"build","on":["けん"],"kun":["た(てる)","た(つ)"],"w":[["建てる","たてる","costruire"],["建物","たてもの","edificio"],["建設","けんせつ","costruzione"]],"s":"書事妻庭後前食南発度持思"},
+{"k":"空","l":4,"it":"cielo; vuoto","en":"empty, sky, void","on":["くう"],"kun":["あ(く)","す(く)","そら","から","あ(ける)"],"w":[["空気","くうき","aria"],["空","そら","cielo",["うつお","うつせ","うつほ","うろ","から","くう"]],["空く","あく","liberarsi, svuotarsi",["すく"]]],"s":"突究定実官窓完家安字式容"},
+{"k":"急","l":4,"it":"fretta; improvviso","en":"hurry, emergency, sudden","on":["きゅう"],"kun":["いそ(ぐ)"],"w":[["急","きゅう","improvviso, urgente"],["特急","とっきゅう","treno espresso"],["急ぐ","いそぐ","affrettarsi"]],"s":"思念恐息恥怒悪忘心悲意必"},
+{"k":"止","l":4,"it":"fermare","en":"stop, halt","on":["し"],"kun":["と(める)","と(まる)","や(める)","や(む)","よ(す)","とど(まる)"],"w":[["止まる","とまる","fermarsi",["とどまる","やまる"]],["中止","ちゅうし","sospensione, annullamento"],["止む","やむ","cessare, smettere"]],"s":"正歩歯歳日中月五今円六午"},
+{"k":"送","l":4,"it":"mandare","en":"escort, send","on":["そう"],"kun":["おく(る)"],"w":[["送る","おくる","mandare; accompagnare"],["見送り","みおくり","saluto a chi parte"],["運送","うんそう","trasporto"]],"s":"追退逃迷連速途近週進迎返"},
+{"k":"切","l":4,"it":"tagliare","en":"cut, cutoff, be sharp","on":["せつ","さい"],"kun":["き(れる)","き(る)"],"w":[["大切","たいせつ","importante, prezioso",["おおぎり","たいせち"]],["切手","きって","francobollo",["きれて"]],["一切","いっさい","tutto; (non) affatto"]],"s":"初別七万列成判利制刻到宅"},
+{"k":"転","l":4,"it":"girare, rotolare","en":"revolve, turn around, change","on":["てん"],"kun":["ころ(ぶ)","ころ(がる)","ころ(がす)"],"w":[["自転車","じてんしゃ","bicicletta",["じでんしゃ"]],["運転手","うんてんしゅ","autista"],["転ぶ","ころぶ","cadere, inciampare",["まろぶ"]]],"s":"車連運伝問動理強野教終族"},
+{"k":"研","l":4,"it":"studio; affilare","en":"polish, study of, sharpen","on":["けん"],"kun":["と(ぐ)"],"w":[["研究","けんきゅう","ricerca"],["研究室","けんきゅうしつ","laboratorio, studio"],["研究者","けんきゅうしゃ","ricercatore"]],"s":"石破確発形開後前食南度持"},
+{"k":"足","l":4,"it":"piede, gamba; bastare","en":"leg, foot, be sufficient","on":["そく"],"kun":["あし","た(りる)","た(す)","た(る)"],"w":[["足","あし","piede, gamba",["そく"]],["不足","ふそく","mancanza, insufficienza"],["足す","たす","aggiungere, sommare"]],"s":"路見来男車何社言体作近売"},
+{"k":"究","l":4,"it":"ricerca","en":"research, study","on":["きゅう"],"kun":[],"w":[["研究","けんきゅう","ricerca"],["研究室","けんきゅうしつ","laboratorio, studio"],["研究者","けんきゅうしゃ","ricercatore"]],"s":"突窓空九見来男車何社言体"},
+{"k":"楽","l":4,"it":"piacere; musica","en":"music, comfort, ease","on":["がく","らく"],"kun":["たの(しい)","たの(しむ)"],"w":[["音楽","おんがく","musica"],["楽しい","たのしい","divertente, piacevole"],["楽","らく","comodo, facile",["がく"]]],"s":"構横様格権校東杯機業木集"},
+{"k":"起","l":4,"it":"alzarsi, svegliare","en":"rouse, wake up, get up","on":["き"],"kun":["お(こる)","お(こす)","お(きる)"],"w":[["起こす","おこす","svegliare; provocare"],["起きる","おきる","svegliarsi, alzarsi"],["起源","きげん","origine"]],"s":"走越記配徒港選時高書校員"},
+{"k":"着","l":4,"it":"indossare; arrivare","en":"don, arrive, wear","on":["ちゃく"],"kun":["き(る)","つ(く)","つ(ける)","き(せる)"],"w":[["着る","きる","indossare"],["着く","つく","arrivare",["はく"]],["到着","とうちゃく","arrivo"]],"s":"差眠相直目美真程理現球弟"},
+{"k":"店","l":4,"it":"negozio","en":"store, shop","on":["てん"],"kun":["みせ","たな"],"w":[["店","みせ","negozio",["たな","てん"]],["店員","てんいん","commesso",["ていいん"]],["喫茶店","きっさてん","caffetteria",["きっちゃてん"]]],"s":"広座庭度点国長東金学雨事"},
+{"k":"病","l":4,"it":"malattia","en":"ill, sick","on":["びょう"],"kun":["や(む)","やまい"],"w":[["病院","びょういん","ospedale"],["病気","びょうき","malattia",["やまいけ"]],["病室","びょうしつ","camera d'ospedale"]],"s":"疲痛時高書校員通家院特真"},
+{"k":"質","l":4,"it":"qualità, sostanza","en":"substance, quality, matter","on":["しつ","しち"],"kun":[],"w":[["質問","しつもん","domanda"],["質","しつ","qualità",["しち","たち"]],["人質","ひとじち","ostaggio"]],"s":"賛資買貸費責貧財負慣敗新"},
+{"k":"待","l":4,"it":"aspettare","en":"wait, depend on","on":["たい"],"kun":["ま(つ)"],"w":[["待つ","まつ","aspettare"],["期待","きたい","aspettativa"],["招待","しょうたい","invito",["しょうだい"]]],"s":"得彼徒役後御持時特等前食"},
+{"k":"試","l":4,"it":"provare, test","en":"test, try, attempt","on":["し"],"kun":["ため(す)","こころ(みる)"],"w":[["試験","しけん","esame"],["試す","ためす","provare, testare"],["試み","こころみ","tentativo"]],"s":"話読説誤調談訪許語認記言"},
+{"k":"族","l":4,"it":"famiglia, tribù","en":"tribe, family","on":["ぞく"],"kun":[],"w":[["家族","かぞく","famiglia"],["民族","みんぞく","popolo, etnia"],["親族","しんぞく","parenti",["うから"]]],"s":"旅方遊訪知放候御海医年毎"},
+{"k":"銀","l":4,"it":"argento","en":"silver","on":["ぎん"],"kun":[],"w":[["銀行","ぎんこう","banca"],["銀","ぎん","argento",["かな","かね","しろかね","しろがね"]],["銀色","ぎんいろ","color argento"]],"s":"金限退良語聞読歌駅関際認"},
+{"k":"早","l":4,"it":"presto; veloce","en":"early, fast","on":["そう","さっ"],"kun":["はや(い)","はや(まる)","はや(める)"],"w":[["早い","はやい","presto; veloce"],["早口","はやくち","parlare in fretta",["はやぐち"]],["早朝","そうちょう","mattina presto"]],"s":"日明昔映春昨草時昼景晴晩"},
+{"k":"映","l":4,"it":"riflettere, proiettare","en":"reflect, reflection, projection","on":["えい"],"kun":["うつ(る)","うつ(す)","は(える)"],"w":[["映画","えいが","film"],["映る","うつる","riflettersi, apparire"],["映える","はえる","risplendere, risaltare",["ばえる","バエる"]]],"s":"春昨日時明昔昼早景晴晩暗"},
+{"k":"親","l":4,"it":"genitore; intimo","en":"parent, intimacy, relative","on":["しん"],"kun":["おや","した(しい)","した(しむ)"],"w":[["親","おや","genitore",["しん"]],["両親","りょうしん","genitori",["ふたおや"]],["親しい","したしい","intimo, amichevole",["ちかしい"]]],"s":"観覚規新見横構機権箱暗様"},
+{"k":"験","l":4,"it":"verifica, prova","en":"verification, effect, testing","on":["けん"],"kun":[],"w":[["試験","しけん","esame"],["実験","じっけん","esperimento"],["体験","たいけん","esperienza"]],"s":"馬駅険題曜職難観顔類優警"},
+{"k":"英","l":4,"it":"inglese, Inghilterra","en":"england, english, hero","on":["えい"],"kun":[],"w":[["英語","えいご","inglese (lingua)"],["英文","えいぶん","testo in inglese"],["英字","えいじ","lettera inglese"]],"s":"若苦花茶草葉落薬映猫満備"},
+{"k":"医","l":4,"it":"medicina; medico","en":"doctor, medicine","on":["い"],"kun":[],"w":[["医者","いしゃ","medico"],["医学","いがく","medicina (scienza)"],["医院","いいん","ambulatorio, clinica"]],"s":"知族候見来男車何社言体作"},
+{"k":"仕","l":4,"it":"servire; fare","en":"attend, doing, official","on":["し"],"kun":[],"w":[["仕事","しごと","lavoro"],["仕方","しかた","modo, metodo"],["仕える","つかえる","servire"]],"s":"代付他休件任伝何体作住位"},
+{"k":"去","l":4,"it":"passato; andarsene","en":"gone, past, quit","on":["きょ","こ"],"kun":["さ(る)"],"w":[["去年","きょねん","l'anno scorso",["こぞ"]],["過去","かこ","passato"],["去る","さる","andarsene, lasciare"]],"s":"参土室屋台広払地公社私先"},
+{"k":"味","l":4,"it":"sapore","en":"flavor, taste","on":["み"],"kun":["あじ","あじ(わう)"],"w":[["意味","いみ","significato"],["味","あじ","sapore",["み"]],["気味","きみ","sensazione",["きあじ","きび","ぎみ"]]],"s":"和命呼口否吹名員吸右問台"},
+{"k":"写","l":4,"it":"copiare; fotografare","en":"copy, be photographed, describe","on":["しゃ"],"kun":["うつ(す)","うつ(る)"],"w":[["写真","しゃしん","fotografia"],["写す","うつす","copiare; fotografare"],["写る","うつる","venire in foto"]],"s":"与正同考互号一三上下来両"},
+{"k":"字","l":4,"it":"carattere, lettera","en":"character, letter, word","on":["じ"],"kun":[],"w":[["字","じ","carattere, lettera",["あざ","あざな"]],["漢字","かんじ","kanji"],["文字","もじ","lettera, carattere",["もんじ"]]],"s":"子学存安好守完定実官宅家"},
+{"k":"答","l":4,"it":"risposta","en":"solution, answer","on":["とう"],"kun":["こた(える)"],"w":[["答","こたえ","risposta",["いらえ"]],["答える","こたえる","rispondere"],["答案","とうあん","foglio delle risposte"]],"s":"等笑箱給合間場開道集朝運"},
+{"k":"夜","l":4,"it":"notte","en":"night, evening","on":["や"],"kun":["よ","よる"],"w":[["夜","よる","notte, sera",["や","よ"]],["今夜","こんや","stasera, stanotte"],["夜中","よなか","notte fonda",["やちゅう","よじゅう"]]],"s":"似多外放供幸国京使例何体"},
+{"k":"音","l":4,"it":"suono","en":"sound, noise","on":["おん"],"kun":["おと","ね"],"w":[["音楽","おんがく","musica"],["音","おと","suono, rumore",["おん","ね"]],["本音","ほんね","vera intenzione"]],"s":"暗立映春昨日時東書者明昔"},
+{"k":"注","l":4,"it":"versare","en":"pour, irrigate, shed (tears)","on":["ちゅう"],"kun":["そそ(ぐ)","さ(す)","つ(ぐ)"],"w":[["注意","ちゅうい","attenzione"],["注文","ちゅうもん","ordinazione",["ちゅうぶん"]],["注ぐ","そそぐ","versare",["つぐ"]]],"s":"法治泳洋活洗済海決流消浮"},
+{"k":"帰","l":4,"it":"ritorno a casa","en":"homecoming, arrive at, lead to","on":["き"],"kun":["かえ(る)","かえ(す)"],"w":[["帰り","かえり","ritorno"],["帰る","かえる","tornare a casa"],["帰宅","きたく","rientro a casa"]],"s":"婦席師常市制倒寝雪急側刻"},
+{"k":"古","l":4,"it":"vecchio, antico","en":"old","on":["こ"],"kun":["ふる(い)"],"w":[["古い","ふるい","vecchio, antico"],["中古","ちゅうこ","usato, di seconda mano",["ちゅうぶる"]],["古代","こだい","antichità"]],"s":"苦居右台号名同合向吸口告"},
+{"k":"歌","l":4,"it":"canzone; cantare","en":"song, sing","on":["か"],"kun":["うた","うた(う)"],"w":[["歌","うた","canzone"],["歌う","うたう","cantare"],["歌手","かしゅ","cantante"]],"s":"欲欠次飲何吹語聞読銀駅関"},
+{"k":"買","l":4,"it":"comprare","en":"buy","on":["ばい"],"kun":["か(う)"],"w":[["買い物","かいもの","spesa, acquisti",["かいもん"]],["買う","かう","comprare"],["売買","ばいばい","compravendita",["ばいかい","バイカイ"]]],"s":"貸費資責貧財質負賛置敗罪"},
+{"k":"悪","l":4,"it":"cattivo","en":"bad, vice, rascal","on":["あく","お"],"kun":["わる(い)"],"w":[["悪","あく","male, malvagità",["わる","ワル"]],["悪口","わるくち","maldicenza, insulto",["あっこう","わるぐち"]],["悪い","わるい","cattivo",["がたい","にくい"]]],"s":"恐息悲恥意思心念忘急想怒"},
+{"k":"図","l":4,"it":"mappa, disegno","en":"map, drawing, plan","on":["ず","と"],"kun":["はか(る)"],"w":[["地図","ちず","mappa"],["図書館","としょかん","biblioteca",["ずしょかん"]],["図る","はかる","progettare, tentare"]],"s":"回困因四国園否冷吹気名知"},
+{"k":"週","l":4,"it":"settimana","en":"week","on":["しゅう"],"kun":[],"w":[["今週","こんしゅう","questa settimana"],["先週","せんしゅう","settimana scorsa"],["毎週","まいしゅう","ogni settimana"]],"s":"進道連過達速途違追退遠逃"},
+{"k":"室","l":4,"it":"stanza","en":"room, apartment, chamber","on":["しつ"],"kun":["むろ"],"w":[["教室","きょうしつ","aula"],["研究室","けんきゅうしつ","laboratorio, studio"],["会議室","かいぎしつ","sala riunioni"]],"s":"屋客家定実官容害完寄宿安"},
+{"k":"歩","l":4,"it":"camminare","en":"walk, counter for steps","on":["ほ","ぶ"],"kun":["ある(く)","あゆ(む)"],"w":[["歩く","あるく","camminare"],["歩道","ほどう","marciapiede"],["進歩","しんぽ","progresso"]],"s":"歳止少正歯京風告君小必失"},
+{"k":"風","l":4,"it":"vento; stile","en":"wind, air, style","on":["ふう","ふ"],"kun":["かぜ","かざ"],"w":[["台風","たいふう","tifone"],["風","かぜ","vento",["ふう","ふり"]],["お風呂","おふろ","bagno, vasca"]],"s":"歩差強告君必失処弟先宅午"},
+{"k":"紙","l":4,"it":"carta","en":"paper","on":["し"],"kun":["かみ"],"w":[["紙","かみ","carta",["し"]],["手紙","てがみ","lettera (posta)"],["用紙","ようし","modulo; foglio"]],"s":"経約組給絶絵続終緒係婚民"},
+{"k":"黒","l":4,"it":"nero","en":"black","on":["こく"],"kun":["くろ","くろ(い)"],"w":[["黒","くろ","nero (nome)"],["黒い","くろい","nero"],["黒板","こくばん","lavagna"]],"s":"問動理強野教終転族悪週習"},
+{"k":"花","l":4,"it":"fiore","en":"flower","on":["か"],"kun":["はな"],"w":[["花","はな","fiore"],["花見","はなみ","ammirare i ciliegi in fiore"],["花瓶","かびん","vaso da fiori",["かへい","けびょう","はながめ"]]],"s":"英若苦化茶草葉落何体作住"},
+{"k":"春","l":4,"it":"primavera","en":"springtime, spring (season)","on":["しゅん"],"kun":["はる"],"w":[["春","はる","primavera"],["春休み","はるやすみ","vacanze di primavera"],["青春","せいしゅん","giovinezza"]],"s":"映昨日時明昔昼早景晴晩暗"},
+{"k":"赤","l":4,"it":"rosso","en":"red","on":["せき"],"kun":["あか","あか(い)"],"w":[["赤い","あかい","rosso"],["赤","あか","rosso (nome)"],["赤ちゃん","あかちゃん","neonato"]],"s":"変見来男車何社言体作近売"},
+{"k":"青","l":4,"it":"blu; verde","en":"blue, green","on":["せい"],"kun":["あお","あお(い)"],"w":[["青","あお","blu (nome)"],["青い","あおい","blu"],["青年","せいねん","giovane"]],"s":"静情晴精国長東金学雨事者"},
+{"k":"館","l":4,"it":"edificio, palazzo","en":"building, mansion, large building","on":["かん"],"kun":[],"w":[["大使館","たいしかん","ambasciata"],["図書館","としょかん","biblioteca",["ずしょかん"]],["映画館","えいがかん","cinema (sala)"]],"s":"飲飯食官察富演寄寒寝家容"},
+{"k":"屋","l":4,"it":"negozio; tetto","en":"roof, house, shop","on":["おく"],"kun":["や"],"w":[["部屋","へや","stanza"],["屋根","やね","tetto"],["屋上","おくじょう","terrazza sul tetto"]],"s":"室居局去昼係前便使真参能"},
+{"k":"色","l":4,"it":"colore","en":"color","on":["しょく","しき"],"kun":["いろ"],"w":[["色","いろ","colore",["しき","しょく"]],["茶色","ちゃいろ","marrone"],["景色","けしき","paesaggio",["けいしょく"]]],"s":"絶年行気百先名西毎休会同"},
+{"k":"走","l":4,"it":"correre","en":"run","on":["そう"],"kun":["はし(る)"],"w":[["走る","はしる","correre"],["走者","そうしゃ","corridore"],["走行","そうこう","marcia (di un veicolo)"]],"s":"起越徒見来男車何社言体作"},
+{"k":"秋","l":4,"it":"autunno","en":"autumn","on":["しゅう"],"kun":["あき"],"w":[["秋","あき","autunno",["とき"]],["春秋","しゅんじゅう","primavera e autunno",["はるあき"]],["千秋楽","せんしゅうらく","ultimo giorno di un torneo o spettacolo"]],"s":"科私種程積乗火和利談煙後"},
+{"k":"夏","l":4,"it":"estate","en":"summer","on":["か","げ"],"kun":["なつ"],"w":[["夏","なつ","estate",["か","げ"]],["夏休み","なつやすみ","vacanze estive"],["夏場","なつば","periodo estivo"]],"s":"眠教政相変敗降放後終務客"},
+{"k":"習","l":4,"it":"imparare","en":"learn","on":["しゅう"],"kun":["なら(う)"],"w":[["学習","がくしゅう","studio, apprendimento"],["習う","ならう","imparare (da qualcuno)"],["習慣","しゅうかん","abitudine"]],"s":"白皆楽問動理強野教終転族"},
+{"k":"駅","l":4,"it":"stazione","en":"station","on":["えき"],"kun":[],"w":[["駅","えき","stazione"],["駅前","えきまえ","davanti alla stazione"],["駅員","えきいん","addetto della stazione"]],"s":"馬験昼語聞読銀歌関際認増"},
+{"k":"洋","l":4,"it":"oceano; occidentale","en":"ocean, sea, foreign","on":["よう"],"kun":[],"w":[["洋服","ようふく","abiti occidentali"],["西洋","せいよう","Occidente"],["東洋","とうよう","Oriente"]],"s":"活洗注法治泳済海流消浮漢"},
+{"k":"旅","l":4,"it":"viaggio","en":"trip, travel","on":["りょ"],"kun":["たび"],"w":[["旅行","りょこう","viaggio"],["旅","たび","viaggio",["りょ"]],["旅館","りょかん","locanda tradizionale giapponese"]],"s":"族方遊訪放海年毎御時高書"},
+{"k":"服","l":4,"it":"vestito","en":"clothing, admit, obey","on":["ふく"],"kun":[],"w":[["服","ふく","vestito",["ぶく"]],["洋服","ようふく","abiti occidentali"],["服装","ふくそう","abbigliamento"]],"s":"月有期望朝報明取育度背受"},
+{"k":"夕","l":4,"it":"sera","en":"evening","on":[],"kun":["ゆう"],"w":[["夕方","ゆうがた","sera, tardo pomeriggio"],["夕飯","ゆうはん","cena",["ゆうめし"]],["夕食","ゆうしょく","cena"]],"s":"多外名夢夜大三上子下小山"},
+{"k":"借","l":4,"it":"prendere in prestito","en":"borrow, rent","on":["しゃく"],"kun":["か(りる)"],"w":[["借りる","かりる","prendere in prestito"],["借金","しゃっきん","debito"],["借り","かり","debito, prestito"]],"s":"値信偶供偉倒何体作住位側"},
+{"k":"曜","l":4,"it":"giorno della settimana","en":"weekday","on":["よう"],"kun":[],"w":[["火曜日","かようび","martedì"],["金曜日","きんようび","venerdì"],["月曜日","げつようび","lunedì"]],"s":"暮暗景晴晩時難映春昨題観"},
+{"k":"飲","l":4,"it":"bere","en":"drink, smoke, take","on":["いん"],"kun":["の(む)"],"w":[["飲み物","のみもの","bevanda"],["飲む","のむ","bere"],["飲食","いんしょく","mangiare e bere",["おんじき"]]],"s":"食飯館欲歌欠吹次間場開道"},
+{"k":"肉","l":4,"it":"carne","en":"meat","on":["にく"],"kun":[],"w":[["肉","にく","carne",["しし"]],["牛肉","ぎゅうにく","carne di manzo"],["豚肉","ぶたにく","carne di maiale",["とんにく"]]],"s":"育背能腹年行気百先名西毎"},
+{"k":"貸","l":4,"it":"prestare","en":"lend","on":["たい"],"kun":["か(す)","かし"],"w":[["貸す","かす","prestare"],["貸し出し","かしだし","prestito (es. biblioteca)"],["賃貸","ちんたい","locazione, affitto"]],"s":"買費資責貧財質負賛敗員側"},
+{"k":"堂","l":4,"it":"sala pubblica","en":"public chamber, hall","on":["どう"],"kun":[],"w":[["食堂","しょくどう","mensa, sala da pranzo",["じきどう"]],["講堂","こうどう","auditorium"],["堂","どう","tempio, sala"]],"s":"場常増地土在告報問員覚喜"},
+{"k":"鳥","l":4,"it":"uccello","en":"bird, chicken","on":["ちょう"],"kun":["とり"],"w":[["鳥","とり","uccello",["トリ"]],["小鳥","ことり","uccellino"],["野鳥","やちょう","uccello selvatico"]],"s":"鳴問動理強野教終転族悪週"},
+{"k":"飯","l":4,"it":"riso cotto; pasto","en":"meal, boiled rice","on":["はん"],"kun":["めし"],"w":[["飯","めし","riso cotto; pasto",["いい","まま","まんま"]],["夕飯","ゆうはん","cena",["ゆうめし"]],["朝御飯","あさごはん","colazione"]],"s":"食飲館返間場開道集朝運着"},
+{"k":"勉","l":4,"it":"sforzo, impegno","en":"exertion, endeavour, encourage","on":["べん"],"kun":[],"w":[["勉強","べんきょう","studio"],["勤勉","きんべん","diligenza"]],"s":"動勤助労務力勝加努晩男働"},
+{"k":"冬","l":4,"it":"inverno","en":"winter","on":["とう"],"kun":["ふゆ"],"w":[["冬","ふゆ","inverno"],["冬休み","ふゆやすみ","vacanze invernali"],["冬季","とうき","stagione invernale"]],"s":"終二処冷三放政変教敗後客"},
+{"k":"昼","l":4,"it":"giorno, mezzogiorno","en":"daytime, noon","on":["ちゅう"],"kun":["ひる"],"w":[["昼","ひる","mezzogiorno, giorno"],["昼間","ひるま","durante il giorno",["ちゅうかん"]],["昼食","ちゅうしょく","pranzo",["ちゅうじき","ひるげ"]]],"s":"映春昨時明昔日早景晴晩暗"},
+{"k":"茶","l":4,"it":"tè","en":"tea","on":["ちゃ","さ"],"kun":[],"w":[["お茶","おちゃ","tè"],["茶色","ちゃいろ","marrone"],["喫茶店","きっさてん","caffetteria",["きっちゃてん"]]],"s":"英若苦草花葉落薬余全術猫"},
+{"k":"弟","l":4,"it":"fratello minore","en":"younger brother, faithful service to elders","on":["てい","だい"],"kun":["おとうと"],"w":[["弟","おとうと","(mio) fratello minore",["おと","おとと","てい"]],["兄弟","きょうだい","fratelli",["けいてい"]],["弟子","でし","discepolo, allievo",["ていし"]]],"s":"引強差告声君着先歩在宅存"},
+{"k":"牛","l":4,"it":"mucca","en":"cow","on":["ぎゅう"],"kun":["うし"],"w":[["牛肉","ぎゅうにく","carne di manzo"],["牛","うし","mucca, bue",["ぎゅう","ウシ"]],["牛乳","ぎゅうにゅう","latte di mucca"]],"s":"物特年件降日中月五今円六"},
+{"k":"魚","l":4,"it":"pesce","en":"fish","on":["ぎょ"],"kun":["うお","さかな"],"w":[["魚","さかな","pesce",["うお"]],["金魚","きんぎょ","pesce rosso",["キンギョ"]],["魚類","ぎょるい","i pesci (classe)"]],"s":"問動理強野教終転族悪週黒"},
+{"k":"兄","l":4,"it":"fratello maggiore","en":"elder brother, big brother","on":["きょう","けい"],"kun":["あに"],"w":[["兄","あに","(mio) fratello maggiore",["けい","このかみ","にい"]],["兄弟","きょうだい","fratelli",["けいてい"]],["お兄さん","おにいさん","fratello maggiore"]],"s":"四先回口右台民加由申元光"},
+{"k":"犬","l":4,"it":"cane","en":"dog","on":["けん"],"kun":["いぬ"],"w":[["犬","いぬ","cane",["イヌ"]],["子犬","こいぬ","cucciolo di cane"],["愛犬","あいけん","il proprio amato cane"]],"s":"状犯猫然日中月五今円六午"},
+{"k":"妹","l":4,"it":"sorella minore","en":"younger sister","on":["まい"],"kun":["いもうと"],"w":[["妹","いもうと","(mia) sorella minore",["いも"]],["姉妹","しまい","sorelle",["きょうだい"]]],"s":"始姉女好娘妻婚婦末未味要"},
+{"k":"姉","l":4,"it":"sorella maggiore","en":"elder sister","on":["し"],"kun":["あね"],"w":[["姉","あね","(mia) sorella maggiore",["し","ねえ"]],["お姉さん","おねえさん","sorella maggiore"],["姉妹","しまい","sorelle",["きょうだい"]]],"s":"始妹女好娘妻婚婦要安努怒"},
+{"k":"漢","l":4,"it":"Cina (caratteri cinesi)","en":"sino-, china","on":["かん"],"kun":[],"w":[["漢字","かんじ","kanji"],["漢文","かんぶん","cinese classico (testi)"],["漢語","かんご","parola di origine cinese"]],"s":"済渡港満洋活洗深注法治泳"},
+{"k":"政","l":3,"it":"politica, governo","en":"politics, government","on":["せい"],"kun":["まつりごと"],"w":[["政治","せいじ","politica"],["政府","せいふ","governo"],["行政","ぎょうせい","amministrazione pubblica"]],"s":"放教敗散数変定後客夏降冬"},
+{"k":"議","l":3,"it":"discussione, deliberazione","en":"deliberation, consultation, debate","on":["ぎ"],"kun":[],"w":[["会議","かいぎ","riunione"],["会議室","かいぎしつ","sala riunioni"],["議員","ぎいん","parlamentare"]],"s":"警識調談読説誤話語認論言"},
+{"k":"民","l":3,"it":"popolo","en":"people, nation, subjects","on":["みん"],"kun":["たみ"],"w":[["市民","しみん","cittadino"],["住民","じゅうみん","abitante"],["民","たみ","popolo",["みん"]]],"s":"回口四右台兄加由申名因曲"},
+{"k":"連","l":3,"it":"portare con sé; collegare","en":"take along, lead, join","on":["れん"],"kun":["つ(れる)","つら(なる)","つら(ねる)"],"w":[["連れる","つれる","portare con sé (persone)"],["関連","かんれん","connessione"],["連続","れんぞく","continuità, serie"]],"s":"運速途週進追退逃迷道過達"},
+{"k":"対","l":3,"it":"opposto, contro","en":"vis-a-vis, opposite, even","on":["たい"],"kun":[],"w":[["反対","はんたい","opposizione, contrario"],["絶対","ぜったい","assolutamente"],["対象","たいしょう","oggetto, bersaglio"]],"s":"文守付見来男車何社言体作"},
+{"k":"部","l":3,"it":"sezione, reparto","en":"section, bureau, dept","on":["ぶ"],"kun":[],"w":[["部屋","へや","stanza"],["全部","ぜんぶ","tutto"],["部長","ぶちょう","capo reparto"]],"s":"都険除陽限際院降問動理強"},
+{"k":"合","l":3,"it":"combaciare, unire","en":"fit, suit, join","on":["ごう","がっ"],"kun":["あい","あ(わせる)","あ(う)","あ(わす)"],"w":[["割合","わりあい","percentuale, proporzione"],["都合","つごう","circostanze; comodità"],["合う","あう","combaciare, adattarsi",["おう"]]],"s":"名同向吸右台古告否号君吹"},
+{"k":"市","l":3,"it":"città; mercato","en":"market, city, town","on":["し"],"kun":["いち"],"w":[["市民","しみん","cittadino"],["市","し","città, comune",["いち"]],["市場","いちば","mercato",["しじょう"]]],"s":"席常帰師円六交幸京制怖夜"},
+{"k":"内","l":3,"it":"dentro","en":"inside, within, between","on":["ない"],"kun":["うち"],"w":[["内","うち","dentro",["ない"]],["以内","いない","entro"],["内容","ないよう","contenuto"]],"s":"円人以向両決似座日中月五"},
+{"k":"相","l":3,"it":"reciproco","en":"inter-, mutual, together","on":["そう","しょう"],"kun":["あい"],"w":[["首相","しゅしょう","primo ministro"],["相手","あいて","controparte, partner"],["相当","そうとう","corrispondente; notevole"]],"s":"目眠直想着箱真木東格杯困"},
+{"k":"定","l":3,"it":"determinare, stabilire","en":"determine, fix, establish","on":["てい","じょう"],"kun":["さだ(める)","さだ(まる)","さだ(か)"],"w":[["予定","よてい","programma, piano"],["決定","けってい","decisione"],["勘定","かんじょう","conto, calcolo"]],"s":"実官完家安容守寄客富宅害"},
+{"k":"回","l":3,"it":"volta; girare","en":"-times, round, game","on":["かい"],"kun":["まわ(る)","まわ(す)"],"w":[["回","かい","volta (contatore)"],["回す","まわす","girare, far ruotare"],["今回","こんかい","questa volta"]],"s":"口因四困図国園名曲吸右台"},
+{"k":"選","l":3,"it":"scegliere","en":"elect, select, choose","on":["せん"],"kun":["えら(ぶ)"],"w":[["選ぶ","えらぶ","scegliere"],["選手","せんしゅ","atleta, giocatore"],["選考","せんこう","selezione"]],"s":"適違遠道過達週進運遅連速"},
+{"k":"米","l":3,"it":"riso; America","en":"rice, USA, metre","on":["べい","まい"],"kun":["こめ"],"w":[["米","こめ","riso (crudo)",["べい","めめ","よね","コメ","メートル"]],["日米","にちべい","Giappone e Stati Uniti"],["米国","べいこく","Stati Uniti"]],"s":"精来迷料断歯数年行気百先"},
+{"k":"実","l":3,"it":"realtà; frutto","en":"reality, truth","on":["じつ","しつ"],"kun":["み","みの(る)"],"w":[["事実","じじつ","fatto, realtà"],["現実","げんじつ","realtà"],["実","み","frutto, seme",["さね","じち","じつ","そうじみ","ただみ","まこと","むざね"]]],"s":"寒定官完家安容守寄客富宅"},
+{"k":"関","l":3,"it":"legame; barriera","en":"connection, barrier, gateway","on":["かん"],"kun":["せき","かか(わる)"],"w":[["関係","かんけい","relazione"],["玄関","げんかん","ingresso"],["関心","かんしん","interesse"]],"s":"間開閉送聞問笑着差語読銀"},
+{"k":"決","l":3,"it":"decidere","en":"decide, fix, agree upon","on":["けつ"],"kun":["き(める)","き(まる)"],"w":[["決して","けっして","(non) mai, per nulla",["けして"]],["決まる","きまる","essere deciso",["キマる"]],["解決","かいけつ","soluzione"]],"s":"注法治泳洋活洗海済流消浮"},
+{"k":"全","l":3,"it":"tutto, intero","en":"whole, entire, all","on":["ぜん"],"kun":["まった(く)","すべ(て)"],"w":[["全部","ぜんぶ","tutto"],["全て","すべて","tutto, ogni cosa"],["全く","まったく","davvero; (non) affatto"]],"s":"王任余入国理現球茶美庭望"},
+{"k":"表","l":3,"it":"superficie; tabella","en":"surface, table, chart","on":["ひょう"],"kun":["おもて","あらわ(す)","あらわ(れる)","あら(わす)"],"w":[["表","おもて","superficie, lato anteriore",["ひょう"]],["代表","だいひょう","rappresentante"],["表す","あらわす","esprimere, rappresentare",["ひょうす"]]],"s":"生性制責害産割国長東金学"},
+{"k":"戦","l":3,"it":"guerra, battaglia","en":"war, battle, match","on":["せん"],"kun":["たたか(う)","いくさ"],"w":[["戦争","せんそう","guerra"],["戦い","たたかい","battaglia"],["大戦","たいせん","grande guerra"]],"s":"成単幾感歳機職識話電業新"},
+{"k":"経","l":3,"it":"passare, trascorrere; sutra","en":"sutra, longitude, pass thru","on":["けい"],"kun":["へ(る)","た(つ)"],"w":[["経済","けいざい","economia"],["経る","へる","trascorrere; passare per"],["経つ","たつ","passare (tempo)"]],"s":"組紙給絶絵約続終緒係問動"},
+{"k":"最","l":3,"it":"il più, massimo","en":"utmost, most, extreme","on":["さい"],"kun":["もっと(も)"],"w":[["最近","さいきん","di recente"],["最も","もっとも","il più, massimamente",["もとも"]],["最後","さいご","ultimo, fine"]],"s":"書取間景晴晩暗朝報渡時聞"},
+{"k":"現","l":3,"it":"attuale; apparire","en":"present, existing, actual","on":["げん"],"kun":["あらわ(れる)","あらわ(す)"],"w":[["現在","げんざい","presente, attualmente"],["現実","げんじつ","realtà"],["現れる","あらわれる","apparire"]],"s":"理球王見規覚望程庭美着差"},
+{"k":"調","l":3,"it":"tono; indagare","en":"tune, tone, meter","on":["ちょう"],"kun":["しら(べる)"],"w":[["調子","ちょうし","tono; condizione"],["調べる","しらべる","esaminare, cercare"],["調査","ちょうさ","indagine"]],"s":"談読説誤話語認論言訪許試"},
+{"k":"化","l":3,"it":"cambiare, trasformarsi","en":"change, take the form of, influence","on":["か"],"kun":["ば(ける)"],"w":[["文化","ぶんか","cultura"],["変化","へんか","cambiamento",["へんげ"]],["化粧","けしょう","trucco",["けそう","けわい"]]],"s":"北花代仕付他休死件任伝老"},
+{"k":"当","l":3,"it":"colpire nel segno; appropriato","en":"hit, right, appropriate","on":["とう"],"kun":["あ(たる)","あ(てる)"],"w":[["本当","ほんとう","verità; vero",["ほんと","ホント","ホントウ","ホントー"]],["適当","てきとう","adatto, appropriato",["テキトー"]],["当たり前","あたりまえ","ovvio, naturale"]],"s":"光半争君雪急消帰年行気百"},
+{"k":"約","l":3,"it":"promessa; circa","en":"promise, approximately, shrink","on":["やく"],"kun":[],"w":[["約束","やくそく","promessa"],["予約","よやく","prenotazione"],["婚約","こんやく","fidanzamento"]],"s":"紙経組給絶絵続終緒係後前"},
+{"k":"首","l":3,"it":"collo","en":"neck","on":["しゅ"],"kun":["くび"],"w":[["首","くび","collo",["おうと","おひと","おびと","かしら","かぶ","かぶり","こうべ","このかみ","しゅ","しゅきゅう","しるし","ず","つかさ","つぶり","つむ","つむり","クビ"]],["首相","しゅしょう","primo ministro"],["首都","しゅと","capitale"]],"s":"道後前食南発度持思界重海"},
+{"k":"法","l":3,"it":"legge, metodo","en":"method, law, rule","on":["ほう"],"kun":[],"w":[["方法","ほうほう","metodo"],["文法","ぶんぽう","grammatica"],["法律","ほうりつ","legge"]],"s":"注治泳洋活洗済海決流消浮"},
+{"k":"性","l":3,"it":"sesso, natura","en":"sex, gender, nature","on":["せい","しょう"],"kun":[],"w":[["男性","だんせい","uomo, maschio"],["女性","じょせい","donna, femmina",["にょしょう"]],["性格","せいかく","carattere, personalità"]],"s":"忙怖情生慣念表思急忘怒恐"},
+{"k":"要","l":3,"it":"necessità; punto chiave","en":"need, main point, essence","on":["よう"],"kun":["い(る)","かなめ"],"w":[["必要","ひつよう","necessario"],["要る","いる","servire, essere necessario"],["重要","じゅうよう","importante"]],"s":"始妹姉娘女怒西安好妻努婚"},
+{"k":"制","l":3,"it":"sistema; regola","en":"system, law, rule","on":["せい"],"kun":[],"w":[["制度","せいど","sistema, istituzione"],["規制","きせい","regolamentazione"],["制限","せいげん","limite, restrizione"]],"s":"刻到割判利列別前帰初表性"},
+{"k":"治","l":3,"it":"governare; guarire","en":"reign, be at peace, calm down","on":["ち","じ"],"kun":["おさ(める)","なお(る)","おさ(まる)","なお(す)"],"w":[["政治","せいじ","politica"],["治る","なおる","guarire"],["治療","ちりょう","cura, terapia",["じりょう"]]],"s":"注法泳洋活洗済海決流消浮"},
+{"k":"務","l":3,"it":"dovere, compito","en":"task, duties","on":["む"],"kun":["つと(める)"],"w":[["事務所","じむしょ","ufficio",["じムしょ"]],["公務員","こうむいん","dipendente pubblico"],["務め","つとめ","dovere, servizio"]],"s":"動勉勤勝助労努加力教敗終"},
+{"k":"成","l":3,"it":"diventare, compiersi","en":"turn into, become, get","on":["せい"],"kun":["な(る)"],"w":[["成長","せいちょう","crescita"],["賛成","さんせい","approvazione"],["構成","こうせい","composizione, struttura"]],"s":"戦初切万別留幾年行気百先"},
+{"k":"期","l":3,"it":"periodo","en":"period, time, date","on":["き"],"kun":[],"w":[["時期","じき","periodo, momento"],["期間","きかん","periodo, durata"],["期待","きたい","aspettativa"]],"s":"朝望月有服腹勝然散背明育"},
+{"k":"取","l":3,"it":"prendere","en":"take, fetch, take up","on":["しゅ"],"kun":["とり","と(る)"],"w":[["取る","とる","prendere"],["取引","とりひき","transazione, affare"],["取得","しゅとく","acquisizione",["とりえ"]]],"s":"受友反収最耳度恥服努怒聞"},
+{"k":"都","l":3,"it":"metropoli, capitale","en":"metropolis, capital, all","on":["と","つ"],"kun":["みやこ"],"w":[["都合","つごう","circostanze; comodità"],["都","みやこ","capitale",["と"]],["都市","とし","città"]],"s":"部険除陽限際緒院降問動理"},
+{"k":"和","l":3,"it":"armonia; giapponese","en":"harmony, japanese style, peace","on":["わ"],"kun":["やわ(らぐ)","やわ(らげる)","なご(む)","なご(やか)"],"w":[["平和","へいわ","pace",["ピンフ","ピンホー"]],["和食","わしょく","cucina giapponese"],["和服","わふく","abiti giapponesi"]],"s":"乗味命呼口否吹名員吸右問"},
+{"k":"機","l":3,"it":"macchina, meccanismo","en":"loom, mechanism, machine","on":["き"],"kun":[],"w":[["飛行機","ひこうき","aereo"],["機会","きかい","occasione"],["機関","きかん","ente; motore",["からくり"]]],"s":"幾横権構様楽格校東杯業親"},
+{"k":"平","l":3,"it":"piano; pace","en":"even, flat, peace","on":["へい","びょう"],"kun":["たい(ら)","ひら"],"w":[["平和","へいわ","pace",["ピンフ","ピンホー"]],["平等","びょうどう","uguaglianza"],["平仮名","ひらがな","hiragana"]],"s":"南半年午幸弟送美前本出生"},
+{"k":"加","l":3,"it":"aggiungere","en":"add, addition, increase","on":["か"],"kun":["くわ(える)","くわ(わる)"],"w":[["参加","さんか","partecipazione"],["増加","ぞうか","aumento"],["加わる","くわわる","unirsi, aggiungersi"]],"s":"力助労努勉回動口勤務四右"},
+{"k":"受","l":3,"it":"ricevere","en":"accept, undergo, answer (phone)","on":["じゅ"],"kun":["う(ける)","う(かる)"],"w":[["受ける","うける","ricevere; sostenere (esame)",["ウケる"]],["受付","うけつけ","reception"],["受験","じゅけん","sostenere un esame"]],"s":"取友反収度服愛売努怒寝浮"},
+{"k":"続","l":3,"it":"continuare","en":"continue, series, sequel","on":["ぞく"],"kun":["つづ(く)","つづ(ける)"],"w":[["連続","れんぞく","continuità, serie"],["続き","つづき","continuazione, seguito"],["相続","そうぞく","eredità"]],"s":"給絶絵緒経組紙約終読係話"},
+{"k":"進","l":3,"it":"avanzare","en":"advance, proceed, progress","on":["しん"],"kun":["すす(む)","すす(める)"],"w":[["進む","すすむ","avanzare",["すさむ"]],["進学","しんがく","proseguire gli studi"],["前進","ぜんしん","avanzata"]],"s":"週道連過達速途違追退遠逃"},
+{"k":"数","l":3,"it":"numero; contare","en":"number, strength, fate","on":["すう","す"],"kun":["かぞ(える)","かず"],"w":[["数","かず","numero, quantità",["しばしば","すう"]],["数学","すうがく","matematica"],["数える","かぞえる","contare"]],"s":"教敗散政放精愛歯料娘終務"},
+{"k":"記","l":3,"it":"annotare; resoconto","en":"scribe, account, narrative","on":["き"],"kun":["しる(す)"],"w":[["日記","にっき","diario"],["記事","きじ","articolo (di giornale)"],["記す","しるす","annotare",["きす"]]],"s":"言計訪許話読説誤調談試語"},
+{"k":"初","l":3,"it":"prima volta, inizio","en":"first time, beginning","on":["しょ"],"kun":["はつ","はじ(め)","はじ(めて)"],"w":[["最初","さいしょ","primo, inizio"],["初め","はじめ","inizio",["ぞめ"]],["初めて","はじめて","per la prima volta"]],"s":"別切判利社制刻列到成前神"},
+{"k":"指","l":3,"it":"dito; indicare","en":"finger, point to, indicate","on":["し"],"kun":["ゆび","さ(す)"],"w":[["指","ゆび","dito",["おゆび","および","さし","サシ"]],["指導","しどう","guida, istruzione"],["指す","さす","indicare"]],"s":"持捕押招抱投抜折北探掛打"},
+{"k":"権","l":3,"it":"autorità, diritto","en":"authority, power, rights","on":["けん"],"kun":[],"w":[["権利","けんり","diritto"],["政権","せいけん","governo, potere politico"],["選手権","せんしゅけん","campionato"]],"s":"横構集様機楽雑格観校東杯"},
+{"k":"支","l":3,"it":"ramo; sostenere","en":"branch, support, sustain","on":["し"],"kun":["ささ(える)"],"w":[["支店","してん","filiale"],["支配","しはい","dominio, controllo"],["支える","ささえる","sostenere",["つかえる","つっかえる"]]],"s":"日中月五今円六午水木天火"},
+{"k":"産","l":3,"it":"produrre; partorire","en":"products, bear, give birth","on":["さん"],"kun":["う(む)"],"w":[["産業","さんぎょう","industria"],["財産","ざいさん","patrimonio"],["産む","うむ","partorire"]],"s":"生責商音暗害表性割備新顔"},
+{"k":"点","l":3,"it":"punto","en":"spot, point, mark","on":["てん"],"kun":[],"w":[["点","てん","punto",["ちょぼ","ぽち","ぽつ","チョボ"]],["交差点","こうさてん","incrocio"],["欠点","けってん","difetto"]],"s":"然熱店煙火後前食南発度持"},
+{"k":"報","l":3,"it":"notizia, rapporto","en":"report, news, reward","on":["ほう"],"kun":["むく(いる)"],"w":[["電報","でんぽう","telegramma"],["情報","じょうほう","informazione"],["報告","ほうこく","rapporto, resoconto"]],"s":"場服堂増達最渡御度地在寝"},
+{"k":"済","l":3,"it":"concludere, saldare","en":"settle (debt, etc.), relieve (burden), finish","on":["さい"],"kun":["す(む)","す(ます)"],"w":[["経済","けいざい","economia"],["済む","すむ","finire, concludersi"],["返済","へんさい","rimborso"]],"s":"洋漢活洗深注法治泳流消渡"},
+{"k":"活","l":3,"it":"vivace; vita","en":"lively, resuscitation, being helped","on":["かつ"],"kun":[],"w":[["活動","かつどう","attività"],["活用","かつよう","uso pratico, impiego"],["活気","かっき","vivacità"]],"s":"洋洗注法治泳済海流消浮漢"},
+{"k":"原","l":3,"it":"origine; pianura","en":"meadow, original, primitive","on":["げん"],"kun":["はら"],"w":[["原因","げんいん","causa",["げいいん"]],["原子力","げんしりょく","energia nucleare"],["原告","げんこく","attore, querelante (causa legale)"]],"s":"願時高書校員通家院特真料"},
+{"k":"共","l":3,"it":"insieme","en":"together, both, neither","on":["きょう"],"kun":["とも(に)"],"w":[["共同","きょうどう","in comune, collaborazione"],["共通","きょうつう","comune, condiviso"],["共に","ともに","insieme"]],"s":"八六公具昔真船散年行気百"},
+{"k":"得","l":3,"it":"ottenere, guadagnare","en":"gain, get, find","on":["とく"],"kun":["え(る)","う(る)"],"w":[["得意","とくい","punto forte"],["納得","なっとく","convincimento, accettazione"],["得","とく","guadagno, vantaggio",["う"]]],"s":"待時徒彼御後役間書特景等"},
+{"k":"解","l":3,"it":"sciogliere; soluzione","en":"unravel, notes, key","on":["かい"],"kun":["と(く)","と(ける)","ほど(く)","ほど(ける)","わか(る)"],"w":[["解決","かいけつ","soluzione"],["見解","けんかい","opinione, punto di vista"],["解く","とく","sciogliere; risolvere",["ほどく"]]],"s":"特降留物初話電業新意楽試"},
+{"k":"交","l":3,"it":"mescolare; incrociare","en":"mingle, mixing, association","on":["こう"],"kun":["ま(じる)","ま(ざる)","ま(ぜる)","まじ(わる)","まじ(える)","か(わす)"],"w":[["交差点","こうさてん","incrocio"],["交通","こうつう","traffico, trasporti"],["交じる","まじる","mescolarsi"]],"s":"京校父市円六幸亡夜高年行"},
+{"k":"資","l":3,"it":"risorse, capitale","en":"assets, resources, capital","on":["し"],"kun":[],"w":[["資本","しほん","capitale"],["資格","しかく","qualifica"],["資源","しげん","risorse"]],"s":"買貸費質責賛貧財負敗盗員"},
+{"k":"予","l":3,"it":"in anticipo","en":"beforehand, previous, myself","on":["よ"],"kun":["あらかじ(め)"],"w":[["予定","よてい","programma, piano"],["予約","よやく","prenotazione"],["予想","よそう","previsione"]],"s":"打争町事頂通日中月五今円"},
+{"k":"向","l":3,"it":"rivolto verso; di fronte","en":"yonder, facing, beyond","on":["こう"],"kun":["む(ける)","む(かう)","む(こう)","む(く)"],"w":[["向こう","むこう","l'altra parte, laggiù"],["方向","ほうこう","direzione"],["向かう","むかう","dirigersi verso"]],"s":"名吸口右台否吹味和命呼告"},
+{"k":"際","l":3,"it":"occasione; bordo","en":"occasion, side, edge","on":["さい"],"kun":["きわ"],"w":[["国際","こくさい","internazionale"],["際","さい","occasione, momento",["きわ","ぎわ"]],["実際","じっさい","realtà; in effetti"]],"s":"陽険除限院降察部都語聞読"},
+{"k":"勝","l":3,"it":"vincere","en":"victory, win, prevail","on":["しょう"],"kun":["か(つ)","まさ(る)"],"w":[["勝つ","かつ","vincere"],["優勝","ゆうしょう","vittoria (campionato)"],["勝利","しょうり","vittoria"]],"s":"勤動勉務助労努加力期腹朝"},
+{"k":"面","l":3,"it":"faccia, superficie; maschera","en":"mask, face, features","on":["めん"],"kun":["おも","おもて","つら"],"w":[["面白い","おもしろい","interessante, divertente"],["場面","ばめん","scena"],["面倒","めんどう","seccatura; cura"]],"s":"後前食南発度持思界重海品"},
+{"k":"告","l":3,"it":"annunciare, informare","en":"revelation, tell, inform","on":["こく"],"kun":["つ(げる)"],"w":[["報告","ほうこく","rapporto, resoconto"],["広告","こうこく","pubblicità"],["申告","しんこく","dichiarazione (es. fiscale)"]],"s":"君否吹名味和命呼吸口右台"},
+{"k":"反","l":3,"it":"contro, anti-","en":"anti-","on":["はん"],"kun":["そ(る)"],"w":[["反対","はんたい","opposizione, contrario"],["違反","いはん","violazione",["いへん"]],["反省","はんせい","riflessione autocritica"]],"s":"友収取受危度努服怒日中月"},
+{"k":"判","l":3,"it":"giudizio; timbro","en":"judgement, signature, stamp","on":["はん","ばん"],"kun":[],"w":[["判断","はんだん","giudizio, valutazione"],["裁判","さいばん","processo (tribunale)"],["批判","ひはん","critica"]],"s":"利刻列到別制前割初切例倒"},
+{"k":"認","l":3,"it":"riconoscere","en":"acknowledge, witness, discern","on":["にん"],"kun":["みと(める)"],"w":[["確認","かくにん","conferma, verifica"],["承認","しょうにん","approvazione, riconoscimento"],["認める","みとめる","riconoscere, ammettere",["したためる"]]],"s":"読説誤話調談語試訪許論記"},
+{"k":"参","l":3,"it":"andare (umile); partecipare","en":"nonplussed, three (in documents), going","on":["さん"],"kun":["まい(る)"],"w":[["参加","さんか","partecipazione"],["参考","さんこう","riferimento, consultazione"],["参る","まいる","andare, venire (umile)"]],"s":"去突私形戻因美大台広払室"},
+{"k":"利","l":3,"it":"profitto, vantaggio","en":"profit, advantage, benefit","on":["り"],"kun":["き(く)"],"w":[["便利","べんり","comodo, pratico"],["利用","りよう","utilizzo"],["権利","けんり","diritto"]],"s":"判刻列到別制前割初私和秋"},
+{"k":"組","l":3,"it":"gruppo; unire","en":"association, braid, plait","on":["そ"],"kun":["くみ","く(む)"],"w":[["番組","ばんぐみ","programma (TV)"],["組む","くむ","unire, incrociare; formare"],["組織","そしき","organizzazione",["そしょく"]]],"s":"経紙給絶絵約続終緒祖助係"},
+{"k":"信","l":3,"it":"fiducia, fede","en":"faith, truth, fidelity","on":["しん"],"kun":[],"w":[["通信","つうしん","comunicazione"],["信用","しんよう","fiducia, credito"],["信頼","しんらい","fiducia"]],"s":"借供値何体作住位偶係休件"},
+{"k":"在","l":3,"it":"esistere, trovarsi","en":"exist, outskirts, suburbs","on":["ざい"],"kun":["あ(る)"],"w":[["在る","ある","esserci, trovarsi"],["現在","げんざい","presente, attualmente"],["存在","そんざい","esistenza"]],"s":"地土存場堂増有右左社去先"},
+{"k":"件","l":3,"it":"caso, questione","en":"affair, case, matter","on":["けん"],"kun":[],"w":[["件","けん","questione, caso",["くだり","くだん"]],["事件","じけん","caso, incidente"],["条件","じょうけん","condizione"]],"s":"休任伝何代体作住仕位付他"},
+{"k":"側","l":3,"it":"lato","en":"side, lean, oppose","on":["そく"],"kun":["がわ"],"w":[["側","がわ","lato",["かたわら","かわ","そく","そば","はた"]],["西側","にしがわ","lato ovest"],["側面","そくめん","fianco; aspetto"]],"s":"倒例偶借値偉信供備候係働"},
+{"k":"任","l":3,"it":"incarico, responsabilità","en":"responsibility, duty, term","on":["にん"],"kun":["まか(せる)","まか(す)"],"w":[["責任","せきにん","responsabilità"],["任せる","まかせる","affidare"],["辞任","じにん","dimissioni"]],"s":"休件伝何代体作住仕位付他"},
+{"k":"引","l":3,"it":"tirare","en":"pull, tug, jerk","on":["いん"],"kun":["ひ(く)"],"w":[["引き出し","ひきだし","cassetto"],["字引","じびき","dizionario"],["引退","いんたい","ritiro (dall'attività)"]],"s":"弟強在存声日中月五今円六"},
+{"k":"求","l":3,"it":"richiedere, cercare","en":"request, want, wish for","on":["きゅう"],"kun":["もと(める)"],"w":[["要求","ようきゅう","richiesta, pretesa"],["請求","せいきゅう","richiesta (di pagamento)"],["求める","もとめる","cercare, richiedere"]],"s":"水決注法治泳師海洋活洗来"},
+{"k":"所","l":3,"it":"luogo","en":"place, extent","on":["しょ"],"kun":["ところ"],"w":[["台所","だいどころ","cucina",["だいどこ"]],["事務所","じむしょ","ufficio",["じムしょ"]],["場所","ばしょ","luogo"]],"s":"戻近折断質新国長東金学雨"},
+{"k":"次","l":3,"it":"prossimo","en":"next, order, sequence","on":["じ","し"],"kun":["つぎ","つ(ぐ)"],"w":[["次","つぎ","prossimo",["じ"]],["次ぐ","つぐ","venire subito dopo"],["次第","しだい","a seconda di"]],"s":"欠欲歌冷吹図飲寒年行気百"},
+{"k":"昨","l":3,"it":"ieri; scorso","en":"yesterday, previous","on":["さく"],"kun":[],"w":[["昨日","きのう","ieri",["さくじつ"]],["昨夜","さくや","ieri notte, ieri sera",["ゆうべ","ゆんべ"]],["昨年","さくねん","l'anno scorso"]],"s":"映春日時明昔昼早景晴晩暗"},
+{"k":"論","l":3,"it":"argomentazione, teoria","en":"argument, discourse","on":["ろん"],"kun":[],"w":[["議論","ぎろん","discussione, dibattito"],["論文","ろんぶん","saggio, tesi"],["論争","ろんそう","controversia"]],"s":"調談読説誤語認話試訪許警"},
+{"k":"官","l":3,"it":"governo, funzionario","en":"bureaucrat, the government, organ","on":["かん"],"kun":[],"w":[["警官","けいかん","poliziotto"],["官僚","かんりょう","burocrate"],["長官","ちょうかん","direttore (di ente governativo)",["かみ","かん","こう"]]],"s":"定実完家安容守寄客富宅害"},
+{"k":"増","l":3,"it":"aumentare","en":"increase, add, augment","on":["ぞう"],"kun":["ま(す)","ふ(える)","ふ(やす)"],"w":[["増加","ぞうか","aumento"],["増える","ふえる","aumentare"],["増す","ます","aumentare, crescere"]],"s":"場堂土地在報煙掛座社語聞"},
+{"k":"係","l":3,"it":"incaricato; legame","en":"person in charge, connection, duty","on":["けい"],"kun":["かかり","かか(わる)"],"w":[["関係","かんけい","relazione"],["係","かかり","incaricato, addetto",["がかり"]],["関係者","かんけいしゃ","persona interessata"]],"s":"使便信借供値何体作住位偶"},
+{"k":"感","l":3,"it":"sensazione, emozione","en":"emotion, feeling, sensation","on":["かん"],"kun":[],"w":[["感じ","かんじ","sensazione"],["感覚","かんかく","senso, percezione"],["感情","かんじょう","emozione"]],"s":"意必想悲愛悪恐息恥思急怒"},
+{"k":"情","l":3,"it":"sentimento","en":"feelings, emotion, passion","on":["じょう"],"kun":["なさ(け)"],"w":[["感情","かんじょう","emozione"],["友情","ゆうじょう","amicizia"],["事情","じじょう","circostanze"]],"s":"性忙慣怖青悪恐息悲恥晴意"},
+{"k":"投","l":3,"it":"lanciare","en":"throw, discard, abandon","on":["とう"],"kun":["な(げる)"],"w":[["投票","とうひょう","votazione"],["投げる","なげる","lanciare"],["投資","とうし","investimento"]],"s":"抜折押招抱持打払捕指探掛"},
+{"k":"示","l":3,"it":"mostrare, indicare","en":"show, indicate, point out","on":["し","じ"],"kun":["しめ(す)"],"w":[["表示","ひょうじ","indicazione, visualizzazione"],["示す","しめす","mostrare, indicare"],["掲示","けいじ","avviso, affissione"]],"s":"余礼社神祖福本出生四外北"},
+{"k":"変","l":3,"it":"strano; cambiare","en":"unusual, change, strange","on":["へん"],"kun":["か(わる)","か(える)"],"w":[["大変","たいへん","molto; difficile"],["変わる","かわる","cambiare"],["変","へん","strano"]],"s":"赤政放教敗後客夏降冬処終"},
+{"k":"打","l":3,"it":"colpire","en":"strike, hit, knock","on":["だ"],"kun":["ぶ(つ)","う(つ)"],"w":[["打つ","うつ","colpire",["ぶつ"]],["打者","だしゃ","battitore (baseball)"],["打ち合わせ","うちあわせ","riunione preparatoria"]],"s":"払投抜折押招抱持捕指探掛"},
+{"k":"直","l":3,"it":"diretto; onesto; riparare","en":"straightaway, honesty, frankness","on":["ちょく","じき"],"kun":["ただ(ちに)","なお(す)","なお(る)","す(ぐ)"],"w":[["直ちに","ただちに","immediatamente"],["正直","しょうじき","onesto"],["直る","なおる","essere riparato"]],"s":"目相眠着真計事具早草由申"},
+{"k":"両","l":3,"it":"entrambi","en":"both, old japanese coin, counter for carriages (e.g., in a train)","on":["りょう"],"kun":[],"w":[["両親","りょうしん","genitori",["ふたおや"]],["両方","りょうほう","entrambi"],["両替","りょうがえ","cambio (denaro)"]],"s":"一三上下与世出不同万山来"},
+{"k":"式","l":3,"it":"cerimonia; stile; formula","en":"style, ceremony, rite","on":["しき"],"kun":[],"w":[["式","しき","formula; cerimonia"],["正式","せいしき","ufficiale, formale"],["公式","こうしき","ufficiale; formula"]],"s":"試工左代空差年行気百先名"},
+{"k":"確","l":3,"it":"certo, sicuro","en":"assurance, firm, tight","on":["かく"],"kun":["たし(か)","たし(かめる)"],"w":[["確か","たしか","certo, sicuro"],["確実","かくじつ","certo, sicuro"],["明確","めいかく","chiaro, preciso"]],"s":"破研石権雑集難進愛夢運曜"},
+{"k":"果","l":3,"it":"frutto; risultato","en":"fruit, reward, carry out","on":["か"],"kun":["は(たす)","は(て)"],"w":[["果物","くだもの","frutta",["かぶつ"]],["結果","けっか","risultato"],["果たして","はたして","come previsto; davvero"]],"s":"東杯来束校格本末未木業楽"},
+{"k":"容","l":3,"it":"contenere; aspetto","en":"contain, form, looks","on":["よう"],"kun":[],"w":[["内容","ないよう","contenuto"],["容易","ようい","facile"],["容器","ようき","contenitore"]],"s":"家寄定実官富害完客宿安守"},
+{"k":"必","l":3,"it":"certamente","en":"invariably, certain, inevitable","on":["ひつ"],"kun":["かなら(ず)"],"w":[["必要","ひつよう","necessario"],["必ず","かならず","senz'altro, sempre"],["必ずしも","かならずしも","(non) necessariamente"]],"s":"心忘念感思恐息恥悪急怒悲"},
+{"k":"演","l":3,"it":"recitare, esibirsi","en":"performance, act, play","on":["えん"],"kun":[],"w":[["演説","えんぜつ","discorso pubblico"],["公演","こうえん","spettacolo pubblico"],["講演","こうえん","conferenza"]],"s":"漢渡港満済深流消浮洋活洗"},
+{"k":"歳","l":3,"it":"anni di età","en":"year-end, age, occasion","on":["さい","せい"],"kun":[],"w":[["歳","さい","anni (età)",["とし","とせ"]],["二十歳","はたち","vent'anni",["はたとせ"]],["万歳","ばんざい","evviva",["ばんぜい","まんざい","まんねん","よろずとせ","バンザイ"]]],"s":"歩歯感止正戦幾着機差風話"},
+{"k":"争","l":3,"it":"contendere, litigare","en":"contend, dispute, argue","on":["そう"],"kun":["あらそ(う)"],"w":[["戦争","せんそう","guerra"],["論争","ろんそう","controversia"],["争う","あらそう","competere, contendere",["あらがう"]]],"s":"急事予当危号君負雪帰年行"},
+{"k":"談","l":3,"it":"discutere, parlare","en":"discuss, talk","on":["だん"],"kun":[],"w":[["冗談","じょうだん","scherzo",["ぎだん","げだん"]],["会談","かいだん","colloquio, conferenza"],["相談","そうだん","consultazione, consiglio"]],"s":"調読説誤話語認論言訪許試"},
+{"k":"能","l":3,"it":"capacità, talento","en":"ability, talent, skill","on":["のう"],"kun":[],"w":[["能","のう","talento, capacità"],["機能","きのう","funzione"],["能力","のうりょく","abilità, capacità",["のうりき"]]],"s":"背育腹消留肉明期強指望窓"},
+{"k":"位","l":3,"it":"rango, posizione","en":"rank, grade, throne","on":["い"],"kun":["くらい"],"w":[["単位","たんい","unità; credito universitario"],["地位","ちい","posizione sociale"],["位","くらい","rango, posizione",["い"]]],"s":"何体作住休件任供伝代仕信"},
+{"k":"置","l":3,"it":"mettere, posare","en":"placement, put, set","on":["ち"],"kun":["お(く)"],"w":[["置く","おく","mettere, posare"],["位置","いち","posizione"],["装置","そうち","apparecchio, dispositivo"]],"s":"罪買値夢話電業新意楽試漢"},
+{"k":"流","l":3,"it":"scorrere; corrente","en":"current, a sink, flow","on":["りゅう"],"kun":["なが(れる)","なが(す)"],"w":[["流れ","ながれ","corrente, flusso"],["流行","りゅうこう","moda, tendenza",["はやり"]],["流す","ながす","far scorrere"]],"s":"洋済活洗消浮注法治泳海深"},
+{"k":"格","l":3,"it":"rango; carattere","en":"status, rank, capacity","on":["かく"],"kun":[],"w":[["格好","かっこう","aspetto, forma",["かっこ","カッコ"]],["性格","せいかく","carattere, personalità"],["資格","しかく","qualifica"]],"s":"木東杯校構横楽様権機相果"},
+{"k":"疑","l":3,"it":"dubitare","en":"doubt, distrust, be suspicious","on":["ぎ"],"kun":["うたが(う)"],"w":[["疑問","ぎもん","dubbio"],["疑う","うたがう","dubitare"],["疑い","うたがい","dubbio, sospetto"]],"s":"権痛族通能観語聞読銀歌駅"},
+{"k":"過","l":3,"it":"superare; errore","en":"overdo, exceed, go beyond","on":["か"],"kun":["す(ぎる)","す(ごす)","あやま(ち)"],"w":[["過去","かこ","passato"],["過程","かてい","processo, corso"],["過ぎる","すぎる","passare, superare",["よぎる"]]],"s":"道達週進違遠連速適途運遅"},
+{"k":"局","l":3,"it":"ufficio","en":"bureau, board, office","on":["きょく"],"kun":[],"w":[["局","きょく","ufficio, dipartimento",["つぼね"]],["郵便局","ゆうびんきょく","ufficio postale"],["結局","けっきょく","alla fine"]],"s":"居屋回否困吹名知味和命呼"},
+{"k":"放","l":3,"it":"liberare, lasciare","en":"set free, release, fire","on":["ほう"],"kun":["はな(す)","はな(れる)","はな(つ)","ほう(る)"],"w":[["放す","はなす","lasciare andare"],["放送","ほうそう","trasmissione (radio, TV)"],["開放","かいほう","apertura (al pubblico)"]],"s":"政教敗散数方変冬訪処後客"},
+{"k":"常","l":3,"it":"solito, normale","en":"usual, ordinary, normal","on":["じょう"],"kun":["つね"],"w":[["非常","ひじょう","emergenza"],["日常","にちじょう","quotidiano"],["常に","つねに","sempre"]],"s":"席堂帰師市問員覚喜船乗園"},
+{"k":"状","l":3,"it":"stato, condizione","en":"status quo, conditions, circumstances","on":["じょう"],"kun":[],"w":[["現状","げんじょう","situazione attuale"],["状況","じょうきょう","situazione"],["状態","じょうたい","stato, condizione"]],"s":"犬犯猫然見来男車何社言体"},
+{"k":"球","l":3,"it":"palla, sfera","en":"ball, sphere","on":["きゅう"],"kun":["たま"],"w":[["球","きゅう","sfera",["たま","まり"]],["地球","ちきゅう","Terra (pianeta)"],["野球","やきゅう","baseball"]],"s":"理現王望程庭美着差全任国"},
+{"k":"職","l":3,"it":"impiego, lavoro","en":"post, employment, work","on":["しょく"],"kun":[],"w":[["職","しょく","impiego, lavoro",["しき","そく"]],["職業","しょくぎょう","professione"],["就職","しゅうしょく","trovare impiego"]],"s":"識聞耳機意戦題験曜難観顔"},
+{"k":"与","l":3,"it":"dare; partecipare","en":"bestow, participate in, give","on":["よ"],"kun":["あた(える)"],"w":[["与える","あたえる","dare"],["関与","かんよ","coinvolgimento"],["給与","きゅうよ","stipendio"]],"s":"一三上下写両万七不互世正"},
+{"k":"供","l":3,"it":"offrire, fornire","en":"submit, offer, present","on":["きょう","く"],"kun":["とも","そな(える)"],"w":[["子供","こども","bambino"],["供給","きょうきゅう","fornitura, offerta"],["提供","ていきょう","offerta, fornitura"]],"s":"何体作住信位休借件任伝値"},
+{"k":"役","l":3,"it":"ruolo, servizio","en":"duty, war, campaign","on":["やく","えき"],"kun":[],"w":[["役","やく","ruolo, parte",["えき","えだち"]],["役割","やくわり","ruolo, compito"],["現役","げんえき","in attività, in servizio"]],"s":"彼待徒後得御投段殺見来男"},
+{"k":"構","l":3,"it":"struttura, costruire","en":"posture, build, pretend","on":["こう"],"kun":["かま(える)","かま(う)"],"w":[["機構","きこう","meccanismo; organismo"],["結構","けっこう","ottimo; abbastanza"],["構成","こうせい","composizione, struttura"]],"s":"横様楽権格機木東杯校業集"},
+{"k":"割","l":3,"it":"dividere; proporzione","en":"proportion, comparatively, divide","on":["かつ"],"kun":["わり","わ(れる)","わ(る)","さ(く)"],"w":[["割合","わりあい","percentuale, proporzione"],["役割","やくわり","ruolo, compito"],["割れる","われる","rompersi, spaccarsi"]],"s":"害制別刻到前判利列客富喜"},
+{"k":"費","l":3,"it":"spesa, costo","en":"expense, cost, spend","on":["ひ"],"kun":["つい(やす)"],"w":[["消費","しょうひ","consumo"],["費用","ひよう","costo, spesa"],["消費者","しょうひしゃ","consumatore"]],"s":"買貸資責貧財質負賛敗員側"},
+{"k":"付","l":3,"it":"attaccare","en":"adhere, attach, refer to","on":["ふ"],"kun":["つ(く)","つ(ける)"],"w":[["付く","つく","attaccarsi",["づく"]],["寄付","きふ","donazione"],["日付","ひづけ","data"]],"s":"代仕他休件任伝何体作住位"},
+{"k":"由","l":3,"it":"motivo","en":"wherefore, a reason","on":["ゆう","ゆ"],"kun":["よし"],"w":[["理由","りゆう","motivo",["わけ"]],["自由","じゆう","libertà"],["経由","けいゆ","via, passando per",["けいゆう"]]],"s":"申事回口十田四右台兄民加"},
+{"k":"説","l":3,"it":"spiegazione; teoria","en":"opinion, theory, explanation","on":["せつ"],"kun":["と(く)"],"w":[["説明","せつめい","spiegazione"],["小説","しょうせつ","romanzo"],["説く","とく","spiegare; persuadere"]],"s":"読誤話調談語認言訪許試記"},
+{"k":"難","l":3,"it":"difficile","en":"difficult, impossible, trouble","on":["なん"],"kun":["むずか(しい)","にく(い)"],"w":[["難しい","むずかしい","difficile",["むつかしい"]],["困難","こんなん","difficoltà"],["避難","ひなん","evacuazione, rifugio"]],"s":"集雑曜観漢権確進題験職顔"},
+{"k":"優","l":3,"it":"gentile; eccellere","en":"tenderness, excel, surpass","on":["ゆう","う"],"kun":["やさ(しい)","すぐ(れる)"],"w":[["優しい","やさしい","gentile"],["優勝","ゆうしょう","vittoria (campionato)"],["優れる","すぐれる","eccellere"]],"s":"愛働偉偶備側借値倒信候係"},
+{"k":"夫","l":3,"it":"marito","en":"husband, man","on":["ふ","ふう"],"kun":["おっと"],"w":[["夫","おっと","(mio) marito",["お","そ","つま"]],["大丈夫","だいじょうぶ","va bene, tutto a posto",["だいじょうふ","だいじょぶ"]],["夫婦","ふうふ","marito e moglie",["みょうと","めおと"]]],"s":"失天太大規賛日中月五今円"},
+{"k":"収","l":3,"it":"reddito; ottenere","en":"income, obtain, reap","on":["しゅう"],"kun":["おさ(める)","おさ(まる)"],"w":[["収入","しゅうにゅう","reddito, entrate"],["吸収","きゅうしゅう","assorbimento"],["収める","おさめる","riporre; ottenere"]],"s":"友反取受度努服怒日中月五"},
+{"k":"断","l":3,"it":"rifiutare; troncare","en":"severance, decline, refuse","on":["だん"],"kun":["た(つ)","ことわ(る)"],"w":[["判断","はんだん","giudizio, valutazione"],["断る","ことわる","rifiutare"],["断つ","たつ","troncare, interrompere"]],"s":"新料迷歯米所精数来近質折"},
+{"k":"石","l":3,"it":"pietra","en":"stone","on":["せき","しゃく"],"kun":["いし"],"w":[["石","いし","pietra",["こく","せき"]],["石鹸","せっけん","sapone"],["石油","せきゆ","petrolio"]],"s":"研破確本出生四外北半白母"},
+{"k":"違","l":3,"it":"differenza, diverso","en":"difference, differ","on":["い"],"kun":["ちが(う)"],"w":[["違う","ちがう","essere diverso; sbagliato",["たがう"]],["違反","いはん","violazione",["いへん"]],["違い","ちがい","differenza"]],"s":"遠道過達適週進連速途運遅"},
+{"k":"消","l":3,"it":"spegnere, cancellare","en":"extinguish, blow out, turn off","on":["しょう"],"kun":["き(える)","け(す)"],"w":[["消しゴム","けしゴム","gomma da cancellare"],["消費","しょうひ","consumo"],["消える","きえる","spegnersi, sparire"]],"s":"洋済活洗流浮注法治泳海深"},
+{"k":"神","l":3,"it":"dio, divinità","en":"gods, mind, soul","on":["しん","じん"],"kun":["かみ"],"w":[["神社","じんじゃ","santuario shintoista",["じんしゃ"]],["神","かみ","dio, divinità",["かむ","かん","しん","じん","み"]],["精神","せいしん","spirito, mente"]],"s":"祖社福礼初示後前食南発度"},
+{"k":"番","l":3,"it":"turno; numero","en":"turn, number in a series","on":["ばん"],"kun":[],"w":[["一番","いちばん","numero uno; il più",["ひとつがい"]],["番号","ばんごう","numero"],["番組","ばんぐみ","programma (TV)"]],"s":"田界留男町画思電猫演便由"},
+{"k":"規","l":3,"it":"norma, standard","en":"standard, measure","on":["き"],"kun":[],"w":[["規制","きせい","regolamentazione"],["正規","せいき","regolare"],["規則","きそく","regola"]],"s":"見覚親現観夫賛失問動理強"},
+{"k":"術","l":3,"it":"arte, tecnica","en":"art, technique, skill","on":["じゅつ"],"kun":[],"w":[["美術館","びじゅつかん","museo d'arte"],["手術","しゅじゅつ","operazione chirurgica",["しゅずつ"]],["技術","ぎじゅつ","tecnica, tecnologia"]],"s":"行師茶良国夜求母似問動理"},
+{"k":"備","l":3,"it":"preparare, dotare","en":"equip, provision, preparation","on":["び"],"kun":["そな(える)","そな(わる)"],"w":[["備える","そなえる","prepararsi; dotare"],["設備","せつび","attrezzature, impianti"],["警備","けいび","sorveglianza, guardia"]],"s":"偉偶側働借値倒信候係供便"},
+{"k":"宅","l":3,"it":"casa, abitazione","en":"home, house, residence","on":["たく"],"kun":[],"w":[["住宅","じゅうたく","abitazione"],["帰宅","きたく","rientro a casa"],["自宅","じたく","casa propria"]],"s":"安守完定実官家容客寄室害"},
+{"k":"害","l":3,"it":"danno","en":"harm, injury","on":["がい"],"kun":[],"w":[["害","がい","danno"],["障害","しょうがい","ostacolo; disabilità",["しょうげ"]],["被害","ひがい","danno subito"]],"s":"客割家容寄定実官富宿完室"},
+{"k":"配","l":3,"it":"distribuire","en":"distribute, spouse, exile","on":["はい"],"kun":["くば(る)"],"w":[["支配","しはい","dominio, controllo"],["配達","はいたつ","consegna",["はいだつ"]],["心配","しんぱい","preoccupazione"]],"s":"酒起記港選時高書校員通家"},
+{"k":"警","l":3,"it":"ammonire, sorvegliare","en":"admonish, commandment","on":["けい"],"kun":[],"w":[["警官","けいかん","poliziotto"],["警察","けいさつ","polizia"],["警告","けいこく","avvertimento"]],"s":"議識調談読説誤話論語認試"},
+{"k":"育","l":3,"it":"crescere, allevare","en":"bring up, grow up, raise","on":["いく"],"kun":["そだ(つ)","そだ(てる)","はぐく(む)"],"w":[["教育","きょういく","istruzione"],["体育","たいいく","educazione fisica",["たいく"]],["育てる","そだてる","allevare, crescere"]],"s":"背能腹月明肉有服期流消前"},
+{"k":"席","l":3,"it":"posto a sedere","en":"seat, mat, occasion","on":["せき"],"kun":[],"w":[["席","せき","posto a sedere",["えん","むしろ"]],["座席","ざせき","sedile, posto"],["欠席","けっせき","assenza"]],"s":"常帰師市度制渡怖婦時高書"},
+{"k":"訪","l":3,"it":"visitare","en":"call on, visit, look up","on":["ほう"],"kun":["たず(ねる)","おとず(れる)"],"w":[["訪ねる","たずねる","fare visita"],["訪問","ほうもん","visita"],["訪日","ほうにち","visita in Giappone"]],"s":"言許記話計読説誤調談試語"},
+{"k":"乗","l":3,"it":"salire (su un mezzo)","en":"ride, power, multiplication","on":["じょう","しょう"],"kun":["の(る)","の(せる)"],"w":[["乗る","のる","salire (su un mezzo)"],["乗り物","のりもの","mezzo di trasporto"],["乗客","じょうきゃく","passeggero",["じょうかく"]]],"s":"和程回秋科員知味命呼口問"},
+{"k":"残","l":3,"it":"resto, rimanere","en":"remainder, leftover, balance","on":["ざん","さん"],"kun":["のこ(る)","のこ(す)"],"w":[["残念","ざんねん","peccato, deplorevole"],["残る","のこる","rimanere"],["残り","のこり","il resto"]],"s":"死列例時高書校員通家院特"},
+{"k":"想","l":3,"it":"idea, pensiero","en":"concept, think, idea","on":["そう","そ"],"kun":[],"w":[["予想","よそう","previsione"],["思想","しそう","pensiero, ideologia"],["感想","かんそう","impressioni"]],"s":"意悲悪感愛相恐息恥思箱念"},
+{"k":"声","l":3,"it":"voce","en":"voice","on":["せい"],"kun":["こえ"],"w":[["声","こえ","voce",["しょう"]],["声明","せいめい","dichiarazione, comunicato",["しょうみょう"]],["歓声","かんせい","grido di gioia"]],"s":"売居局仕弟在存引屋候見来"},
+{"k":"念","l":3,"it":"pensiero, desiderio","en":"wish, sense, idea","on":["ねん"],"kun":[],"w":[["残念","ざんねん","peccato, deplorevole"],["記念","きねん","commemorazione, ricordo"],["念願","ねんがん","desiderio di lunga data"]],"s":"心思忘恐息恥悪必急怒悲意"},
+{"k":"助","l":3,"it":"aiutare","en":"help, rescue, assist","on":["じょ"],"kun":["たす(ける)","たす(かる)","すけ"],"w":[["助手","じょしゅ","assistente",["すけて"]],["助ける","たすける","aiutare, salvare"],["援助","えんじょ","aiuto, assistenza"]],"s":"労力加努勉動勤務勝男祖組"},
+{"k":"労","l":3,"it":"lavoro, fatica","en":"labor, thank for, reward for","on":["ろう"],"kun":["いたわ(る)"],"w":[["労働","ろうどう","lavoro (manodopera)"],["苦労","くろう","fatica, difficoltà"],["労働者","ろうどうしゃ","lavoratore"]],"s":"助力加努勉動勤務勝男学覚"},
+{"k":"例","l":3,"it":"esempio","en":"example, custom, USAge","on":["れい"],"kun":["たと(える)"],"w":[["例えば","たとえば","per esempio"],["例","れい","esempio",["ためし"]],["例外","れいがい","eccezione"]],"s":"倒側供列何体作住信位使休"},
+{"k":"然","l":3,"it":"così; stato naturale","en":"sort of thing, so, if so","on":["ぜん","ねん"],"kun":["しか(し)"],"w":[["全然","ぜんぜん","(non) affatto"],["自然","しぜん","natura",["じねん"]],["天然","てんねん","naturale"]],"s":"点熱煙期腹朝勝散望背能消"},
+{"k":"限","l":3,"it":"limite","en":"limit, restrict, to best of ability","on":["げん"],"kun":["かぎ(る)"],"w":[["制限","せいげん","limite, restrizione"],["期限","きげん","scadenza"],["限る","かぎる","limitare"]],"s":"除険陽院降際退部都良銀後"},
+{"k":"追","l":3,"it":"inseguire","en":"chase, drive away, follow","on":["つい"],"kun":["お(う)"],"w":[["追う","おう","inseguire"],["追い付く","おいつく","raggiungere"],["追加","ついか","aggiunta"]],"s":"退逃迷連速途近週進迎返送"},
+{"k":"商","l":3,"it":"commercio","en":"make a deal, selling, dealing in","on":["しょう"],"kun":[],"w":[["商品","しょうひん","merce, prodotto"],["商売","しょうばい","commercio, affari"],["商人","しょうにん","commerciante",["あきうど","あきびと","あきゅうど","あきんど"]]],"s":"同問員喜品味和命呼過産告"},
+{"k":"葉","l":3,"it":"foglia","en":"leaf, plane, lobe","on":["よう"],"kun":["は"],"w":[["言葉","ことば","parola, lingua",["けとば"]],["葉","は","foglia",["よう"]],["葉書","はがき","cartolina",["ハガキ"]]],"s":"落英若苦薬茶草花集満格構"},
+{"k":"伝","l":3,"it":"trasmettere","en":"transmit, go along, walk along","on":["でん","てん"],"kun":["つた(わる)","つた(える)","つた(う)"],"w":[["伝える","つたえる","comunicare, trasmettere"],["手伝い","てつだい","aiuto"],["伝言","でんごん","messaggio (a voce)",["つてこと"]]],"s":"休件任何代体作住仕位付他"},
+{"k":"働","l":3,"it":"lavorare","en":"work","on":["どう"],"kun":["はたら(く)"],"w":[["働く","はたらく","lavorare"],["労働","ろうどう","lavoro (manodopera)"],["働き","はたらき","lavoro; funzione"]],"s":"動偉偶借値備側信倒供候係"},
+{"k":"形","l":3,"it":"forma","en":"shape, form, style","on":["けい","ぎょう"],"kun":["かた","かたち"],"w":[["形","かたち","forma",["かた","がた","けい","なり","よう"]],["人形","にんぎょう","bambola"],["形態","けいたい","forma, configurazione"]],"s":"発研参開見来男車何社言体"},
+{"k":"景","l":3,"it":"paesaggio","en":"scenery, view","on":["けい"],"kun":[],"w":[["景色","けしき","paesaggio",["けいしょく"]],["景気","けいき","congiuntura economica"],["風景","ふうけい","paesaggio"]],"s":"晴晩暗時暮映春昨日明昔昼"},
+{"k":"落","l":3,"it":"cadere","en":"fall, drop, come down","on":["らく"],"kun":["お(ちる)","お(とす)"],"w":[["落ちる","おちる","cadere"],["落とす","おとす","far cadere"],["落第","らくだい","bocciatura"]],"s":"葉満英若苦薬茶草花漢済路"},
+{"k":"好","l":3,"it":"piacere, gradire","en":"fond, pleasing, like something","on":["こう"],"kun":["す(き)","この(む)"],"w":[["好き","すき","che piace, preferito",["ずき"]],["大好き","だいすき","che piace molto"],["好む","このむ","preferire, gradire"]],"s":"女始妹姉娘妻婚子婦安字学"},
+{"k":"退","l":3,"it":"ritirarsi","en":"retreat, withdraw, retire","on":["たい"],"kun":["しりぞ(く)","ど(く)"],"w":[["引退","いんたい","ritiro (dall'attività)"],["退屈","たいくつ","noia, noioso"],["辞退","じたい","rinuncia, rifiuto cortese"]],"s":"追逃迷連速途近週進迎返送"},
+{"k":"頭","l":3,"it":"testa","en":"head, counter for large animals","on":["とう","と","ず"],"kun":["あたま","かしら"],"w":[["頭","あたま","testa",["かしら","かぶ","かぶし","かぶり","がしら","こうべ","ず","つぶり","つむ","つむり","とう","どたま"]],["頭痛","ずつう","mal di testa"],["先頭","せんとう","testa (della fila)"]],"s":"頼願題類頂顔登親館機積薬"},
+{"k":"負","l":3,"it":"perdere; portare addosso","en":"defeat, negative, -","on":["ふ"],"kun":["ま(ける)","お(う)","ま(かす)"],"w":[["負け","まけ","sconfitta"],["負う","おう","portare in spalla; assumersi"],["勝負","しょうぶ","gara, sfida"]],"s":"財責貧買貸費資質賛員敗急"},
+{"k":"渡","l":3,"it":"attraversare; consegnare","en":"transit, ford, ferry","on":["と"],"kun":["わた(る)","わた(す)"],"w":[["渡す","わたす","consegnare"],["渡る","わたる","attraversare"],["言い渡す","いいわたす","pronunciare (sentenza), annunciare"]],"s":"漢済港満度深洋活洗流消浮"},
+{"k":"失","l":3,"it":"perdere","en":"lose, error, fault","on":["しつ"],"kun":["うしな(う)"],"w":[["失敗","しっぱい","fallimento, errore"],["失業","しつぎょう","disoccupazione"],["失う","うしなう","perdere"]],"s":"夫必天太午少大才先宅告君"},
+{"k":"差","l":3,"it":"differenza","en":"distinction, difference, variation","on":["さ"],"kun":["さ(す)"],"w":[["交差点","こうさてん","incrocio"],["差","さ","differenza",["さし","サシ"]],["差別","さべつ","discriminazione",["しゃべち","しゃべつ"]]],"s":"着美左工弟庭理現球送風望"},
+{"k":"末","l":3,"it":"fine, estremità","en":"end, close, tip","on":["まつ"],"kun":["すえ"],"w":[["末","すえ","fine",["うら","うれ","まつ"]],["粗末","そまつ","scadente, grezzo"],["年末","ねんまつ","fine dell'anno"]],"s":"未味妹本木来束東果杯校格"},
+{"k":"守","l":3,"it":"proteggere","en":"guard, protect, defend","on":["しゅ","す"],"kun":["まも(る)"],"w":[["留守","るす","assenza da casa"],["守る","まもる","proteggere; rispettare"],["守備","しゅび","difesa"]],"s":"安完定実官宅家容寄客富害"},
+{"k":"若","l":3,"it":"giovane","en":"young, if, perhaps","on":["じゃく"],"kun":["わか(い)","も(し)"],"w":[["若い","わかい","giovane"],["若者","わかもの","i giovani, un giovane"],["若干","じゃっかん","alcuni, un certo numero",["そくばく","そこば","そこばく"]]],"s":"英苦花茶草葉落薬猫満備国"},
+{"k":"種","l":3,"it":"specie, tipo; seme","en":"species, kind, class","on":["しゅ"],"kun":["たね"],"w":[["種類","しゅるい","tipo, varietà"],["人種","じんしゅ","razza (umana)"],["種","たね","seme",["くさ","しゅ"]]],"s":"積程秋科私重動働乗和利語"},
+{"k":"美","l":3,"it":"bellezza","en":"beauty, beautiful","on":["び"],"kun":["うつく(しい)"],"w":[["美術館","びじゅつかん","museo d'arte"],["美しい","うつくしい","bello"],["美味しい","おいしい","buono, gustoso",["オイシイ"]]],"s":"差着突送理現球戻前南国参"},
+{"k":"命","l":3,"it":"vita; ordine","en":"fate, command, decree","on":["めい"],"kun":["いのち"],"w":[["命","いのち","vita",["みこと","めい"]],["生命","せいめい","vita, esistenza"],["寿命","じゅみょう","durata della vita"]],"s":"味和呼口否吹名員吸右問台"},
+{"k":"福","l":3,"it":"fortuna, felicità","en":"blessing, fortune, luck","on":["ふく"],"kun":[],"w":[["福","ふく","fortuna, felicità"],["幸福","こうふく","felicità"],["福祉","ふくし","assistenza sociale, benessere",["ふくち"]]],"s":"神祖社礼富初示話電業新意"},
+{"k":"望","l":3,"it":"desiderio, speranza","en":"ambition, full moon, hope","on":["ぼう"],"kun":["のぞ(む)"],"w":[["望み","のぞみ","desiderio, speranza"],["失望","しつぼう","delusione"],["望む","のぞむ","desiderare, sperare"]],"s":"期朝服月有理現球背腹勝能"},
+{"k":"非","l":3,"it":"non, in-; errore","en":"un-, mistake, negative","on":["ひ"],"kun":[],"w":[["非常","ひじょう","emergenza"],["是非","ぜひ","senz'altro"],["非常に","ひじょうに","estremamente"]],"s":"悲罪国長東金学雨事者明京"},
+{"k":"観","l":3,"it":"guardare; aspetto","en":"outlook, look, appearance","on":["かん"],"kun":[],"w":[["観光","かんこう","turismo"],["観客","かんきゃく","spettatore"],["観察","かんさつ","osservazione"]],"s":"親権覚規難見曜確雑集疑題"},
+{"k":"察","l":3,"it":"intuire, osservare","en":"guess, presume, surmise","on":["さつ"],"kun":[],"w":[["警察","けいさつ","polizia"],["観察","かんさつ","osservazione"],["診察","しんさつ","visita medica"]],"s":"富寄家容寒宿寝定実官害完"},
+{"k":"段","l":3,"it":"gradino, livello","en":"grade, steps, stairs","on":["だん"],"kun":[],"w":[["値段","ねだん","prezzo"],["段","だん","gradino",["たん"]],["階段","かいだん","scale"]],"s":"殺投役後前食南発度持思界"},
+{"k":"横","l":3,"it":"lato; orizzontale","en":"sideways, side, horizontal","on":["おう"],"kun":["よこ"],"w":[["横","よこ","lato; orizzontale",["ヨコ"]],["横断","おうだん","attraversamento"],["横切る","よこぎる","attraversare"]],"s":"構権様楽機格木東杯校業箱"},
+{"k":"深","l":3,"it":"profondo","en":"deep, heighten, intensify","on":["しん"],"kun":["ふか(い)","ふか(まる)","ふか(める)"],"w":[["深刻","しんこく","grave, serio"],["深い","ふかい","profondo"],["深める","ふかめる","approfondire"]],"s":"済洋漢活洗流消渡港満浮探"},
+{"k":"申","l":3,"it":"dire (umile)","en":"have the honor to","on":["しん"],"kun":["もう(す)"],"w":[["申す","もうす","dire, chiamarsi (umile)"],["申告","しんこく","dichiarazione (es. fiscale)"],["申し上げる","もうしあげる","dire (umile)"]],"s":"由事回口十田四右台兄民加"},
+{"k":"様","l":3,"it":"modo; signor/a","en":"esq., way, manner","on":["よう"],"kun":["さま"],"w":[["様","さま","signor, signora (suffisso)",["ざま","ためし","ちゃま","よう"]],["様子","ようす","stato, aspetto"],["同様","どうよう","allo stesso modo"]],"s":"構横業楽権格機校東杯木雑"},
+{"k":"財","l":3,"it":"ricchezza, beni","en":"property, money, wealth","on":["ざい","さい"],"kun":[],"w":[["財布","さいふ","portafoglio"],["財産","ざいさん","patrimonio"],["財政","ざいせい","finanze pubbliche"]],"s":"負責貧買貸費資質賛員敗閉"},
+{"k":"港","l":3,"it":"porto","en":"harbor","on":["こう"],"kun":["みなと"],"w":[["港","みなと","porto",["こう"]],["空港","くうこう","aeroporto"],["開港","かいこう","apertura di un porto"]],"s":"漢済渡満深洋活洗流消浮注"},
+{"k":"識","l":3,"it":"conoscere, distinguere","en":"discriminating, know, write","on":["しき"],"kun":[],"w":[["意識","いしき","coscienza, consapevolezza"],["知識","ちしき","conoscenza"],["常識","じょうしき","buon senso"]],"s":"議警職調談読説誤話論語認"},
+{"k":"呼","l":3,"it":"chiamare","en":"call, call out to, invite","on":["こ"],"kun":["よ(ぶ)"],"w":[["呼ぶ","よぶ","chiamare"],["呼吸","こきゅう","respirazione"],["呼びかけ","よびかけ","appello, richiamo"]],"s":"味和命口否吹名員吸右問台"},
+{"k":"達","l":3,"it":"raggiungere","en":"accomplished, reach, arrive","on":["たつ"],"kun":["たち"],"w":[["友達","ともだち","amico"],["配達","はいたつ","consegna",["はいだつ"]],["発達","はったつ","sviluppo"]],"s":"道過週進違遠連速適途運遅"},
+{"k":"良","l":3,"it":"buono","en":"good, pleasing, skilled","on":["りょう"],"kun":["よ(い)"],"w":[["良い","よい","buono",["えい"]],["不良","ふりょう","scadente; teppista"],["良心","りょうしん","coscienza"]],"s":"母限退求太国向似以夜術師"},
+{"k":"候","l":3,"it":"clima, stagione","en":"climate, season, weather","on":["こう"],"kun":[],"w":[["気候","きこう","clima"],["天候","てんこう","tempo atmosferico"],["候補","こうほ","candidato"]],"s":"借値倒信偶側係供偉便使例"},
+{"k":"程","l":3,"it":"grado, misura","en":"extent, degree, law","on":["てい"],"kun":["ほど"],"w":[["程","ほど","grado, misura"],["程度","ていど","grado, livello"],["過程","かてい","processo, corso"]],"s":"乗種和秋科積私国喜問理現"},
+{"k":"満","l":3,"it":"pieno","en":"full, fullness, enough","on":["まん"],"kun":["み(ちる)","み(たす)"],"w":[["不満","ふまん","insoddisfazione"],["満足","まんぞく","soddisfazione"],["満ちる","みちる","riempirsi, essere pieno"]],"s":"漢済渡港深落洋活洗流消浮"},
+{"k":"敗","l":3,"it":"sconfitta","en":"failure, defeat, reversal","on":["はい"],"kun":["やぶ(れる)"],"w":[["失敗","しっぱい","fallimento, errore"],["連敗","れんぱい","sconfitte consecutive"],["敗戦","はいせん","sconfitta in guerra"]],"s":"教政放散数責貧員買貸費財"},
+{"k":"値","l":3,"it":"prezzo, valore","en":"price, cost, value","on":["ち"],"kun":["ね","あたい"],"w":[["値段","ねだん","prezzo"],["価値","かち","valore"],["値","あたい","prezzo, valore",["ち","ね"]]],"s":"借信偶供偉倒何体作住位側"},
+{"k":"突","l":3,"it":"colpire, infilzare","en":"stab, protruding, thrust","on":["とつ"],"kun":["つ(く)"],"w":[["突然","とつぜん","improvvisamente"],["衝突","しょうとつ","scontro, collisione"],["突く","つく","pungere, colpire di punta",["つつく"]]],"s":"究窓空大戻因参美太国長東"},
+{"k":"光","l":3,"it":"luce","en":"ray, light","on":["こう"],"kun":["ひか(る)","ひかり"],"w":[["光","ひかり","luce"],["観光","かんこう","turismo"],["光る","ひかる","brillare"]],"s":"先当兄半元消深探年行気百"},
+{"k":"路","l":3,"it":"strada, percorso","en":"path, route, road","on":["ろ"],"kun":["じ"],"w":[["道路","どうろ","strada"],["路上","ろじょう","in strada"],["進路","しんろ","rotta; percorso futuro"]],"s":"足格落話電業新意楽試漢戦"},
+{"k":"科","l":3,"it":"reparto; materia","en":"department, course, section","on":["か"],"kun":[],"w":[["科学","かがく","scienza"],["教科書","きょうかしょ","libro di testo"],["科目","かもく","materia scolastica"]],"s":"秋私種程積乗料和利後前食"},
+{"k":"積","l":3,"it":"accumulare; volume","en":"volume, acreage, contents","on":["せき"],"kun":["つ(もる)","つ(む)"],"w":[["積む","つむ","accumulare, impilare"],["積もる","つもる","accumularsi"],["面積","めんせき","superficie, area"]],"s":"種程秋科私乗和親館機頭薬"},
+{"k":"他","l":3,"it":"altro","en":"other, another, the others","on":["た"],"kun":["ほか"],"w":[["他","た","altro",["ほか"]],["他人","たにん","altre persone, estraneo",["あだびと","ひと"]],["他国","たこく","altro paese"]],"s":"代仕付休件任伝何体作住位"},
+{"k":"処","l":3,"it":"gestire, trattare","en":"dispose, manage, deal with","on":["しょ"],"kun":[],"w":[["処理","しょり","elaborazione, gestione"],["処置","しょち","provvedimento, trattamento"],["対処","たいしょ","affrontare, gestire"]],"s":"冬放政変教敗後風客夜夏降"},
+{"k":"太","l":3,"it":"grosso, spesso","en":"plump, thick, big around","on":["た","たい"],"kun":["ふと(い)","ふと(る)"],"w":[["太い","ふとい","grosso, spesso"],["太陽","たいよう","sole"],["太る","ふとる","ingrassare"]],"s":"大天夫失母因良戻以突向求"},
+{"k":"客","l":3,"it":"ospite, cliente","en":"guest, visitor, customer","on":["きゃく","かく"],"kun":[],"w":[["客","きゃく","ospite, cliente",["かく","まれびと","まろうと","まろうど","マレビト"]],["乗客","じょうきゃく","passeggero",["じょうかく"]],["旅客","りょかく","viaggiatore, passeggero",["りょきゃく"]]],"s":"害家定実官容完寄室安守富"},
+{"k":"否","l":3,"it":"negare, no","en":"negate, no, noes","on":["ひ"],"kun":["いや","いな"],"w":[["否定","ひてい","negazione"],["否定的","ひていてき","negativo"],["賛否","さんぴ","pro e contro"]],"s":"口吹名味和命呼吸右台告君"},
+{"k":"師","l":3,"it":"maestro, esperto","en":"expert, teacher, master","on":["し"],"kun":[],"w":[["医師","いし","medico",["くすし","くすりし"]],["技師","ぎし","ingegnere, tecnico"],["教師","きょうし","insegnante"]],"s":"席帰常市求真追昼係術官前"},
+{"k":"登","l":3,"it":"salire, scalare","en":"ascend, climb up","on":["と","とう"],"kun":["のぼ(る)"],"w":[["登る","のぼる","salire, scalare"],["登山","とざん","alpinismo"],["登場","とうじょう","entrata in scena"]],"s":"発頭間場開道集朝運着答買"},
+{"k":"易","l":3,"it":"facile","en":"easy, ready to, simple","on":["い","えき"],"kun":["やさ(しい)","やす(い)"],"w":[["容易","ようい","facile"],["貿易","ぼうえき","commercio estero"],["易しい","やさしい","facile"]],"s":"明昔場陽映春昼昨時早日景"},
+{"k":"速","l":3,"it":"veloce","en":"quick, fast","on":["そく"],"kun":["はや(い)","はや(める)","すみ(やか)"],"w":[["速い","はやい","veloce"],["急速","きゅうそく","rapido"],["速やか","すみやか","pronto, sollecito"]],"s":"連途週進追退逃迷道過達通"},
+{"k":"存","l":3,"it":"esistere; sapere","en":"exist, suppose, be aware of","on":["そん","ぞん"],"kun":[],"w":[["ご存じ","ごぞんじ","sapere (onorifico)"],["存在","そんざい","esistenza"],["保存","ほぞん","conservazione"]],"s":"字子学在有好右左友引声弟"},
+{"k":"飛","l":3,"it":"volare","en":"fly, skip (pages), scatter","on":["ひ"],"kun":["と(ばす)","と(ぶ)"],"w":[["飛行機","ひこうき","aereo"],["飛行場","ひこうじょう","aerodromo"],["飛ぶ","とぶ","volare; saltare"]],"s":"後前食南発度持思界重海品"},
+{"k":"殺","l":3,"it":"uccidere","en":"kill, murder, butcher","on":["さつ"],"kun":["ころ(す)"],"w":[["殺す","ころす","uccidere"],["殺人","さつじん","omicidio"],["暗殺","あんさつ","assassinio (politico)"]],"s":"段格相校東集杯深探投役困"},
+{"k":"号","l":3,"it":"numero; nome","en":"nickname, number, item","on":["ごう"],"kun":[],"w":[["番号","ばんごう","numero"],["信号","しんごう","segnale; semaforo"],["号","ごう","numero (di una serie)"]],"s":"口右台名同吸否吹向味和命"},
+{"k":"単","l":3,"it":"semplice, singolo","en":"simple, one, single","on":["たん"],"kun":[],"w":[["単位","たんい","unità; credito universitario"],["単なる","たんなる","semplice, mero"],["単に","たんに","semplicemente"]],"s":"南戦半午千十後前食発度持"},
+{"k":"座","l":3,"it":"sedersi; posto","en":"squat, seat, cushion","on":["ざ"],"kun":["すわ(る)"],"w":[["座る","すわる","sedersi"],["座席","ざせき","sedile, posto"],["座布団","ざぶとん","cuscino per sedersi"]],"s":"庭店広度場堂掛社室屋幾地"},
+{"k":"破","l":3,"it":"strappare, rompere","en":"rend, rip, tear","on":["は"],"kun":["やぶ(る)","やぶ(れる)"],"w":[["破産","はさん","bancarotta"],["破る","やぶる","strappare; infrangere"],["破れる","やぶれる","strapparsi",["われる"]]],"s":"石研確疲彼時高書校員通家"},
+{"k":"除","l":3,"it":"escludere, togliere","en":"exclude, remove, abolish","on":["じょ","じ"],"kun":["のぞ(く)"],"w":[["除く","のぞく","togliere, escludere"],["解除","かいじょ","annullamento, revoca"],["掃除","そうじ","pulizia"]],"s":"限険陽院降際途部都時高書"},
+{"k":"完","l":3,"it":"completo","en":"perfect, completion, end","on":["かん"],"kun":[],"w":[["完成","かんせい","completamento"],["完全","かんぜん","perfetto, completo"],["完了","かんりょう","conclusione, completamento",["ワンラ"]]],"s":"安定実官守家容宅院寄客富"},
+{"k":"降","l":3,"it":"scendere; cadere (pioggia)","en":"descend, precipitate, fall","on":["こう"],"kun":["お(りる)","お(ろす)","ふ(る)"],"w":[["降りる","おりる","scendere"],["降る","ふる","cadere (pioggia, neve)",["くだる"]],["降伏","こうふく","resa"]],"s":"除限険院陽際特教政部都変"},
+{"k":"責","l":3,"it":"responsabilità; biasimare","en":"blame, condemn, censure","on":["せき"],"kun":["せ(める)"],"w":[["責任","せきにん","responsabilità"],["責める","せめる","rimproverare, accusare"],["責任者","せきにんしゃ","responsabile"]],"s":"貧買貸費財資負質賛敗員生"},
+{"k":"捕","l":3,"it":"catturare","en":"catch, capture","on":["ほ"],"kun":["つか(まえる)","つか(まる)","と(らえる)","と(らわれる)","と(る)","とら(える)"],"w":[["捕まえる","つかまえる","catturare, prendere"],["逮捕","たいほ","arresto"],["捕まる","つかまる","essere catturato"]],"s":"持押招抱投抜折指探掛打払"},
+{"k":"危","l":3,"it":"pericolo","en":"dangerous, fear, uneasy","on":["き"],"kun":["あぶ(ない)","あや(うい)","あや(ぶむ)"],"w":[["危険","きけん","pericolo"],["危ない","あぶない","pericoloso"],["危機","きき","crisi"]],"s":"犯争反号負急年行気百先名"},
+{"k":"給","l":3,"it":"stipendio; fornire","en":"salary, wage, gift","on":["きゅう"],"kun":[],"w":[["供給","きょうきゅう","fornitura, offerta"],["支給","しきゅう","erogazione, pagamento"],["給料","きゅうりょう","stipendio"]],"s":"絶絵経続組紙緒約終答合係"},
+{"k":"苦","l":3,"it":"sofferenza; amaro","en":"suffering, trial, worry","on":["く"],"kun":["くる(しい)","くる(しむ)","にが(い)","くる(しめる)"],"w":[["苦い","にがい","amaro"],["苦労","くろう","fatica, difficoltà"],["苦しい","くるしい","doloroso, penoso"]],"s":"英若花茶草葉落古薬居猫満"},
+{"k":"迎","l":3,"it":"accogliere","en":"welcome, meet, greet","on":["げい"],"kun":["むか(える)"],"w":[["迎える","むかえる","accogliere, andare a prendere"],["迎え","むかえ","accoglienza, venire a prendere"],["歓迎","かんげい","benvenuto"]],"s":"近返追退込逃迷連速途週進"},
+{"k":"園","l":3,"it":"parco, giardino","en":"park, garden, yard","on":["えん"],"kun":["その"],"w":[["公園","こうえん","parco"],["動物園","どうぶつえん","zoo"],["幼稚園","ようちえん","scuola dell'infanzia"]],"s":"回困因国四図遠喜鳴問員語"},
+{"k":"具","l":3,"it":"strumento, attrezzo","en":"tool, utensil, means","on":["ぐ"],"kun":["そな(える)"],"w":[["道具","どうぐ","attrezzo"],["具合","ぐあい","condizione, stato",["ぐわい"]],["家具","かぐ","mobili"]],"s":"共八六公真目来相使直妻同"},
+{"k":"辞","l":3,"it":"dimettersi; parola","en":"resign, word, term","on":["じ"],"kun":["や(める)"],"w":[["辞書","じしょ","dizionario"],["辞退","じたい","rinuncia, rifiuto cortese"],["辞める","やめる","dimettersi"]],"s":"話活幸電業新意楽試漢戦続"},
+{"k":"因","l":3,"it":"causa","en":"cause, factor, be associated with","on":["いん"],"kun":["よ(る)"],"w":[["原因","げんいん","causa",["げいいん"]],["要因","よういん","fattore"],["死因","しいん","causa di morte"]],"s":"回四困図国園大口名曲吸右"},
+{"k":"馬","l":3,"it":"cavallo","en":"horse","on":["ば"],"kun":["うま"],"w":[["馬","うま","cavallo",["いま","おま","ウマ"]],["乗馬","じょうば","equitazione"],["白馬","はくば","cavallo bianco",["あおうま","しろうま"]]],"s":"駅験時高書校員通家院特真"},
+{"k":"愛","l":3,"it":"amore","en":"love, affection, favourite","on":["あい"],"kun":["いと(しい)"],"w":[["愛","あい","amore",["まな"]],["愛情","あいじょう","affetto"],["愛する","あいする","amare"]],"s":"意想悲感悪恐息恥思急怒念"},
+{"k":"富","l":3,"it":"ricchezza","en":"wealth, enrich, abundant","on":["ふ"],"kun":["と(む)","とみ"],"w":[["豊富","ほうふ","abbondante"],["富","とみ","ricchezza"],["貧富","ひんぷ","ricchezza e povertà"]],"s":"寄家容察寒宿定実官害完客"},
+{"k":"彼","l":3,"it":"lui, quello","en":"he, that, the","on":["ひ"],"kun":["かれ","かの"],"w":[["彼","かれ","lui",["あ","あれ","かの"]],["彼女","かのじょ","lei; fidanzata"],["彼ら","かれら","loro",["あれら"]]],"s":"待役徒後得御破疲国長東金"},
+{"k":"未","l":3,"it":"non ancora","en":"un-, not yet, hitherto","on":["み"],"kun":[],"w":[["未来","みらい","futuro"],["未明","みめい","prima dell'alba"],["未満","みまん","meno di"]],"s":"末味妹本木来束東果杯校格"},
+{"k":"舞","l":3,"it":"danza","en":"dance, flit, circle","on":["ぶ"],"kun":["ま(う)","まい"],"w":[["舞台","ぶたい","palcoscenico"],["見舞い","みまい","visita a un malato"],["舞","まい","danza"]],"s":"質選調権論確談横熱賛箱語"},
+{"k":"亡","l":3,"it":"morire; defunto","en":"deceased, the late, dying","on":["ぼう"],"kun":[],"w":[["死亡","しぼう","decesso"],["亡くなる","なくなる","morire, mancare"],["亡くす","なくす","perdere (una persona cara)"]],"s":"忙忘交京望大三上子下小山"},
+{"k":"冷","l":3,"it":"freddo, raffreddare","en":"cool, cold (beer, person), chill","on":["れい"],"kun":["ひ(える)","ひ(やす)","つめ(たい)","さ(める)","さ(ます)","ひ(ややか)"],"w":[["冷たい","つめたい","freddo (al tatto)",["つべたい"]],["冷静","れいせい","calma, sangue freddo"],["冷える","ひえる","raffreddarsi"]],"s":"次命冬図寒楽見来男車何社"},
+{"k":"適","l":3,"it":"adatto","en":"suitable, occasional, rare","on":["てき"],"kun":[],"w":[["適当","てきとう","adatto, appropriato",["テキトー"]],["適切","てきせつ","appropriato"],["適用","てきよう","applicazione (di regole)"]],"s":"違遠道過達週進選連速途運"},
+{"k":"婦","l":3,"it":"donna, moglie","en":"lady, woman, wife","on":["ふ"],"kun":[],"w":[["主婦","しゅふ","casalinga"],["夫婦","ふうふ","marito e moglie",["みょうと","めおと"]],["婦人","ふじん","signora, donna"]],"s":"帰婚娘始妹姉妻好女寝雪常"},
+{"k":"寄","l":3,"it":"avvicinarsi; raccogliere","en":"draw near, stop in, bring near","on":["き"],"kun":["よ(せる)","よ(る)"],"w":[["寄付","きふ","donazione"],["寄せる","よせる","avvicinare"],["寄る","よる","avvicinarsi; passare da"]],"s":"家容富宿定実官察害寒完客"},
+{"k":"込","l":3,"it":"affollato; incluso","en":"crowded, mixture, in bulk","on":[],"kun":["こ(む)","こ(める)"],"w":[["込む","こむ","essere affollato"],["申し込む","もうしこむ","fare domanda, iscriversi"],["見込み","みこみ","prospettiva, speranza"]],"s":"近迎返追退逃迷連速途週進"},
+{"k":"顔","l":3,"it":"viso","en":"face, expression","on":["がん"],"kun":["かお"],"w":[["顔","かお","viso",["かんばせ","がん"]],["笑顔","えがお","viso sorridente"],["顔色","かおいろ","colorito",["がんしょく"]]],"s":"題類願頭頼頂産親髪験曜職"},
+{"k":"類","l":3,"it":"tipo, genere","en":"sort, kind, variety","on":["るい"],"kun":[],"w":[["人類","じんるい","umanità"],["種類","しゅるい","tipo, varietà"],["書類","しょるい","documento"]],"s":"願題頭頼顔頂精験曜数職難"},
+{"k":"余","l":3,"it":"eccesso, avanzo","en":"too much, myself, surplus","on":["よ"],"kun":["あま(る)","あま(す)"],"w":[["余り","あまり","avanzo, resto",["あんまり"]],["余裕","よゆう","margine, agio"],["余地","よち","spazio, margine"]],"s":"示何体作住位似休会使件任"},
+{"k":"王","l":3,"it":"re","en":"king, rule, magnate","on":["おう"],"kun":[],"w":[["王","おう","re",["おおきみ","おおぎみ"]],["女王","じょおう","regina",["じょうおう","にょおう"]],["王子","おうじ","principe"]],"s":"理現球全任国美庭望程差日"},
+{"k":"返","l":3,"it":"restituire","en":"return, answer, fade","on":["へん"],"kun":["かえ(す)","かえ(る)"],"w":[["返事","へんじ","risposta"],["返す","かえす","restituire"],["繰り返す","くりかえす","ripetere"]],"s":"近迎追退込逃迷連速途週進"},
+{"k":"妻","l":3,"it":"moglie","en":"wife, spouse","on":["さい"],"kun":["つま"],"w":[["妻","つま","(mia) moglie",["さい","そばめ","め"]],["夫妻","ふさい","marito e moglie"],["妻子","さいし","moglie e figli",["つまこ","めこ"]]],"s":"始妹姉好娘女婚婦来建要事"},
+{"k":"背","l":3,"it":"schiena; statura","en":"stature, height, back","on":["はい"],"kun":["せ","そむ(く)","せい"],"w":[["背","せ","schiena; statura",["せい"]],["背中","せなか","schiena"],["背景","はいけい","sfondo"]],"s":"育能腹月明肉有期服消前望"},
+{"k":"熱","l":3,"it":"calore; febbre","en":"heat, temperature, fever","on":["ねつ"],"kun":["あつ(い)"],"w":[["熱","ねつ","calore; febbre",["ねち"]],["熱い","あつい","caldo (al tatto)"],["熱心","ねっしん","entusiasta, zelante"]],"s":"然点煙質選調権論確談横舞"},
+{"k":"宿","l":3,"it":"alloggio, locanda","en":"inn, lodging, relay station","on":["しゅく"],"kun":["やど"],"w":[["宿題","しゅくだい","compiti a casa"],["宿","やど","alloggio, locanda",["しゅく"]],["下宿","げしゅく","pensione, stanza in affitto"]],"s":"寄家容富害寒定実官察客完"},
+{"k":"薬","l":3,"it":"medicina","en":"medicine, chemical, enamel","on":["やく"],"kun":["くすり"],"w":[["薬","くすり","medicina",["やく"]],["医薬品","いやくひん","farmaci"],["薬物","やくぶつ","farmaco, droga"]],"s":"葉落英若苦茶草花満夢猫備"},
+{"k":"険","l":3,"it":"ripido; pericoloso","en":"precipitous, inaccessible place, impregnable position","on":["けん"],"kun":["けわ(しい)"],"w":[["危険","きけん","pericolo"],["冒険","ぼうけん","avventura"],["険悪","けんあく","minaccioso, teso"]],"s":"除陽限際院降部都験問動理"},
+{"k":"頼","l":3,"it":"affidarsi; richiedere","en":"trust, request","on":["らい"],"kun":["たの(む)","たよ(る)","たの(もしい)"],"w":[["頼む","たのむ","chiedere, richiedere"],["信頼","しんらい","fiducia"],["頼る","たよる","fare affidamento"]],"s":"頭願題類頂顔束速親館機積"},
+{"k":"覚","l":3,"it":"ricordare; svegliarsi","en":"memorize, learn, remember","on":["かく"],"kun":["おぼ(える)","さ(ます)","さ(める)"],"w":[["覚える","おぼえる","memorizzare, ricordare"],["感覚","かんかく","senso, percezione"],["覚める","さめる","svegliarsi"]],"s":"見規親観現堂常学労間場開"},
+{"k":"船","l":3,"it":"nave","en":"ship, boat","on":["せん"],"kun":["ふね","ふな"],"w":[["船","ふね","nave"],["船長","せんちょう","capitano di nave",["ふなおさ"]],["風船","ふうせん","palloncino"]],"s":"問員喜堂常乗園高真害程回"},
+{"k":"途","l":3,"it":"via, percorso","en":"route, way, road","on":["と"],"kun":[],"w":[["途中","とちゅう","a metà strada"],["途端","とたん","nell'istante in cui"],["途上国","とじょうこく","paese in via di sviluppo"]],"s":"連速週進追退逃迷道過達通"},
+{"k":"許","l":3,"it":"permettere","en":"permit, approve","on":["きょ"],"kun":["ゆる(す)"],"w":[["許す","ゆるす","perdonare; permettere"],["許可","きょか","permesso"],["免許","めんきょ","licenza, patente"]],"s":"言訪記話計読説誤調談試語"},
+{"k":"抜","l":3,"it":"estrarre","en":"slip out, extract, pull out","on":["ばつ","はつ"],"kun":["ぬ(ける)","ぬ(く)","ぬ(かす)"],"w":[["抜く","ぬく","estrarre"],["抜ける","ぬける","uscire, staccarsi; mancare"],["選抜","せんばつ","selezione"]],"s":"投折押招抱持打払捕指探掛"},
+{"k":"便","l":3,"it":"comodità; posta","en":"convenience, facility, excrement","on":["びん","べん"],"kun":["たよ(り)"],"w":[["便利","べんり","comodo, pratico"],["便","びん","volo, corsa",["べん","よすか","よすが"]],["便り","たより","notizie, lettera",["だより"]]],"s":"係使更信借供値例倒何体作"},
+{"k":"留","l":3,"it":"fermare, trattenere","en":"detain, fasten, halt","on":["りゅう","る"],"kun":["と(める)","と(まる)","とど(める)"],"w":[["留学生","りゅうがくせい","studente straniero"],["留守","るす","assenza da casa"],["留める","とめる","fissare, fermare",["とどめる"]]],"s":"界番田男町画思能強窓猫由"},
+{"k":"罪","l":3,"it":"colpa, reato","en":"guilt, sin, crime","on":["ざい"],"kun":["つみ"],"w":[["罪","つみ","colpa, reato",["ざい"]],["犯罪","はんざい","crimine"],["有罪","ゆうざい","colpevolezza"]],"s":"置非買悲夢話電業新意楽試"},
+{"k":"努","l":3,"it":"sforzarsi","en":"toil, diligent, as much as possible","on":["ど"],"kun":["つと(める)"],"w":[["努力","どりょく","sforzo, impegno"],["努める","つとめる","sforzarsi"]],"s":"助労加力勉動怒勤務勝男安"},
+{"k":"精","l":3,"it":"raffinato; spirito","en":"refined, ghost, fairy","on":["せい"],"kun":[],"w":[["精神","せいしん","spirito, mente"],["精々","せいぜい","al massimo"],["精算","せいさん","conguaglio, saldo"]],"s":"米静青晴情数料歯迷断類来"},
+{"k":"散","l":3,"it":"disperdere","en":"scatter, disperse, spend","on":["さん"],"kun":["ち(らす)","ち(る)","ち(らかす)","ち(らかる)","ち(らばる)"],"w":[["散る","ちる","cadere (petali), disperdersi"],["解散","かいさん","scioglimento"],["散らす","ちらす","spargere"]],"s":"教敗数政放期腹朝勝然終務"},
+{"k":"静","l":3,"it":"silenzioso, quieto","en":"quiet","on":["せい","じょう"],"kun":["しず(か)","しず(まる)"],"w":[["静か","しずか","silenzioso, tranquillo"],["冷静","れいせい","calma, sangue freddo"],["静止","せいし","immobilità"]],"s":"青精晴情語聞読銀歌駅関際"},
+{"k":"婚","l":3,"it":"matrimonio","en":"marriage","on":["こん"],"kun":[],"w":[["婚約","こんやく","fidanzamento"],["離婚","りこん","divorzio"],["未婚","みこん","non sposato"]],"s":"娘婦始妹姉妻好女時間書紙"},
+{"k":"喜","l":3,"it":"gioia","en":"rejoice, take pleasure in","on":["き"],"kun":["よろこ(ぶ)","よろこ(ばす)"],"w":[["喜ぶ","よろこぶ","rallegrarsi"],["喜び","よろこび","gioia"],["喜劇","きげき","commedia"]],"s":"問員味和命呼口否吹名吸右"},
+{"k":"浮","l":3,"it":"galleggiare","en":"floating, float, rise to surface","on":["ふ"],"kun":["う(かれる)","う(かぶ)","う(かべる)","う(く)"],"w":[["浮上","ふじょう","emersione"],["浮かべる","うかべる","far galleggiare"],["浮き彫り","うきぼり","rilievo (scultura)"]],"s":"洋済活洗流消注法治泳海深"},
+{"k":"絶","l":3,"it":"interrompere, troncare","en":"discontinue, sever, cut off","on":["ぜつ"],"kun":["た(える)","た(つ)"],"w":[["絶対","ぜったい","assolutamente"],["絶滅","ぜつめつ","estinzione"],["絶えず","たえず","di continuo"]],"s":"給絵経続組紙緒約終色係間"},
+{"k":"幸","l":3,"it":"felicità","en":"happiness, blessing, fortune","on":["こう"],"kun":["さいわ(い)","しあわ(せ)"],"w":[["幸せ","しあわせ","felicità",["しやわせ"]],["幸福","こうふく","felicità"],["不幸","ふこう","infelicità, sventura"]],"s":"年交京平市夜円六高校辞国"},
+{"k":"押","l":3,"it":"spingere, premere","en":"push, stop, check","on":["おう"],"kun":["お(す)","おさ(える)","お(さえる)"],"w":[["押す","おす","spingere, premere"],["押し入れ","おしいれ","armadio a muro giapponese"],["押さえる","おさえる","tenere fermo, premere"]],"s":"招抱持投抜折捕打払指探掛"},
+{"k":"倒","l":3,"it":"rovesciare, cadere","en":"overthrow, fall, collapse","on":["とう"],"kun":["たお(れる)","たお(す)"],"w":[["倒れる","たおれる","crollare, cadere"],["倒産","とうさん","bancarotta"],["倒す","たおす","abbattere, rovesciare",["こかす"]]],"s":"側例借値到信偶供偉候係何"},
+{"k":"等","l":3,"it":"uguale; eccetera; classe","en":"etc., and so forth, class (first)","on":["とう"],"kun":["ひと(しい)","など"],"w":[["高等学校","こうとうがっこう","scuola superiore"],["平等","びょうどう","uguaglianza"],["等しい","ひとしい","uguale, pari"]],"s":"答笑箱時特持待得間場開道"},
+{"k":"老","l":3,"it":"vecchiaia, anziano","en":"old man, old age, grow old","on":["ろう"],"kun":["お(いる)","ふ(ける)"],"w":[["老人","ろうじん","anziano"],["老い","おい","vecchiaia"],["老後","ろうご","la vecchiaia (periodo)"]],"s":"考者死北化花指能年行気百"},
+{"k":"曲","l":3,"it":"curvare; melodia","en":"bend, music, melody","on":["きょく"],"kun":["ま(がる)","ま(げる)"],"w":[["曲がる","まがる","curvare, svoltare"],["曲","きょく","brano, melodia",["くせ","くま","まが","クセ"]],["作曲","さっきょく","composizione musicale"]],"s":"回口名因吸更四右台兄民加"},
+{"k":"払","l":3,"it":"pagare","en":"pay, clear out, prune","on":[],"kun":["はら(う)"],"w":[["払う","はらう","pagare"],["支払い","しはらい","pagamento"],["支払う","しはらう","pagare"]],"s":"打投抜折押招抱持捕指探掛"},
+{"k":"庭","l":3,"it":"giardino","en":"courtyard, garden, yard","on":["てい"],"kun":["にわ"],"w":[["庭","にわ","giardino"],["家庭","かてい","famiglia, casa"],["庭園","ていえん","giardino, parco"]],"s":"座店広度理建現球差美望国"},
+{"k":"徒","l":3,"it":"a piedi; discepolo","en":"on foot, junior, emptiness","on":["と"],"kun":[],"w":[["生徒","せいと","alunno"],["徒歩","とほ","a piedi",["かち"]],["学徒","がくと","studente, studioso"]],"s":"待彼役後得御走起越時高書"},
+{"k":"勤","l":3,"it":"lavorare; diligenza","en":"diligence, become employed, serve","on":["きん"],"kun":["つと(める)"],"w":[["勤める","つとめる","lavorare (presso)"],["通勤","つうきん","pendolarismo, andare al lavoro"],["勤め","つとめ","servizio, impiego"]],"s":"動勉勝務助労力加努働男間"},
+{"k":"遅","l":3,"it":"lento; in ritardo","en":"slow, late, back","on":["ち"],"kun":["おく(れる)","おそ(い)","おく(らす)"],"w":[["遅い","おそい","lento; tardi"],["遅れ","おくれ","ritardo"],["遅刻","ちこく","ritardo"]],"s":"道過達週進違遠運連速適途"},
+{"k":"居","l":3,"it":"esserci, risiedere","en":"reside, to be, exist","on":["きょ"],"kun":["い(る)","お(る)"],"w":[["居る","いる","esserci (esseri viventi)",["おる"]],["居間","いま","soggiorno"],["居住","きょじゅう","residenza"]],"s":"局屋古苦声遅国長東金学雨"},
+{"k":"雑","l":3,"it":"misto, vario","en":"miscellaneous","on":["ざつ","ぞう"],"kun":[],"w":[["雑誌","ざっし","rivista"],["複雑","ふくざつ","complicato"],["混雑","こんざつ","affollamento"]],"s":"集権難構横様新楽確想箱進"},
+{"k":"招","l":3,"it":"invitare","en":"beckon, invite, summon","on":["しょう"],"kun":["まね(く)"],"w":[["招く","まねく","invitare"],["招待","しょうたい","invito",["しょうだい"]],["招き","まねき","invito"]],"s":"押抱持投抜折捕打払指探掛"},
+{"k":"困","l":3,"it":"essere in difficoltà","en":"quandary, become distressed, annoyed","on":["こん"],"kun":["こま(る)"],"w":[["困る","こまる","essere in difficoltà"],["困難","こんなん","difficoltà"],["貧困","ひんこん","povertà"]],"s":"回因四図国園木口否吹東名"},
+{"k":"欠","l":3,"it":"mancare","en":"lack, gap, fail","on":["けつ"],"kun":["か(ける)","か(く)"],"w":[["欠席","けっせき","assenza"],["欠点","けってん","difetto"],["欠ける","かける","mancare; scheggiarsi"]],"s":"次欲歌吹飲日中月五今円六"},
+{"k":"更","l":3,"it":"ancora, di nuovo; notte tarda","en":"grow late, night watch, sit up late","on":["こう"],"kun":["さら(に)","ふ(ける)"],"w":[["変更","へんこう","modifica"],["更に","さらに","inoltre, ancora di più"],["更新","こうしん","aggiornamento, rinnovo"]],"s":"便曲田来男町書気同図求思"},
+{"k":"刻","l":3,"it":"incidere, tritare","en":"engrave, cut fine, chop","on":["こく"],"kun":["きざ(む)"],"w":[["深刻","しんこく","grave, serio"],["時刻","じこく","ora, orario"],["遅刻","ちこく","ritardo"]],"s":"到判利列制別前割初例切倒"},
+{"k":"賛","l":3,"it":"approvare; lodare","en":"approve, praise, title or inscription on picture","on":["さん"],"kun":[],"w":[["賛成","さんせい","approvazione"],["賛否","さんぴ","pro e contro"],["賛同","さんどう","approvazione, adesione"]],"s":"質資買貸費責貧財負慣規敗"},
+{"k":"抱","l":3,"it":"abbracciare","en":"embrace, hug, hold in arms","on":["ほう"],"kun":["かか(える)","だ(く)","いだ(く)"],"w":[["抱く","だく","abbracciare, tenere in braccio",["いだく","うだく"]],["抱える","かかえる","portare in braccio; avere (problemi)"],["介抱","かいほう","assistenza a un malato"]],"s":"押招持投抜折捕打払指探掛"},
+{"k":"犯","l":3,"it":"crimine","en":"crime, sin, offense","on":["はん"],"kun":["おか(す)"],"w":[["犯罪","はんざい","crimine"],["犯人","はんにん","colpevole"],["犯行","はんこう","atto criminale"]],"s":"猫犬状危本出生四外北半白"},
+{"k":"恐","l":3,"it":"paura, temere","en":"fear, dread, awe","on":["きょう"],"kun":["おそ(れる)","おそ(ろしい)"],"w":[["恐怖","きょうふ","paura, terrore",["くふ"]],["恐らく","おそらく","probabilmente"],["恐れる","おそれる","temere"]],"s":"息恥思悪心念悲意忘急怒必"},
+{"k":"息","l":3,"it":"respiro","en":"breath, respiration, son","on":["そく"],"kun":["いき"],"w":[["息子","むすこ","figlio",["そく"]],["息","いき","respiro",["おき","そく","むすこ"]],["休息","きゅうそく","riposo"]],"s":"恐恥思悪心念悲意忘急怒必"},
+{"k":"遠","l":3,"it":"lontano","en":"distant, far","on":["えん"],"kun":["とお(い)"],"w":[["遠い","とおい","lontano"],["遠く","とおく","in lontananza"],["永遠","えいえん","eternità"]],"s":"違道過達適週進連速途運遅"},
+{"k":"戻","l":3,"it":"tornare; restituire","en":"re-, return, revert","on":[],"kun":["もど(す)","もど(る)"],"w":[["戻る","もどる","tornare indietro",["もとる"]],["戻す","もどす","rimettere a posto"],["取り戻す","とりもどす","recuperare"]],"s":"所大突因太参美見来男車何"},
+{"k":"願","l":3,"it":"desiderio, richiesta","en":"petition, request, vow","on":["がん"],"kun":["ねが(う)"],"w":[["願い","ねがい","desiderio, richiesta"],["願う","ねがう","desiderare, pregare"],["念願","ねんがん","desiderio di lunga data"]],"s":"頭頼題類顔頂原警識験曜議"},
+{"k":"絵","l":3,"it":"disegno, quadro","en":"picture, drawing, painting","on":["え","かい"],"kun":[],"w":[["絵","え","disegno, quadro",["が"]],["絵画","かいが","pittura"],["絵本","えほん","libro illustrato"]],"s":"給絶経続組紙緒約終会係間"},
+{"k":"越","l":3,"it":"superare, oltrepassare","en":"surpass, cross over, move to","on":["えつ"],"kun":["こ(す)","こ(える)"],"w":[["引っ越す","ひっこす","traslocare",["ひきこす"]],["越える","こえる","superare, oltrepassare"],["越す","こす","oltrepassare"]],"s":"走起徒間場開道集朝運着答"},
+{"k":"欲","l":3,"it":"desiderio, avidità","en":"longing, covetousness, greed","on":["よく"],"kun":["ほ(しい)","ほっ(する)"],"w":[["欲しい","ほしい","volere, desiderato"],["食欲","しょくよく","appetito"],["欲","よく","desiderio, avidità"]],"s":"欠歌次飲容吹問動理強野教"},
+{"k":"痛","l":3,"it":"dolore","en":"pain, hurt, damage","on":["つう"],"kun":["いた(い)","いた(む)","いた(ましい)","いた(める)"],"w":[["痛い","いたい","doloroso, che fa male"],["痛み","いたみ","dolore"],["頭痛","ずつう","mal di testa"]],"s":"病疲通備疑用間場開道集朝"},
+{"k":"笑","l":3,"it":"ridere","en":"laugh","on":["しょう"],"kun":["わら(う)"],"w":[["笑う","わらう","ridere, sorridere"],["笑顔","えがお","viso sorridente"],["笑い","わらい","risata"]],"s":"答等箱天送関時高書校員通"},
+{"k":"互","l":3,"it":"reciproco","en":"mutually, reciprocally, together","on":["ご"],"kun":["たが(い)"],"w":[["互い","たがい","l'un l'altro"],["相互","そうご","reciproco"],["互いに","たがいに","reciprocamente"]],"s":"一五三上下正与二同来写号"},
+{"k":"束","l":3,"it":"mazzo, fascio","en":"bundle, sheaf, ream","on":["そく"],"kun":["たば","たば(ねる)","つか"],"w":[["約束","やくそく","promessa"],["束","たば","mazzo, fascio",["そく","つか"]],["拘束","こうそく","restrizione, vincolo"]],"s":"速来東果杯本末未校木格頼"},
+{"k":"似","l":3,"it":"assomigliare","en":"becoming, resemble, counterfeit","on":["じ"],"kun":["に(る)"],"w":[["似る","にる","assomigliare"],["似合う","にあう","stare bene, addirsi"],["真似","まね","imitazione",["マネ"]]],"s":"以何体作住位休件任供伝使"},
+{"k":"列","l":3,"it":"fila","en":"file, row, rank","on":["れつ"],"kun":[],"w":[["列","れつ","fila"],["列車","れっしゃ","treno"],["行列","ぎょうれつ","coda, corteo"]],"s":"判利刻到例別制前死割初切"},
+{"k":"探","l":3,"it":"cercare","en":"grope, search, look for","on":["たん"],"kun":["さが(す)","さぐ(る)"],"w":[["探す","さがす","cercare"],["手探り","てさぐり","andare a tentoni"],["探求","たんきゅう","ricerca, indagine"]],"s":"捕掛持深押招抱指投抜折打"},
+{"k":"逃","l":3,"it":"scappare","en":"escape, flee, shirk","on":["とう"],"kun":["に(げる)","に(がす)","のが(れる)"],"w":[["逃げる","にげる","scappare"],["逃走","とうそう","fuga"],["逃亡","とうぼう","fuga, latitanza"]],"s":"追退迷連速途近週進迎返送"},
+{"k":"遊","l":3,"it":"giocare","en":"play","on":["ゆう","ゆ"],"kun":["あそ(ぶ)"],"w":[["遊ぶ","あそぶ","giocare, divertirsi",["あすぶ","すさぶ"]],["遊び","あそび","gioco, svago",["すさび"]],["遊園地","ゆうえんち","parco divertimenti"]],"s":"道過達運遅週進違遠連速適"},
+{"k":"迷","l":3,"it":"perdersi, esitare","en":"astray, be perplexed, in doubt","on":["めい"],"kun":["まよ(う)"],"w":[["迷う","まよう","perdersi; esitare"],["迷惑","めいわく","disturbo, fastidio"],["迷子","まいご","bambino smarrito"]],"s":"追退逃連速途近週進迎返送"},
+{"k":"夢","l":3,"it":"sogno","en":"dream, vision, illusion","on":["む"],"kun":["ゆめ"],"w":[["夢","ゆめ","sogno"],["夢中","むちゅう","assorto, preso"],["悪夢","あくむ","incubo"]],"s":"多外置罪夕買夜愛運葉落満"},
+{"k":"君","l":3,"it":"tu; sovrano","en":"mister, you, ruler","on":["くん"],"kun":["きみ"],"w":[["君","きみ","tu",["きんじ","ぎみ","くん"]],["君主","くんしゅ","monarca"],["諸君","しょくん","signori, voi tutti"]],"s":"告否吹名味和命呼吸口右台"},
+{"k":"閉","l":3,"it":"chiudere","en":"closed, shut","on":["へい"],"kun":["と(じる)","し(める)","し(まる)","と(ざす)"],"w":[["閉める","しめる","chiudere"],["閉じる","とじる","chiudere, chiudersi"],["閉鎖","へいさ","chiusura"]],"s":"間開関問財聞動理強野教終"},
+{"k":"緒","l":3,"it":"inizio; cordicella","en":"thong, beginning, inception","on":["しょ","ちょ"],"kun":["お"],"w":[["一緒","いっしょ","insieme"],["内緒","ないしょ","segreto",["ないしょう"]],["情緒","じょうちょ","atmosfera; emozione",["じょうしょ"]]],"s":"続給絶絵経組紙約終都係語"},
+{"k":"折","l":3,"it":"piegare, spezzare","en":"fold, break, fracture","on":["せつ"],"kun":["おり","お(る)","お(れる)"],"w":[["折る","おる","piegare; spezzare"],["折れる","おれる","spezzarsi"],["骨折","こっせつ","frattura ossea"]],"s":"投抜押招抱持打払捕指探掛"},
+{"k":"草","l":3,"it":"erba","en":"grass, weeds, herbs","on":["そう"],"kun":["くさ"],"w":[["草","くさ","erba",["そう"]],["草花","くさばな","fiori, piante da fiore",["そうか"]],["草原","そうげん","prateria",["くさはら","くさわら"]]],"s":"英若苦茶早花葉落朝薬計映"},
+{"k":"暮","l":3,"it":"crepuscolo; vivere","en":"evening, twilight, season's end","on":["ぼ"],"kun":["く(れる)","く(らす)"],"w":[["暮れる","くれる","farsi buio; finire"],["暮らし","くらし","vita quotidiana"],["暮れ","くれ","fine dell'anno; crepuscolo"]],"s":"暗景晴晩時映春昨日明昔曜"},
+{"k":"酒","l":3,"it":"alcol, sakè","en":"sake, alcohol","on":["しゅ"],"kun":["さけ","さか"],"w":[["酒","さけ","alcol, sakè",["き","くし","ささ","しゅ"]],["お酒","おさけ","alcol, sakè",["ごしゅ"]],["日本酒","にほんしゅ","sakè giapponese"]],"s":"配洋済活洗注法治泳流消浮"},
+{"k":"悲","l":3,"it":"triste","en":"grieve, sad, deplore","on":["ひ"],"kun":["かな(しい)","かな(しむ)"],"w":[["悲しい","かなしい","triste"],["悲しむ","かなしむ","rattristarsi"],["悲劇","ひげき","tragedia"]],"s":"意悪恐息恥思想心念感愛忘"},
+{"k":"晴","l":3,"it":"sereno (cielo)","en":"clear up","on":["せい"],"kun":["は(れる)"],"w":[["晴れ","はれ","tempo sereno"],["晴れる","はれる","schiarirsi (cielo)"],["素晴らしい","すばらしい","magnifico",["すんばらしい"]]],"s":"景晩暗時暮映春昨日明昔昼"},
+{"k":"掛","l":3,"it":"appendere","en":"hang, suspend, depend","on":[],"kun":["か(ける)","か(かる)"],"w":[["掛ける","かける","appendere"],["切っ掛け","きっかけ","occasione, spunto",["キッカケ"]],["見掛ける","みかける","scorgere, notare"]],"s":"捕探持押招抱指投抜折打払"},
+{"k":"到","l":3,"it":"arrivare","en":"arrival, proceed, reach","on":["とう"],"kun":[],"w":[["到着","とうちゃく","arrivo"],["到来","とうらい","arrivo, avvento"],["到達","とうたつ","raggiungimento"]],"s":"刻判利列制倒別前割初例切"},
+{"k":"寝","l":3,"it":"dormire, coricarsi","en":"lie down, sleep, rest","on":["しん"],"kun":["ね(る)","ね(かす)"],"w":[["寝る","ねる","dormire, coricarsi"],["寝坊","ねぼう","dormire troppo"],["寝室","しんしつ","camera da letto"]],"s":"察富寒寄宿家容害客定実官"},
+{"k":"暗","l":3,"it":"buio","en":"darkness, disappear, shade","on":["あん"],"kun":["くら(い)"],"w":[["暗い","くらい","buio, scuro"],["暗記","あんき","imparare a memoria"],["暗闇","くらやみ","oscurità"]],"s":"音景暮晴晩時映春昨日明昔"},
+{"k":"盗","l":3,"it":"rubare","en":"steal, rob, pilfer","on":["とう"],"kun":["ぬす(む)"],"w":[["盗む","ぬすむ","rubare"],["強盗","ごうとう","rapinatore; rapina"],["盗難","とうなん","furto"]],"s":"資問動理強野教終転族悪週"},
+{"k":"吸","l":3,"it":"aspirare, inalare","en":"suck, imbibe, inhale","on":["きゅう"],"kun":["す(う)"],"w":[["吸う","すう","inspirare; fumare"],["呼吸","こきゅう","respirazione"],["吸収","きゅうしゅう","assorbimento"]],"s":"口名右台否吹味和命呼向告"},
+{"k":"陽","l":3,"it":"sole; positivo","en":"sunshine, yang principle, positive","on":["よう"],"kun":[],"w":[["太陽","たいよう","sole"],["陽気","ようき","allegro; clima"],["陽性","ようせい","positivo (a un test)"]],"s":"険際除限院降易場部都間開"},
+{"k":"御","l":3,"it":"prefisso onorifico; governare","en":"honorable, manipulate, govern","on":["ご","ぎょ"],"kun":["お","おん","み"],"w":[["朝御飯","あさごはん","colazione"],["御中","おんちゅう","Spett.le (nelle lettere)",["おなか"]],["制御","せいぎょ","controllo"]],"s":"得徒待後彼役報遊族旅政海"},
+{"k":"歯","l":3,"it":"dente","en":"tooth, cog","on":["し"],"kun":["は"],"w":[["歯","は","dente",["し","よわい"]],["歯医者","はいしゃ","dentista"],["虫歯","むしば","carie",["うし","くし"]]],"s":"歳歩止正料精数断迷米来画"},
+{"k":"忘","l":3,"it":"dimenticare","en":"forget","on":["ぼう"],"kun":["わす(れる)"],"w":[["忘れる","わすれる","dimenticare"],["忘れ物","わすれもの","oggetto dimenticato"],["忘年会","ぼうねんかい","festa di fine anno"]],"s":"心念忙思必恐息恥悪急怒悲"},
+{"k":"雪","l":3,"it":"neve","en":"snow","on":["せつ"],"kun":["ゆき"],"w":[["雪","ゆき","neve"],["積雪","せきせつ","neve accumulata"],["大雪","おおゆき","forte nevicata",["たいせつ"]]],"s":"雨電婦急帰当君寝争問動理"},
+{"k":"吹","l":3,"it":"soffiare","en":"blow, breathe, puff","on":["すい"],"kun":["ふ(く)"],"w":[["吹く","ふく","soffiare"],["吹雪","ふぶき","bufera di neve"],["息吹","いぶき","soffio, alito"]],"s":"口否名味和命呼吸右台告君"},
+{"k":"娘","l":3,"it":"figlia, ragazza","en":"daughter, girl","on":[],"kun":["むすめ"],"w":[["娘","むすめ","figlia",["じょう"]],["一人娘","ひとりむすめ","figlia unica"],["娘婿","むすめむこ","genero"]],"s":"始妹姉女婚好妻婦要怒安数"},
+{"k":"誤","l":3,"it":"errore","en":"mistake, err, do wrong","on":["ご"],"kun":["あやま(る)"],"w":[["誤り","あやまり","errore"],["誤解","ごかい","malinteso"],["誤って","あやまって","per errore"]],"s":"読説話調談語認言訪許試記"},
+{"k":"洗","l":3,"it":"lavare","en":"wash, inquire into, probe","on":["せん"],"kun":["あら(う)"],"w":[["洗う","あらう","lavare"],["お手洗い","おてあらい","bagno, toilette"],["洗濯","せんたく","bucato",["せんだく"]]],"s":"洋活注法治泳済海流消浮漢"},
+{"k":"慣","l":3,"it":"abituarsi","en":"accustomed, get used to, become experienced","on":["かん"],"kun":["な(れる)","な(らす)"],"w":[["習慣","しゅうかん","abitudine"],["慣行","かんこう","prassi, consuetudine"],["慣れる","なれる","abituarsi"]],"s":"情性怖意感想愛忙悲悪質資"},
+{"k":"礼","l":3,"it":"inchino; cortesia","en":"salute, bow, ceremony","on":["れい"],"kun":[],"w":[["礼","れい","inchino; ringraziamento"],["お礼","おれい","ringraziamento",["おんれい"]],["失礼","しつれい","scortesia; mi scusi",["しちらい","しつらい"]]],"s":"社神祖福示初本出生四外北"},
+{"k":"窓","l":3,"it":"finestra","en":"window, pane","on":["そう"],"kun":["まど"],"w":[["窓","まど","finestra"],["窓口","まどぐち","sportello"],["同窓会","どうそうかい","riunione di ex compagni"]],"s":"突究悪空恐息悲恥強意思能"},
+{"k":"昔","l":3,"it":"tempo fa","en":"once upon a time, antiquity, old times","on":[],"kun":["むかし"],"w":[["昔","むかし","tempo fa, un tempo"],["昔話","むかしばなし","racconto popolare antico"],["一昔","ひとむかし","una decina d'anni, un'epoca fa"]],"s":"日明映春昨時早昼景晴晩暗"},
+{"k":"貧","l":3,"it":"povero","en":"poverty, poor","on":["ひん","びん"],"kun":["まず(しい)"],"w":[["貧しい","まずしい","povero"],["貧困","ひんこん","povertà"],["貧富","ひんぷ","ricchezza e povertà"]],"s":"責買貸費財資負質賛敗員側"},
+{"k":"怒","l":3,"it":"arrabbiarsi","en":"angry, be offended","on":["ど"],"kun":["おこ(る)"],"w":[["怒る","おこる","arrabbiarsi",["いかる"]],["怒り","いかり","rabbia"],["怒らせる","おこらせる","far arrabbiare",["いからせる"]]],"s":"思念恐息恥急悪忘心悲意必"},
+{"k":"泳","l":3,"it":"nuotare","en":"swim","on":["えい"],"kun":["およ(ぐ)"],"w":[["水泳","すいえい","nuoto"],["泳ぐ","およぐ","nuotare"],["泳ぎ","およぎ","nuoto, nuotata"]],"s":"注法治洋活洗済海決流消浮"},
+{"k":"祖","l":3,"it":"antenato","en":"ancestor, pioneer, founder","on":["そ"],"kun":[],"w":[["祖父","そふ","nonno",["おおじ","おじ","じい","じじ","そぶ"]],["祖母","そぼ","nonna",["うば","おおば","おば","ばば"]],["先祖","せんぞ","antenato"]],"s":"神社福礼初組助示後前食南"},
+{"k":"杯","l":3,"it":"bicchiere (contatore); coppa","en":"counter for cupfuls, wine glass, glass","on":["はい"],"kun":["さかずき"],"w":[["一杯","いっぱい","un bicchiere; pieno"],["乾杯","かんぱい","brindisi, cin cin"],["杯","さかずき","coppetta da sakè",["うき","さかづき","つき","はい","はた"]]],"s":"木東格校構横楽様果不権来"},
+{"k":"疲","l":3,"it":"stancarsi","en":"exhausted, tire, weary","on":["ひ"],"kun":["つか(れる)"],"w":[["疲れる","つかれる","stancarsi"],["疲れ","つかれ","stanchezza",["づかれ"]],["疲労","ひろう","affaticamento"]],"s":"病痛破彼時高書校員通家院"},
+{"k":"皆","l":3,"it":"tutti","en":"all, everything","on":["かい"],"kun":["みな","みんな"],"w":[["皆","みんな","tutti",["みな"]],["皆さん","みなさん","tutti, signori"],["皆様","みなさま","tutti (formale)"]],"s":"白習百楽後前食南発度持思"},
+{"k":"鳴","l":3,"it":"verso (di animali); suonare","en":"chirp, cry, bark","on":["めい"],"kun":["な(く)","な(る)","な(らす)"],"w":[["鳴く","なく","fare il verso (animali)"],["鳴る","なる","suonare, risuonare"],["悲鳴","ひめい","grido, strillo"]],"s":"鳥園喜語問回員程乗堂常船"},
+{"k":"腹","l":3,"it":"pancia","en":"abdomen, belly, stomach","on":["ふく"],"kun":["はら"],"w":[["腹","はら","pancia"],["お腹","おなか","pancia"],["空腹","くうふく","stomaco vuoto, fame"]],"s":"背育能期朝勝然散望月明消"},
+{"k":"煙","l":3,"it":"fumo","en":"smoke","on":["えん"],"kun":["けむ(る)","けむ(い)","けむり"],"w":[["煙","けむり","fumo",["けぶ","けぶり","けむ"]],["禁煙","きんえん","vietato fumare; smettere di fumare"],["黒煙","こくえん","fumo nero",["くろけむり"]]],"s":"火然熱場増点談堂掛秋要座"},
+{"k":"眠","l":3,"it":"sonno, dormire","en":"sleep, die, sleepy","on":["みん"],"kun":["ねむ(る)","ねむ(い)"],"w":[["眠い","ねむい","assonnato"],["眠る","ねむる","dormire",["ねぶる"]],["睡眠","すいみん","sonno"]],"s":"目相直着真夏具想箱時高書"},
+{"k":"怖","l":3,"it":"spaventoso","en":"dreadful, be frightened, fearful","on":["ふ"],"kun":["こわ(い)","こわ(がる)"],"w":[["怖い","こわい","spaventoso, che fa paura"],["恐怖","きょうふ","paura, terrore",["くふ"]],["怖がる","こわがる","avere paura"]],"s":"性忙情念慣思急忘怒恐息恥"},
+{"k":"耳","l":3,"it":"orecchio","en":"ear","on":["じ"],"kun":["みみ"],"w":[["耳","みみ","orecchio"],["耳元","みみもと","vicino all'orecchio"],["耳鼻科","じびか","otorinolaringoiatria"]],"s":"聞取恥職最年行気百先名西"},
+{"k":"頂","l":3,"it":"cima; ricevere","en":"place on the head, receive, top of head","on":["ちょう"],"kun":["いただ(く)","いただき"],"w":[["頂上","ちょうじょう","cima, vetta"],["頂","いただき","cima, vetta"],["頂点","ちょうてん","apice, vertice"]],"s":"頭頼願題類顔町打予問動理"},
+{"k":"箱","l":3,"it":"scatola","en":"box, chest, case","on":[],"kun":["はこ"],"w":[["箱","はこ","scatola",["ハコ"]],["ゴミ箱","ゴミばこ","cestino dei rifiuti",["ごみばこ"]],["本箱","ほんばこ","libreria (mobile)"]],"s":"答等相想笑横構権親様雑集"},
+{"k":"晩","l":3,"it":"sera","en":"nightfall, night","on":["ばん"],"kun":[],"w":[["晩","ばん","sera"],["毎晩","まいばん","ogni sera"],["今晩","こんばん","stasera"]],"s":"景晴暗時暮映春昨日明昔昼"},
+{"k":"寒","l":3,"it":"freddo (clima)","en":"cold","on":["かん"],"kun":["さむ(い)"],"w":[["寒い","さむい","freddo (clima)",["さぶい"]],["寒さ","さむさ","il freddo"],["寒気","さむけ","brivido di freddo",["かんき"]]],"s":"実富寄家容察宿害寝定官客"},
+{"k":"髪","l":3,"it":"capelli","en":"hair of the head","on":["はつ"],"kun":["かみ"],"w":[["髪","かみ","capelli",["はつ"]],["髪の毛","かみのけ","capelli"],["白髪","しらが","capelli bianchi",["しらかみ","しろかみ","はくはつ"]]],"s":"長顔語聞読銀歌駅関際認増"},
+{"k":"忙","l":3,"it":"occupato, impegnato","en":"busy, occupied, restless","on":["ぼう"],"kun":["いそが(しい)"],"w":[["忙しい","いそがしい","occupato, impegnato",["せわしい"]],["多忙","たぼう","molto impegnato"],["煩忙","はんぼう","molto indaffarato"]],"s":"忘性怖情亡必慣心念思急怒"},
+{"k":"才","l":3,"it":"talento; anni di età","en":"genius, years old, cubic shaku","on":["さい"],"kun":[],"w":[["才能","さいのう","talento"],["才","さい","talento, abilità"],["天才","てんさい","genio"]],"s":"十手午少打払必由失申早投"},
+{"k":"靴","l":3,"it":"scarpe","en":"shoes","on":[],"kun":["くつ"],"w":[["靴","くつ","scarpe"],["靴下","くつした","calzini"],["長靴","ながぐつ","stivali",["ちょうか"]]],"s":"話電業新意楽試漢戦続数解"},
+{"k":"恥","l":3,"it":"vergogna","en":"shame, dishonor","on":["ち"],"kun":["は(ずかしい)","は(じる)","はじ"],"w":[["恥ずかしい","はずかしい","imbarazzante; timido"],["恥","はじ","vergogna",["じょく"]],["恥さらし","はじさらし","disonore, vergogna pubblica"]],"s":"恐息思悪心念悲意忘急怒必"},
+{"k":"偶","l":3,"it":"per caso; pari","en":"accidentally, even number, couple","on":["ぐう"],"kun":["たま"],"w":[["偶然","ぐうぜん","per caso, coincidenza"],["偶数","ぐうすう","numero pari"],["偶々","たまたま","per caso"]],"s":"借値偉信側供倒何体作住位"},
+{"k":"偉","l":3,"it":"ammirevole, grande","en":"admirable, greatness, remarkable","on":["い"],"kun":["えら(い)"],"w":[["偉い","えらい","grande, ammirevole"],["偉大","いだい","grandioso, illustre"],["偉人","いじん","grande personaggio"]],"s":"偶借値信側働備供倒何体作"},
+{"k":"猫","l":3,"it":"gatto","en":"cat","on":[],"kun":["ねこ"],"w":[["猫","ねこ","gatto",["ねこま","ネコ"]],["猫背","ねこぜ","schiena curva"],["子猫","こねこ","gattino",["こネコ","コネコ"]]],"s":"犯番状思界葉落満留英若苦"},
+{"k":"幾","l":3,"it":"quanti, quanto","en":"how many, how much, how far","on":["き"],"kun":["いく(つ)","いく(ら)"],"w":[["幾つ","いくつ","quanti; quanti anni"],["幾ら","いくら","quanto (costa)"],["幾何学","きかがく","geometria"]],"s":"機戦感歳座後成間場開道集"}
+]
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('kj-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kj-'+k,JSON.stringify(v))}catch{}}};
+const DECKS=[['5','N5'],['4','N4'],['3','N3'],['m','Misto']],DK=[...DECKS,['h','Hiragana'],['k','Katakana']],DAY=864e5,GAP=[0,1,3,7,14,30];
+let ALL=[],BY={};
+// progressi: P[livello]={z:data azzeramento, e:{kanji:[giuste,errori,di fila,daRipassare,data]}}
+const LV=[5,4,3,'h','k'];let KA=[];
+let P=ls.get('p',{});for(const l of LV)P[l]=P[l]||{z:0,e:{}};
+let ui=Object.assign({deck:'5',ord:'f',pos:{},seed:1,td:'5',tn:'10',dir:'k',pick:'s',rd:'m',mode:'q',lvl:'m',grp:'0'},ls.get('ui',{}));
+let S=ls.get('s',null),flip=false,tflip=false;
+const saveUi=()=>ls.set('ui',ui);
+const ent=k=>P[BY[k].l].e[k]||[0,0,0,0,0],seen=e=>e[0]+e[1]>0,weak=k=>!!ent(k)[3],known=k=>!ent(k)[3]&&ent(k)[2]>=3;
+const inDeck=d=>d==='m'?ALL:(d==='h'||d==='k'?KA:ALL).filter(c=>c.l==d);
+const name=d=>DK.find(x=>x[0]===d)?.[1]||'Ripasso';
+function shuffle(a,rnd=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* salvataggio: subito sul dispositivo, poi nell'account */
+let db=null,uid=null,ready=false,busy=false,dirty=new Set(),timer=0,cloud='attesa';
+function put(k,e){P[BY[k].l].e[k]=e;ls.set('p',P);dirty.add(BY[k].l);later()}
+function later(){if(!ready)return;clearTimeout(timer);timer=setTimeout(push,700)}
+const ref=l=>db.doc('data/users/'+uid+'/kanji-n'+l);
+async function push(){if(busy||!dirty.size)return;busy=true;const l=[...dirty][0];dirty.delete(l);
+ try{await ref(l).set({z:P[l].z,e:JSON.stringify(P[l].e)});cloud='ok'}catch{dirty.add(l);cloud='errore'}
+ busy=false;saved();if(dirty.size)timer=setTimeout(push,cloud==='ok'?50:15000)}
+function merge(l,d){let r={};try{r=JSON.parse(d.e||'{}')}catch{}const z=Math.max(P[l].z,d.z||0),o={};let mine=P[l].z>(d.z||0);
+ for(const k of new Set([...Object.keys(P[l].e),...Object.keys(r)])){const a=P[l].e[k],b=r[k],x=!b||(a&&a[4]>b[4])?a:b;if(!Array.isArray(x)||x[4]<z)continue;o[k]=x.map(Number);if(x===a&&(!b||a[4]>b[4]))mine=true}
+ P[l]={z,e:o};ls.set('p',P);if(mine)dirty.add(l)}
+async function connect(){try{const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)throw 0;uid=await u.id();if(!uid)throw 0;db=d;
+  for(const l of LV){const s=await ref(l).get();if(s.metadata?.fromCache&&!s.exists)throw 0;if(s.exists)merge(l,s.data());else if(Object.keys(P[l].e).length)dirty.add(l)}
+  ready=true;cloud='ok';for(const l of LV)ref(l).onSnapshot(s=>{if(s.exists&&!busy&&!dirty.has(l)){const b=JSON.stringify(P[l]);merge(l,s.data());if(dirty.size)later();if(b!==JSON.stringify(P[l]))refresh()}},()=>{});
+  if(dirty.size)later();refresh()}catch{cloud='locale';saved()}}
+window.off='Preparo l\'uso senza internet…';
+function saved(){$('p-save').textContent={attesa:'Salvato su questo dispositivo. Collego il tuo account…',ok:'Salvato nel tuo account: ritrovi tutto anche se chiudi l\'app.',errore:'Salvato su questo dispositivo. Riprovo a salvare nel tuo account.',locale:window.KANJI?'Salvato su questo dispositivo. '+window.off+'':'Salvato solo su questo dispositivo: l\'account non risponde.'}[cloud]}
+
+window.kjSaved=saved;
+/* carta */
+const top=c=>`<span class="top"><b lang="ja">${esc(c.k)}</b><span><strong>${esc(c.it)}</strong><small>${c.kana?'':esc(c.en)+' · N'+c.l}</small></span></span>`;
+const back=c=>c.kana?`${top(c)}<span class="rd"><i>${c.l==='h'?'Kata':'Hira'}</i><span lang="ja">${esc(c.tw)}</span></span>`:`<span class="top"><b lang="ja">${esc(c.k)}</b><span><strong>${esc(c.it)}</strong><small>${esc(c.en)} · N${c.l}</small></span></span>
+<span class="rd">${c.on.length?`<i>On</i><span lang="ja">${esc(c.on.join('、'))}</span>`:''}${c.kun.length?`<i>Kun</i><span lang="ja">${esc(c.kun.join('、'))}</span>`:''}</span>
+<span class="ws">${c.w.map(w=>`<div><span lang="ja"><b>${esc(w[0])}</b><em>${esc(w[1])}</em></span><span>${esc(w[2])}</span></div>`).join('')}</span>`;
+function draw(el,c,f,dir,w){el.className='card'+(f?'':' f');el.innerHTML=f?(w?`<span class="top" style="margin-bottom:14px;grid-template-columns:1fr"><span><strong lang="ja" style="font-size:34px">${esc(w[0])}　${esc(w[1])}</strong><small style="font-size:16px">${esc(w[2])}</small></span></span>`:'')+back(c):w?`<span class="word" lang="ja">${esc(w[0])}</span><span class="hint">Come si legge?</span>`:dir==='i'?`<span class="ask">${esc(c.it)}</span><span class="hint">${c.kana?'Qual è il segno?':'Qual è il kanji?'}</span>`:`<span class="big" lang="ja">${esc(c.k)}</span><span class="hint">Tocca per girare</span>`}
+const words=c=>`<span class="ws">${c.w.map(w=>`<div><span lang="ja"><b>${esc(w[0])}</b><em>${esc(w[1])}</em></span><span>${esc(w[2])}</span></div>`).join('')}</span>`;
+function mini(el,c,w){el.className='card q';const rd=(t,a)=>a.length?`<i>${t}</i><span lang="ja">${esc(a.join('、'))}</span>`:'';
+ el.innerHTML=w?`<span class="top" style="grid-template-columns:1fr"><span><strong lang="ja" style="font-size:36px">${esc(w[0])}</strong><strong lang="ja" style="font-size:28px;margin:4px 0">${esc(w[1])}</strong><small style="font-size:17px">${esc(w[2])}</small></span></span>`:c.kana?back(c):top(c)+`<span class="rd">${rd('On',c.on.slice(0,2))}${rd('Kun',c.kun.slice(0,2))}</span>`}
+function seg(id,opts,cur,fn){$(id).innerHTML=opts.map(o=>`<button data-v="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}}
+
+/* flashcard */
+let cards=[];
+function deck(){cards=inDeck(ui.deck);if(ui.ord==='c')cards=shuffle(cards,rng(ui.seed));}
+const pos=()=>Math.min(ui.pos[ui.deck]||0,cards.length-1);
+function drawCard(){const c=cards[pos()];draw($('c-card'),c,flip);$('c-pos').textContent=`${pos()+1} di ${cards.length}`;$('c-flip').textContent=flip?'Nascondi':'Gira';$('c-weak').textContent=weak(c.k)?'Togli dal ripasso':'Aggiungi al ripasso';$('c-ord').textContent='Ordine: '+(ui.ord==='f'?'frequenza':'casuale')}
+function grid(){const q=$('q').value.trim().toLowerCase(),t=c=>!q||[c.k,c.it,c.en,...c.on,...c.kun.map(r=>r.replace(/[()]/g,'')),...c.w.flat()].some(s=>s.toLowerCase().includes(q));
+ const h=cards.filter(t);$('c-grid').innerHTML=h.map(c=>`<button data-k="${c.k}" class="${weak(c.k)?'weak':known(c.k)?'ok':''}">${c.k}</button>`).join('')||'<span></span>'}
+function setDeck(d){ui.deck=d;flip=false;saveUi();carte()}
+function carte(){deck();seg('c-deck',DECKS,ui.deck,setDeck);drawCard();grid()}
+function move(n){ui.pos[ui.deck]=(pos()+n+cards.length)%cards.length;flip=false;saveUi();drawCard()}
+$('c-card').onclick=$('c-flip').onclick=()=>{if(!ALL.length)return;flip=!flip;drawCard()};
+$('c-prev').onclick=()=>ALL.length&&move(-1);$('c-next').onclick=()=>ALL.length&&move(1);
+$('c-ord').onclick=()=>{if(!ALL.length)return;ui.ord=ui.ord==='f'?'c':'f';ui.seed=Date.now()%1e9;ui.pos={};flip=false;saveUi();carte()};
+$('c-weak').onclick=()=>{if(!ALL.length)return;const k=cards[pos()].k;toggle(k);drawCard();grid()};
+$('c-grid').onclick=e=>{const k=e.target.dataset?.k;if(!k)return;ui.pos[ui.deck]=cards.findIndex(c=>c.k===k);flip=true;saveUi();drawCard();scrollTo({top:0})};
+$('q').oninput=grid;
+function toggle(k){const e=[...ent(k)];e[3]=e[3]?0:1;if(e[3])e[2]=0;e[4]=Date.now();put(k,e);badge()}
+
+/* test */
+function smart(pool,n){const now=Date.now(),W=[],D=[],N=[],R=[];
+ for(const c of pool){const e=ent(c.k);if(e[3])W.push(c);else if(!seen(e))N.push(c);else if(now>=e[4]+GAP[Math.min(e[2],5)]*DAY)D.push(c);else R.push(c)}
+ const w=shuffle(W),first=w.slice(0,Math.ceil(n/2)),mix=shuffle([...D,...N]);
+ return shuffle([...first,...mix,...w.slice(first.length),...shuffle(R)].slice(0,n))}
+/* quiz: le alternative non devono avere un significato che si sovrappone alla risposta */
+const toks=c=>c._t||(c._t=new Set((c.it+' '+c.en).toLowerCase().split(/[^a-zà-ú]+/).filter(x=>x.length>2).map(x=>x.slice(0,5))));
+const clash=(a,b)=>{const A=toks(a);for(const x of toks(b))if(A.has(x))return true;return false};
+/* segni che si confondono */
+const LOOK='ぬめねれわ るろ さきち はほまけに いりこ しつも たなに うらち くへし おあむ すむお そてろ ゆやめ のめぬ みよす えんそ をとち せサ シツソンノ クケタワフウ ヌスメナ コユヨロニ チテナ アマムヤ ルレリ ヒセモ オホネ ハヘ エニコ リソサ ラフヲヨ カヤセ サセキ イトナ ミニシ'.split(' ');
+const BA='かきくけこさしすせそたちつてとはひふへほ',VO='がぎぐげござじずぜぞだぢづでどばびぶべぼ',PA='ぱぴぷぺぽ';
+const swap=(s,i,x)=>s.slice(0,i)+x+s.slice(i+1);
+function lookKana(c){const pool=inDeck(c.l),h=c.l==='h'?c.k:c.tw,base=x=>{const i=VO.indexOf(x[0]),j=PA.indexOf(x[0]);return(i>=0?BA[i]:j>=0?BA[j+15]:x[0])+x.slice(1)};
+ const f=c.l==='k'?kata:x=>x,b=c.ext?c.k:f(base(h));
+ return pool.filter(x=>{if(x===c||c.ext!==x.ext)return false;const y=x.ext?x.k:f(base(x.l==='h'?x.k:x.tw));
+  if(c.g===2)return x.g===2&&(y[0]===b[0]||y[1]===b[1]&&LOOK.some(l=>l.includes(y[0])&&l.includes(b[0])));
+  return x.g===c.g&&(y===b||LOOK.some(l=>l.includes(y)&&l.includes(b)))})}
+function twist(w){let t=0;while(t<w[0].length&&/[ぁ-ん]/.test(w[0][w[0].length-1-t]))t++;const r=w[1],n=t<w[0].length?r.length-t:r.length,out=new Set();
+ for(let i=0;i<n;i++){const ch=r[i],a=BA.indexOf(ch),v=VO.indexOf(ch);
+  if(a>=0)out.add(swap(r,i,VO[a]));if(v>=0)out.add(swap(r,i,BA[v]));
+  if(ch==='う'&&i>0)out.add(swap(r,i,''));if(ch==='っ')out.add(swap(r,i,'つ'));if(ch==='つ'&&i>0&&i<n-1)out.add(swap(r,i,'っ'));
+  if(ch==='ゅ')out.add(swap(r,i,'ょ'));if(ch==='ょ')out.add(swap(r,i,'ゅ'));
+  if(/[おこそとのほもよろごぞどぼょゅくすつぬふむゆる]/.test(ch)&&r[i+1]!=='う'&&r[i+1]!=='っ'&&!'ゃゅょ'.includes(r[i+1]||'-')&&(i===n-1||n>2))out.add(r.slice(0,i+1)+'う'+r.slice(i+1))}
+ return[...out]}
+function options(c,dir,w,lv){let o;
+ if(dir==='l'){const kana=/[ぁ-ん]$/.test(w[0])?w[0].slice(-1):'',used=new Set([w[1],...(w[3]||[])]),any=shuffle(ALL.flatMap(x=>x.w)).map(x=>x[1]);
+  const all=ALL.flatMap(x=>x.w).filter(x=>kana?x[0].endsWith(kana):!/[ぁ-ん]$/.test(x[0]));
+  const near=shuffle([...new Set(shuffle(all).map(x=>[Math.abs(x[1].length-w[1].length)*2-(x[1][0]===w[1][0]?1:0)-(x[1].slice(-2)===w[1].slice(-2)?1:0),x[1]]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).filter(x=>!used.has(x)))].slice(0,8));
+  const far=any.filter(x=>x[0]!==w[1][0]&&x.slice(-1)!==w[1].slice(-1));
+  o=[w[1]];for(const x of lv==='f'?[...far,...any]:lv==='d'?[...shuffle(twist(w)).slice(0,3),...near,...any]:[...near,...any]){if(o.length===4)break;if(!used.has(x)&&!o.includes(x))o.push(x)}
+  return shuffle(o)}
+ const bad=c.kana?(x,y)=>x.it===y.it:clash;let q;
+ if(c.kana){const p=inDeck(c.l),l=shuffle(lookKana(c)),same=shuffle(p.filter(x=>x.g===c.g));q=lv==='d'?[...l,...same]:lv==='f'?shuffle(p.filter(x=>x.g===c.g&&!l.includes(x))):[...l.slice(0,1),...same];q=[...q,...shuffle(p)]}
+ else{const l=[...c.s].map(k=>BY[k]),lk=shuffle(l.slice(0,6)),same=shuffle(ALL.filter(x=>x.l===c.l));q=lv==='d'?[...lk,...l.slice(6)]:lv==='f'?shuffle(ALL.filter(x=>x.l===5&&!l.includes(x))):[...lk.slice(0,1),...same];q=[...q,...shuffle(ALL)]}
+ o=[c];for(const x of q){if(o.length===4)break;if(!o.some(y=>y===x||bad(x,y)))o.push(x)}
+ return shuffle(o).map(x=>x.k)}
+function start(list,title){if(!list.length)return;const dir=list[0].kana&&ui.dir==='l'?'k':ui.dir,mode=ui.mode,lv=ui.lvl;S={q:list.map(c=>c.k),i:0,a:[],prev:null,dir,mode,lv,title,sel:null};
+ S.x=list.map(c=>{const wi=dir==='l'?Math.floor(Math.random()*c.w.length):-1;return{w:wi,o:mode==='q'?options(c,dir,c.w[wi],lv):null}});tflip=false;ls.set('s',S);location.hash='test';route();scrollTo({top:0})}
+function choose(n){const x=S.x[S.i];if(S.sel!=null||x.o[n]===undefined)return;S.sel=n;const k=S.q[S.i];mark(x.o[n]===right(),k);S.prev=null;ls.set('s',S);badge();test()}
+const right=()=>{const x=S.x[S.i],c=BY[S.q[S.i]];return S.dir==='l'?c.w[x.w][1]:c.k};
+function next(){if(S.sel==null)return;S.sel=null;S.i++;ls.set('s',S);test();scrollTo({top:0})}
+function answer(ok){mark(ok,S.q[S.i]);S.i++;tflip=false;ls.set('s',S);badge();test();scrollTo({top:0})}
+function mark(ok,k){const p=[...ent(k)],e=[...p];if(ok){e[0]++;e[2]++;if(e[2]>=3)e[3]=0}else{e[1]++;e[2]=0;e[3]=1}e[4]=Date.now();put(k,e);S.prev=p;S.a.push(ok?1:0)}
+function test(){const on=S&&S.i<S.q.length&&!S.end,end=S&&!on&&!S.shut&&S.a.length;$('t-set').hidden=on||end;$('t-run').hidden=!on;$('t-end').hidden=!end;
+ if(on){const c=BY[S.q[S.i]],x=S.x?.[S.i],w=x&&x.w>=0?c.w[x.w]:null,qz=S.mode==='q',done=qz&&S.sel!=null;if(done)mini($('t-card'),c,w);else draw($('t-card'),c,!qz&&tflip,S.dir,w);if(qz&&!done){$('t-card').classList.add('q');if(S.dir==='k')$('t-card').querySelector('.hint').textContent=c.kana?'Come si legge?':'Che cosa significa?'}
+  $('t-qz').hidden=!qz;$('t-nx').hidden=!qz;$('t-nx').className='row'+(done?' on':'');$('t-next').style.visibility=done?'':'hidden';$('t-es').textContent='';$('t-more').hidden=!done||c.kana;if(done&&!c.kana)$('t-more').innerHTML=words(c);if(qz){const R=right();$('t-qz').className='qz'+(S.dir==='k'?'':' ja');$('t-qz').innerHTML=x.o.map((v,n)=>`<button data-n="${n}"${S.dir==='k'?'':' lang="ja"'} class="${done?(v===R?'si':n===S.sel?'no':''):''}"${done?' disabled':''}>${esc(S.dir==='k'?BY[v].it:v)}</button>`).join('');if(done){const ok=x.o[S.sel]===R;$('t-es').textContent=ok?'Giusto':'Sbagliato';$('t-es').style.color=ok?'var(--ok)':'var(--red)'}}
+  $('t-title').textContent='Test '+S.title+(qz&&S.lv?', '+{f:'facile',m:'medio',d:'difficile'}[S.lv]:'');$('t-pos').textContent=`${S.i+1} di ${S.q.length}`;$('t-bar').style.width=100*S.i/S.q.length+'%';$('t-ask').hidden=qz||tflip;$('t-ans').hidden=qz||!tflip;$('t-undo').style.visibility=S.prev&&!qz?'':'hidden';return}
+ if(end){const ok=S.a.filter(Boolean).length,bad=S.q.filter((k,i)=>S.a[i]===0);$('e-sub').textContent='Test '+S.title;$('e-score').textContent=`${ok} su ${S.a.length}`;$('e-msg').textContent=bad.length?(bad.length===1?'1 errore, aggiunto al ripasso.':`${bad.length} errori, aggiunti al ripasso.`):'Nessun errore.';$('e-err').hidden=!bad.length;$('e-h').hidden=!bad.length;$('e-list').innerHTML=bad.map(k=>item(k,'')).join('');return}
+ const go=(k)=>v=>{ui[k]=v;saveUi();test()};
+ seg('t-deck',DK,ui.td,go('td'));seg('t-n',[['10','10'],['20','20'],['50','50'],['0','Tutti']],ui.tn,go('tn'));const kn=ui.td==='h'||ui.td==='k',dr=kn&&ui.dir==='l'?'k':ui.dir;$('t-gw').hidden=!kn;seg('t-grp',[['0','Base'],['1','が ぱ'],['2','きゃ'],['t','Tutti']],ui.grp,go('grp'));
+ seg('t-dir',kn?[['k','Suono'],['i','Segno']]:[['k','Significato'],['i','Kanji'],['l','Lettura']],dr,go('dir'));$('t-lw').hidden=ui.mode!=='q';seg('t-lvl',[['f','Facile'],['m','Medio'],['d','Difficile']],ui.lvl,go('lvl'));
+ $('t-lx').textContent={f:'Risposte molto diverse tra loro.',m:kn?'Risposte dello stesso gruppo, una simile.':dr==='l'?'Letture di lunghezza simile.':'Risposte dello stesso livello, una di un kanji simile.',d:kn?'Segni che si confondono tra loro.':dr==='l'?'Letture quasi uguali: vocali lunghe, suoni duri e dolci.':'Kanji che si somigliano nella forma.'}[ui.lvl];seg('t-mode',[['q','4 risposte'],['s','Segno io']],ui.mode,go('mode'));seg('t-pick',[['s','Intelligente'],['c','Casuale']],ui.pick,go('pick'));
+ $('t-dx').textContent=kn?(dr==='k'?'Vedi il segno, trovi il suono.':'Vedi il suono, trovi il segno.'):{k:'Vedi il kanji, trovi il significato.',i:'Vedi il significato, trovi il kanji.',l:'Vedi una parola, trovi il suo hiragana.'}[ui.dir];
+ $('t-exp').textContent=ui.pick==='s'?'Più spazio ai segni deboli, poi nuovi e in scadenza. Quelli che sai tornano dopo 1, 3, 7, 14 e 30 giorni.':'Tutti hanno la stessa probabilità.'}
+document.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{ui.td=b.dataset.kt;saveUi();if(S&&(S.end||S.i>=S.q.length)){S=null;ls.set('s',S)}location.hash='test'});
+$('t-go').onclick=()=>{if(!ALL.length)return;const p=inDeck(ui.td).filter(c=>!c.kana||ui.grp==='t'||c.g==ui.grp),n=+ui.tn||p.length;start(ui.pick==='s'?smart(p,n):shuffle(p).slice(0,n),name(ui.td))};
+const show=()=>{if(S.mode==='q')return;tflip=!tflip;test()};$('t-qz').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.n)};$('t-next').onclick=next;$('t-card').onclick=$('t-flip').onclick=show;
+$('t-yes').onclick=()=>answer(true);$('t-no').onclick=()=>answer(false);
+$('t-undo').onclick=()=>{if(!S.prev)return;S.i--;S.a.pop();const e=S.prev;e[4]=Date.now();put(S.q[S.i],e);S.prev=null;tflip=true;ls.set('s',S);badge();test()};
+$('t-stop').onclick=()=>{if(S.a.length)S.end=1;else S=null;ls.set('s',S);test()};
+$('e-again').onclick=()=>{S=null;ls.set('s',S);test()};
+$('e-err').onclick=()=>start(shuffle(S.q.filter((k,i)=>S.a[i]===0).map(k=>BY[k])),'errori');
+
+/* ripasso */
+const item=(k,btn)=>{const c=BY[k],e=ent(k);return`<div><b lang="ja">${k}</b><span><strong>${esc(c.it)}</strong><span lang="ja">${esc(c.kana?(c.ext?'':c.tw):[...c.on,...c.kun].slice(0,4).join('、'))}</span><small>${e[1]===1?'1 errore':e[1]+' errori'} · ${Math.min(e[2],3)} di 3 giuste di fila</small></span>${btn}</div>`};
+const weakIn=d=>inDeck(d).filter(c=>weak(c.k)).sort((a,b)=>ent(b.k)[1]-ent(a.k)[1]||ent(a.k)[2]-ent(b.k)[2]);
+function ripasso(){seg('r-deck',DK,ui.rd,v=>{ui.rd=v;saveUi();ripasso()});const l=weakIn(ui.rd);$('r-go').hidden=!l.length;
+ $('r-sub').textContent=l.length?`${l.length} da ripassare, i più sbagliati in alto.`:'';
+ $('r-list').innerHTML=l.map(c=>item(c.k,`<button data-k="${c.k}" aria-label="Togli ${c.k}">Togli</button>`)).join('')||'<p class="empty">Qui non c\'è nulla. Fai un test: quello che sbagli arriva in questa lista.</p>'}
+$('r-list').onclick=e=>{const k=e.target.dataset?.k;if(k){toggle(k);ripasso()}};
+$('r-go').onclick=()=>start(shuffle(weakIn(ui.rd)),'ripasso');
+
+/* progressi */
+function progressi(){saved();$('p-list').innerHTML=DK.map(([d,n])=>{const a=inDeck(d),t=a.length,k=a.filter(c=>known(c.k)).length,w=a.filter(c=>weak(c.k)).length,s=a.filter(c=>seen(ent(c.k))&&!known(c.k)&&!weak(c.k)).length,g=a.reduce((x,c)=>x+ent(c.k)[0],0),x=a.reduce((y,c)=>y+ent(c.k)[1],0);
+ return`<div class="lv"><header><h3>${n}</h3><span>${k} imparati su ${t}</span></header><div class="st"><i style="width:${100*k/t}%;background:var(--ink)"></i><i style="width:${100*s/t}%;background:var(--mut)"></i><i style="width:${100*w/t}%;background:var(--red)"></i></div><p>${s} in corso, ${w} da ripassare, ${t-k-s-w} da vedere${g+x?`. Risposte giuste: ${Math.round(100*g/(g+x))}%`:''}</p></div>`}).join('')}
+$('p-reset').onclick=()=>{$('p-conf').hidden=false};$('p-no').onclick=()=>{$('p-conf').hidden=true};
+$('p-yes').onclick=()=>{const z=Date.now();for(const l of LV){P[l]={z,e:{}};dirty.add(l)}S=null;ls.set('p',P);ls.set('s',S);later();$('p-conf').hidden=true;refresh()};
+
+function badge(){const n=[...ALL,...KA].filter(c=>weak(c.k)).length;$('n-c').textContent=n||''}
+/* kana: 'kana romaji', '-' casella vuota */
+const BASE='あ a い i う u え e お o か ka き ki く ku け ke こ ko さ sa し shi す su せ se そ so た ta ち chi つ tsu て te と to な na に ni ぬ nu ね ne の no は ha ひ hi ふ fu へ he ほ ho ま ma み mi む mu め me も mo や ya - - ゆ yu - - よ yo ら ra り ri る ru れ re ろ ro わ wa - - - - - - を o ん n',
+DAK='が ga ぎ gi ぐ gu げ ge ご go ざ za じ ji ず zu ぜ ze ぞ zo だ da ぢ ji づ zu で de ど do ば ba び bi ぶ bu べ be ぼ bo ぱ pa ぴ pi ぷ pu ぺ pe ぽ po',
+YO='きゃ kya きゅ kyu きょ kyo しゃ sha しゅ shu しょ sho ちゃ cha ちゅ chu ちょ cho にゃ nya にゅ nyu にょ nyo ひゃ hya ひゅ hyu ひょ hyo みゃ mya みゅ myu みょ myo りゃ rya りゅ ryu りょ ryo ぎゃ gya ぎゅ gyu ぎょ gyo じゃ ja じゅ ju じょ jo びゃ bya びゅ byu びょ byo ぴゃ pya ぴゅ pyu ぴょ pyo',
+EXT='ファ fa フィ fi フェ fe フォ fo ティ ti ディ di トゥ tu ドゥ du ウィ wi ウェ we ウォ wo ヴ vu シェ she ジェ je チェ che デュ dyu';
+const kata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt()+96));
+const tab=(t,s,n)=>{const a=s.split(' ');let h='';for(let i=0;i<a.length;i+=2)h+=a[i]==='-'?'<div></div>':`<div><b lang="ja">${a[i]}</b><span>${a[i+1]}</span></div>`;return`<div><h3>${t}</h3><div class="kg${n===3?' y':''}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${h}</div></div>`};
+const note=l=>`<div class="kn"><h3>Regole</h3>${l.map(([k,t])=>`<p><b lang="ja">${k}</b> ${t}</p>`).join('')}</div>`;
+$('k-h').innerHTML=tab('Base',BASE,5)+tab('Con segni ゛ e ゜',DAK,5)+tab('Combinazioni',YO,3)+note([['は','si legge wa quando è particella'],['へ','si legge e quando è particella'],['を','si usa solo come particella'],['っ','piccolo: raddoppia la consonante dopo. きって = kitte'],['ん','si pronuncia m davanti a b, p, m'],['おう','di solito è una o lunga']]);
+$('k-k').innerHTML=tab('Base',kata(BASE),5)+tab('Con segni ゛ e ゜',kata(DAK),5)+tab('Combinazioni',kata(YO),3)+tab('Suoni stranieri',EXT,4)+note([['ー','allunga la vocale prima. コーヒー = kōhī'],['ッ','piccolo: raddoppia la consonante dopo. ベッド = beddo'],['シ ツ','shi ha i trattini in orizzontale, tsu in verticale'],['ソ ン','so ha il trattino in verticale, n in orizzontale']]);
+{const add=(str,g,l,ext)=>{const a=str.split(' ');for(let i=0;i<a.length;i+=2)if(a[i]!=='-')KA.push({k:l==='h'||ext?a[i]:kata(a[i]),tw:ext?'—':l==='h'?kata(a[i]):a[i],l,g,it:a[i+1],en:'',on:[],kun:[],w:[],kana:1,ext:!!ext})};
+for(const l of['h','k'])[BASE,DAK,YO].forEach((x,g)=>add(x,g,l));add(EXT,2,'k',1);for(const c of KA)BY[c.k]=c}
+const V={carte,test,ripasso,progressi,hiragana(){},katakana(){}};let cur='';
+function route(){const h=location.hash.slice(1),v=V[h]?h:'carte';for(const n in V)$('v-'+n).hidden=n!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(cur!==v)scrollTo({top:0});cur=v;if(ALL.length)V[v]()}
+function refresh(){badge();route()}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(!ALL.length||e.target.matches('input')||e.ctrlKey||e.metaKey)return;const k=e.key,b=e.target.matches('button');
+ if(cur==='carte'){if(k==='ArrowLeft')move(-1);else if(k==='ArrowRight')move(1);else if(k===' '&&!b){e.preventDefault();$('c-flip').click()}}
+ else if(cur==='test'&&!$('t-run').hidden){if(S.mode==='q'){if(S.sel==null&&'1234'.includes(k))choose(k-1);else if(S.sel!=null&&!b&&(k==='Enter'||k===' '||k==='ArrowRight')){e.preventDefault();next()}return}if(k===' '&&!b){e.preventDefault();show()}else if(tflip&&k==='ArrowLeft')answer(false);else if(tflip&&k==='ArrowRight')answer(true)}});
+route();
+(window.KANJI?Promise.resolve(window.KANJI):fetch('kanji-data.json').then(r=>{if(!r.ok)throw 0;return r.json()})).then(d=>{ALL=d;for(const c of d)BY[c.k]=c;if(S&&!S.q?.every(k=>BY[k]))S=null;refresh();connect()}).catch(()=>{$('c-card').textContent='I kanji non si sono caricati. Riapri la pagina.'});
+}
+</script><script>
+{const say=t=>{window.off=t;window.kjSaved()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>say('Pronto anche senza internet.')).catch(()=>say('Uso senza internet non attivo.'));else say('Uso senza internet non attivo.');
+navigator.storage?.persist?.().catch(()=>{})}
+</script></body></html>
