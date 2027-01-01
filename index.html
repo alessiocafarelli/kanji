@@ -43,6 +43,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--ink)}
 </style>
 <main>
+<style>#ns{position:sticky;top:var(--st);z-index:6;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--pink);border-bottom:2px solid var(--red);font-size:15px;line-height:1.35}#ns p{flex:1}@media(min-width:900px){#ns{top:57px}}</style>
+<div id="ns" role="alert" hidden><p><strong>Memoria piena: i progressi non si salvano.</strong> Esporta una copia prima di chiudere l'app.</p><button data-vai="dati">Esporta</button></div>
 <section id="v-carte">
  <div class="red"><div class="w">
   <button class="bk" data-vai="studia">← Studia</button><header><h1>Kanji</h1><span id="c-pos"></span></header>
@@ -2630,7 +2632,9 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 /* PRF = {id:[nome, data modifica, cancellato]}; id '' = primo piano, salvataggi 'kj-…'; gli altri 'kj@id-…' */
 let PRF={'':['Il mio piano',0,0]},PF='';try{PRF={...PRF,...JSON.parse(localStorage.getItem('kj-prof')||'{}')};const a=localStorage.getItem('kj-attivo')||'';if(PRF[a]&&!PRF[a][2])PF=a}catch{}
 const PX=PF?'kj@'+PF+'-':'kj-',PC=PF?'-'+PF:'',prv=()=>Object.keys(PRF).filter(k=>!PRF[k][2]),prs=()=>{try{localStorage.setItem('kj-prof',JSON.stringify(PRF))}catch{}},prva=id=>{try{localStorage.setItem('kj-attivo',id);sessionStorage.setItem('kj-via','1')}catch{}location.reload()};let nuovoP=false;try{nuovoP=!!sessionStorage.getItem('kj-via');sessionStorage.removeItem('kj-via')}catch{}
-const ls={get(k,d){try{return JSON.parse(localStorage.getItem(PX+k))??d}catch{return d}},set(k,v){try{localStorage.setItem(PX+k,JSON.stringify(v))}catch{}}};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(PX+k))??d}catch{return d}},set(k,v){const j=JSON.stringify(v);try{localStorage.setItem(PX+k,j);if(NS.size){NS.delete(k);try{for(const[x,y]of[...NS]){localStorage.setItem(PX+x,y);NS.delete(x)}}catch{}nsav()}}catch{NS.set(k,j);nsav()}}};
+/* NS = valori che il dispositivo non ha scritto (memoria piena): avviso in alto, e l'esportazione li prende da qui */
+const NS=new Map(),nsav=()=>{$('ns').hidden=!NS.size||cloud==='ok'||cloud==='attesa'};
 const DECKS=[['5','N5'],['4','N4'],['3','N3'],['2','N2'],['1','N1'],['m','Misto']],DA=[...DECKS.slice(0,5),['m','Tutti'],['h','Hiragana'],['k','Katakana']],DK=[...DECKS,['h','Hiragana'],['k','Katakana']],DAY=864e5,GAP=[0,1,3,7,14,30];
 let ALL=[],BY={};
 // progressi: P[livello]={z:data azzeramento, e:{kanji:[giuste,errori,di fila,daRipassare,data]}}
@@ -2661,7 +2665,7 @@ async function connect(){try{const[d,u]=await Promise.all([claude.use('db'),clau
   ready=true;cloud='ok';for(const l of LV)ref(l).onSnapshot(s=>{if(s.exists&&!busy&&!dirty.has(l)){const b=JSON.stringify(P[l]);merge(l,s.data());if(dirty.size)later();if(b!==JSON.stringify(P[l]))refresh()}},()=>{});
   if(dirty.size)later();xconn();pconn();prconn();refresh()}catch{cloud='locale';saved()}}
 window.off='Preparo l\'uso senza internet…';
-function saved(){$('p-save').textContent={attesa:'Salvato su questo dispositivo. Collego il tuo account…',ok:'Salvato nel tuo account: ritrovi tutto anche se chiudi l\'app.',errore:'Salvato su questo dispositivo. Riprovo a salvare nel tuo account.',locale:window.KANJI?'Salvato su questo dispositivo. '+window.off:'Salvato solo su questo dispositivo: l\'account non risponde.'}[cloud]}
+function saved(){nsav();$('p-save').textContent=!$('ns').hidden?'Ultimi progressi non salvati: memoria del dispositivo piena.':{attesa:'Salvato su questo dispositivo. Collego il tuo account…',ok:'Salvato nel tuo account: ritrovi tutto anche se chiudi l\'app.',errore:'Salvato su questo dispositivo. Riprovo a salvare nel tuo account.',locale:window.KANJI?'Salvato su questo dispositivo. '+window.off:'Salvato solo su questo dispositivo: l\'account non risponde.'}[cloud]}
 
 /* preferiti */
 let FV=ls.get('fav',{});const fvs=id=>`<span class="fv" role="button" tabindex="0" data-fv="${esc(id)}" aria-pressed="${FV[id]?.[0]===1}" aria-label="Preferito"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z"/></svg></span>`,fvc=(c,w)=>fvs(w?'p:'+c.k+':'+c.w.indexOf(w):(c.kana?'a:':'k:')+c.k);
@@ -3013,7 +3017,7 @@ function chiedi1(id,fisso){if(id[0]==='p'||id[0]==='c')return chiX(id);const t=i
   if(t==='w'){const w=kpar().find(x=>x[0]===+k),L=kpar().filter(x=>Math.abs(x[1].length-w[1].length)<2&&/[ァ-ヴ]/.test(x[1])===/[ァ-ヴ]/.test(w[1]));q={c:'Come si legge?',p:w[1],o:[w[2],...alt(L,x=>x[2],w[2])]}}
   else{const c=BY[k],L=KA.filter(x=>x.l===c.l&&x.g===c.g&&x.ext===c.ext&&x.it!==c.it);q=Math.random()<.5?{c:'Come si legge?',p:k,big:1,o:[c.it,...alt(L,x=>x.it,c.it)]}:{c:`Qual è il segno ${c.l==='h'?'hiragana':'katakana'}?`,p:c.it,it:1,o:[k,...alt(L,x=>x.k,k)],j:1}}
   q.or=shuffle(q.o.map((_,i)=>i));return q}
- if(t==='k'){const c=BY[k],L=ALL.filter(x=>x.l===c.l),w=c.w.filter(w=>[...w[0]].some(z=>z!==k)||w[0]!==k);if(w.length&&Math.random()<.5){const p=w[Math.floor(Math.random()*w.length)];q={c:'Come si legge?',p:p[0],s:p[2],o:[p[1],...alt(L.flatMap(x=>x.w).filter(x=>Math.abs(x[1].length-p[1].length)<2),x=>x[1],p[1])],j:1}}else q={c:'Che cosa significa?',p:k,big:1,o:[c.it,...alt(L,x=>x.it,c.it)]}}
+ if(t==='k'){const c=BY[k],L=ALL.filter(x=>x.l===c.l),w=c.w.filter(w=>[...w[0]].some(z=>z!==k)||w[0]!==k);if(w.length&&Math.random()<.5){const p=w[Math.floor(Math.random()*w.length)];q={c:'Come si legge?',p:p[0],s:p[2],o:[p[1],...alt(L.flatMap(x=>x.w).filter(x=>Math.abs(x[1].length-p[1].length)<2&&!(p[3]||[]).includes(x[1])),x=>x[1],p[1])],j:1}}else q={c:'Che cosa significa?',p:k,big:1,o:[c.it,...alt(L,x=>x.it,c.it)]}}
  else if(t==='v'){const w=PV()[+k],L=PV().filter(x=>x[3]===w[3]);if(Math.random()<.5)q={c:'Che cosa significa?',p:w[0],o:[w[2],...alt(L,x=>x[2],w[2])]};else q={c:'Come si dice?',p:w[2],it:1,o:[w[0],...alt(L.filter(x=>x[2].split(/[;,]/)[0]!==w[2].split(/[;,]/)[0]),x=>x[0],w[0])],j:1}}
  else if(t==='g'&&!fisso)return gmk(k,shuffle(GT)[0]);else if(t==='g'){const x=GR.q[k];q={c:'Completa la frase.',g:1,p:x[0]+'＿＿＿'+x[1],s:x[2],o:x[3],j:1,r:1}}
  else{const[l,n]=k.split(':'),e=EX[l][n];return{x:1,l:+l,n:+n,or:shuffle([...Array(xop(e).length).keys()])}}
@@ -3224,9 +3228,9 @@ function gu(b,H,su){const k=b.dataset.o;if(!H)return false;const G=GU&&GU.h===H?
  if(k==='gqui'){zitto();GU=null;su();return true}
  if(k==='gfin'){zitto();GU={h:H,i:0};su();return true}
  return false}
-let FQ=null;const conO=(o,f)=>{const a=OR;OR=o;try{return f()}finally{OR=a}};
+let FQ=null;const fqs=()=>ls.set('gio',FQ),fql=()=>{const f=ls.get('gio',null);if(f?.q?.length&&f.q.every(x=>fvok(fvid(x.id))))FQ=f};const conO=(o,f)=>{const a=OR;OR=o;try{return f()}finally{OR=a}};
 function fqvia(ids,tit,back,carte){if(!ids.length)return;FQ={k:'pref',tit,back,carte,i:0,a:[],q:ids.map(id=>({s:'q',id,q:carte?null:chiedi(id)}))};zitto();if(cur==='gioca')gioca();else location.hash='gioca';scrollTo({top:0})}
-function gioca(){const b=$('y-b');if(!FQ){location.hash='preferiti';return}
+function gioca(){const b=$('y-b');if(!FQ)fql();else fqs();if(!FQ){location.hash='preferiti';return}
  if(GU&&GU.h===FQ){conO(FQ,()=>corre(b));return}
  if(FQ.i>=FQ.q.length&&FQ.gr){gfine(b);return}
  if(FQ.i>=FQ.q.length){const n=FQ.q.length,ok=FQ.a.filter(x=>x===1).length,E=FQ.q.filter((x,i)=>FQ.a[i]===0).map(x=>x.id);b.innerHTML=FQ.carte?`<h2>Carte finite</h2><p style="margin-top:8px">${n===1?'1 carta vista':n+' carte viste'}.</p><div class="row"><button data-y="fine">Chiudi</button><button class="pri" data-y="capo">Ricomincia</button></div>`:`<h2>${esc(FQ.tit)}</h2><div class="score" style="margin-top:14px;font-size:54px">${ok} su ${n}</div>${E.length?`<h2 style="margin-top:28px">Da rivedere</h2>${E.map(id=>{const[x,y]=nomeC(id);return`<div class="xr"><span lang="ja" style="font-size:19px">${rbx(x)}</span><span style="text-align:right">${esc(y)}</span></div>`}).join('')}`:'<p style="margin-top:10px">Nessun errore.</p>'}<div class="row"><button data-y="fine">Chiudi</button>${E.length?'<button class="pri" data-y="err">Rifai gli errori</button>':'<button class="pri" data-y="capo">Rifai</button>'}</div>${gfinB}`;return}
@@ -3237,7 +3241,7 @@ $('y-b').onclick=e=>{const b=e.target.closest('button');if(!b||!FQ||gu(b,FQ,()=>
  if(b.dataset.z!=null){ztap(b,FQ);gioca();return}
  if(b.dataset.r!=null||k==='ctl'||k==='nso'){zitto();const o=k==='nso'?1:k==='ctl'?esatto(it.q,FQ)?0:1:+b.dataset.r,ok=it.q.x?o===xok(EX[it.q.l][it.q.n]):o===0;FQ.a[FQ.i]=ok?1:0;FQ.se=it.se=o;it.zz=FQ.zz;it.wt=FQ.wt;conO(FQ,()=>segnaP(it.id,ok,1));xpoi();gioca();return}
  if(k==='av'){zitto();FQ.i++;FQ.su=0;FQ.zz=null;FQ.wt='';su()}else if(k==='gira'){FQ.su=1;su()}else if(k==='ind'){FQ.i=Math.max(0,FQ.i-1);FQ.su=0;su()}
- else if(k==='fine'||k==='esci'){zitto();const h=FQ.back;FQ=null;location.hash=h}else if(k==='gerr')gevia(FQ.sb,Math.min(FQ.sb.length*4,20),FQ.back);else if(k==='capo'&&FQ.gr)gevia(FQ.gr,FQ.n,FQ.back);else if(FQ.scr&&(k==='capo'||k==='err'))scrvia(shuffle(FQ.q.filter((x,i)=>k==='capo'||FQ.a[i]===0).map(x=>x.id)),FQ.tit,FQ.back);else if(k==='capo')fqvia(shuffle(FQ.q.map(x=>x.id)),FQ.tit,FQ.back,FQ.carte);else if(k==='err')fqvia(shuffle(FQ.q.filter((x,i)=>FQ.a[i]===0).map(x=>x.id)),FQ.tit,FQ.back);
+ else if(k==='fine'||k==='esci'){zitto();const h=FQ.back;FQ=null;fqs();location.hash=h}else if(k==='gerr')gevia(FQ.sb,Math.min(FQ.sb.length*4,20),FQ.back);else if(k==='capo'&&FQ.gr)gevia(FQ.gr,FQ.n,FQ.back);else if(FQ.scr&&(k==='capo'||k==='err'))scrvia(shuffle(FQ.q.filter((x,i)=>k==='capo'||FQ.a[i]===0).map(x=>x.id)),FQ.tit,FQ.back);else if(k==='capo')fqvia(shuffle(FQ.q.map(x=>x.id)),FQ.tit,FQ.back,FQ.carte);else if(k==='err')fqvia(shuffle(FQ.q.filter((x,i)=>FQ.a[i]===0).map(x=>x.id)),FQ.tit,FQ.back);
  else if(k==='audio'){b.disabled=true;b.textContent='In ascolto…';const fine=()=>{if(b.isConnected){b.disabled=false;b.textContent='Riascolta'}};conX({l:it.q.l,or:{[it.q.n]:it.q.or}},()=>suona(it.q.n,fine,()=>{fine();const z=$('o-er');if(z){z.hidden=false;z.textContent='L\'audio non parte. Scarica gli ascolti dal test d\'esame.'}}))}};
 
 /* righe che si aprono: preferiti ed elenchi */
@@ -3271,7 +3275,7 @@ $('c-l').onclick=e=>{const b=e.target.closest('[data-co]');if(!b)return;const y=
 $('c-q').oninput=()=>{CO='';contatori()};
 
 /* esporta e importa: i salvataggi dei piani, senza gli ascolti */
-const IOK=['p','ui','ex','exh','exr','exu','exe','gst','qz','pia','pis','liv','exz','fav'],pxd=id=>id?'kj@'+id+'-':'kj-',lgp=(id,k)=>{try{return JSON.parse(localStorage.getItem(pxd(id)+k))}catch{return null}},lsp=(id,k,v)=>{localStorage.setItem(pxd(id)+k,JSON.stringify(v))},iod=id=>Object.fromEntries(IOK.map(k=>[k,lgp(id,k)]).filter(x=>x[1]!=null));
+const IOK=['p','ui','ex','exh','exr','exu','exe','gst','qz','pia','pis','liv','exz','fav'],pxd=id=>id?'kj@'+id+'-':'kj-',lgp=(id,k)=>{try{return JSON.parse(id===PF&&NS.has(k)?NS.get(k):localStorage.getItem(pxd(id)+k))}catch{return null}},lsp=(id,k,v)=>{localStorage.setItem(pxd(id)+k,JSON.stringify(v))},iod=id=>Object.fromEntries(IOK.map(k=>[k,lgp(id,k)]).filter(x=>x[1]!=null));
 let ioW='1';const ioI=()=>ioW==='t'?prv():[PF],ioT=()=>JSON.stringify({app:'kanji',v:2,t:Date.now(),pl:ioI().map(id=>({id,n:PRF[id][0],d:iod(id)}))});
 function ioS(m,ok){const z=$('io-m');z.textContent=m;z.style.color=ok?'var(--ok)':'var(--red)'}
 let ioD=null,ioM='u',ioV='';
@@ -3289,7 +3293,7 @@ function ioC(){const c=$('io-c');c.hidden=!ioD;if(!ioD)return;const m=ioD.pl.len
  seg('io-o',[['u','Unisci'],['s','Sostituisci'],['n','Nuovo piano']],ioM,v=>{ioM=v;ioC()});if($('io-v'))$('io-v').onchange=e=>{ioV=e.target.value;ioC()};$('io-n').onclick=()=>{ioD=null;$('io-x').value='';ioC()};$('io-s').onclick=ioFa}
 async function ioFa(){if(!ioD)return;const m=ioD.pl.length>1;let va=PF,x=0;const nome=n=>{n=n||'Piano';let r=n,i=2;while(prv().some(k=>PRF[k][0].toLowerCase()===r.toLowerCase()))r=n.slice(0,17)+' '+i++;return r};
  try{for(const p of ioD.pl){let id=m?p.id:ioV,nu=ioM==='n'||!prv().includes(id);if(nu){id=m&&ioM!=='n'&&p.id&&!PRF[p.id]?p.id:(Date.now()+x++).toString(36);PRF[id]=[nome(p.n),Date.now(),0]}else if(p.n&&PRF[id][0]==='Il mio piano'&&p.n!=='Il mio piano')PRF[id]=[nome(p.n),Date.now(),0];
-   const d=!nu&&ioM==='u'?unisci(iod(id),p.d):p.d;for(const k of IOK)lsp(id,k,d[k]??null);for(const[k,v]of[['pir',Date.now()],['imp',1],['imh',1],['ogg',null]])lsp(id,k,v);if(!m)va=id}}
+   const d=!nu&&ioM==='u'?unisci(iod(id),p.d):p.d;for(const k of IOK)lsp(id,k,d[k]??null);for(const[k,v]of[['pir',Date.now()],['imp',1],['imh',1],['ogg',null],['gio',null]])lsp(id,k,v);if(!m)va=id}}
  catch{ioS('Spazio finito sul dispositivo: importazione non completata.');return}
  ioD=null;await prsalva();prva(va)}
 function dopoImp(){if(!ls.get('imh',0))return;ls.set('imh',0);if(PI&&GR?.voc){const t=oggiN(),p=Math.round(perc()*10)/10,u=PI.h[PI.h.length-1];if(u&&u[0]===t)u[1]=p;else PI.h.push([t,p]);ls.set('pia',PI)}}
@@ -3315,7 +3319,7 @@ const pchi=()=>{seg('p-che',[['p','Solo il piano'],['k','Solo i kanji'],['t','Tu
 $('p-reset').onclick=()=>{pche='p';pchi();$('p-rm').textContent='';$('p-conf').hidden=false;$('p-conf').scrollIntoView({block:'center'})};$('p-no').onclick=()=>{$('p-conf').hidden=true};
 $('p-yes').onclick=()=>{const z=Date.now();if(pche!=='k'){PI=LT=OR=OB=ofoto=null;PS={};oset=false;PZ=z;ls.set('pir',z);psave()}
  if(pche!=='p'){for(const l of LV){P[l]={z,e:{}};dirty.add(l)}S=null;ls.set('p',P);ls.set('s',S);later()}
- if(pche==='t'){zitto();X=RE=null;XH=[];XR={};GS={};XU={};FV={};EZ=z;for(const[k,v]of[['fav',FV],['ex',null],['exe',null],['qz',null],['exh',XH],['exr',XR],['gst',GS],['exu',XU],['exz',z]])ls.set(k,v);xpoi()}
+ if(pche==='t'){zitto();X=RE=FQ=null;fqs();XH=[];XR={};GS={};XU={};FV={};EZ=z;for(const[k,v]of[['fav',FV],['ex',null],['exe',null],['qz',null],['exh',XH],['exr',XR],['gst',GS],['exu',XU],['exz',z]])ls.set(k,v);xpoi()}
  ui.lp=0;$('p-conf').hidden=true;refresh();$('p-rm').textContent={p:'Piano cancellato. Vai su Oggi per farne uno nuovo.',k:'Kanji e kana azzerati.',t:'Cancellato tutto.'}[pche]};
 
 function badge(){const n=somma(ripN());$('n-c').textContent=n||''}
@@ -3368,7 +3372,7 @@ let LET=null;const scrivibile=w=>w&&w[1]&&w[1]!==w[0]&&/^[ぁ-ゖァ-ヺー]+$/.
 function chiScr(id){const[t,a,b]=id.split(':'),w=t==='v'?PV()[+a]:t==='p'?BY[a]?.w[b]:null;if(!scrivibile(w))return null;if(!LET){LET=new Map();for(const c of ALL)for(const x of c.w)LET.set(x[0],new Set([...(LET.get(x[0])||[]),x[1],...(x[3]||[])]))}return{c:'Scrivi la lettura',p:w[0],s:w[2],wr:[...new Set([w[1],...(LET.get(w[0])||[])])]}}
 const wok=(q,t)=>q.wr.some(x=>hira(x)===kana(t||'',1)),esatto=(q,H)=>q.wr?wok(q,H.wt):zok(q,H.zz);
 function wdis(q,H,fat){const y=kana(H.wt||'',1);return`<div class="xq" style="text-align:center"><p class="ist">${q.c}</p><p lang="ja" style="font-size:38px;line-height:1.3">${esc(q.p)}</p><p style="color:var(--mut);margin-top:4px">${esc(q.s)}</p></div>${fat?`<p class="xp" style="font-size:18px">${y?`Hai scritto: <span lang="ja" style="font-size:22px">${esc(y)}</span>`:'Non hai risposto.'}</p>`:`<input id="wr-i" class="wri" value="${esc(H.wt||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Lettura" placeholder="es. gakkou"><p class="wrk" lang="ja" aria-live="polite">${esc(kana(H.wt||''))}</p><button class="pri" data-o="ctl" style="width:100%;min-height:52px">Controlla</button><button class="xt" data-o="nso">Non lo so</button>`}`}
-for(const[i,h]of[['o-b',()=>OR],['y-b',()=>FQ]]){$(i).addEventListener('input',e=>{if(e.target.id!=='wr-i'||!h())return;h().wt=e.target.value;e.target.nextElementSibling.textContent=kana(e.target.value)});$(i).addEventListener('keydown',e=>{if(e.target.id==='wr-i'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();$(i).querySelector('[data-o=ctl]').click()}})}
+for(const[i,h]of[['o-b',()=>OR],['y-b',()=>FQ]]){$(i).addEventListener('input',e=>{if(e.target.id!=='wr-i'||!h())return;h().wt=e.target.value;if(i==='y-b')fqs();e.target.nextElementSibling.textContent=kana(e.target.value)});$(i).addEventListener('keydown',e=>{if(e.target.id==='wr-i'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();$(i).querySelector('[data-o=ctl]').click()}})}
 /* test: scrivi la lettura */
 function tscri(){const l=ui.wl||'5',n=['10','20','40'].includes(ui.wn)?ui.wn:'10',go=k=>v=>{ui[k]=v;saveUi();tscri()};seg('ts-l',DECKS.slice(0,5),l,go('wl'));seg('ts-n',[['10','10'],['20','20'],['40','40']],n,go('wn'));$('ts-go').onclick=()=>{const V=new Set(),I=shuffle(ALL.filter(c=>c.l===+l).flatMap(c=>c.w.map((w,i)=>[w,'p:'+c.k+':'+i]))).filter(([w])=>scrivibile(w)&&!V.has(w[0])&&V.add(w[0])).slice(0,+n).map(x=>x[1]);scrvia(I,'Scrivi la lettura','tscri')}}
 function scrvia(ids,tit,back){fqvia(ids,tit,back);if(FQ){FQ.scr=1;FQ.q.forEach(x=>x.q=chiScr(x.id)||x.q);if(cur==='gioca')gioca()}}
